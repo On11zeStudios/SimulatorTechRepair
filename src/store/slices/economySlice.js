@@ -10,12 +10,14 @@ const makeTransaction = (day, amount, kind, reason) => ({
   reason,
 });
 
+export const INITIAL_ECONOMY_STATE = {
+  cash: 1500,
+  ledger: [],
+  dailyRent: 120,
+};
+
 export const createEconomySlice = (set, get) => ({
-  economy: {
-    cash: 1500,
-    ledger: [],
-    dailyRent: 120,
-  },
+  economy: { ...INITIAL_ECONOMY_STATE, ledger: [] },
 
   credit: (amount, reason) => {
     if (amount <= 0) return;

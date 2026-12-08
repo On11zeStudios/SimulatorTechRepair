@@ -1,15 +1,27 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import { createBenchSlice } from './slices/benchSlice';
-import { createEconomySlice } from './slices/economySlice';
-import { createInventorySlice } from './slices/inventorySlice';
-import { createOrderSlice } from './slices/orderSlice';
-import { createShopSlice } from './slices/shopSlice';
-import { createUiSlice } from './slices/uiSlice';
+import { createBenchSlice, INITIAL_BENCH_STATE } from './slices/benchSlice';
+import { createEconomySlice, INITIAL_ECONOMY_STATE } from './slices/economySlice';
+import {
+  createInventorySlice,
+  INITIAL_INVENTORY_STATE,
+} from './slices/inventorySlice';
+import { createInitialOrders, createOrderSlice } from './slices/orderSlice';
+import { createShopSlice, INITIAL_SHOP_STATE } from './slices/shopSlice';
+import { createUiSlice, INITIAL_UI_STATE } from './slices/uiSlice';
 
 const STORAGE_KEY = 'str-save';
 const SAVE_VERSION = 4;
+
+const createInitialGameState = () => ({
+  shop: { ...INITIAL_SHOP_STATE },
+  bench: { ...INITIAL_BENCH_STATE },
+  inventory: { stock: { ...INITIAL_INVENTORY_STATE.stock } },
+  orders: createInitialOrders(),
+  economy: { ...INITIAL_ECONOMY_STATE, ledger: [] },
+  ui: { ...INITIAL_UI_STATE, toasts: [] },
+});
 
 export const useGameStore = create()(
   persist(
@@ -118,3 +130,12 @@ export const useGameStore = create()(
     },
   ),
 );
+
+/**
+ * Nova Oficina: restaura todos os slices ao estado inicial e apaga o save.
+ * A UI volta pausada, exibindo a tela inicial.
+ */
+export const resetGame = () => {
+  useGameStore.setState(createInitialGameState());
+  useGameStore.persist.clearStorage();
+};

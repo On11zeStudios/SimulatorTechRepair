@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-
 import { PART_CATALOG } from '@/models/partCatalog';
 import { useGameStore } from '@/store';
 import { formatCurrency } from '@/utils/format';
@@ -18,18 +16,6 @@ export default function PartsStoreModal() {
   const setActivePanel = useGameStore((state) => state.setActivePanel);
 
   const isOpen = activePanel === 'shop';
-
-  // 4. Efeitos
-  useEffect(() => {
-    if (!isOpen) return undefined;
-
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setActivePanel('none');
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, setActivePanel]);
 
   if (!isOpen) return null;
 
