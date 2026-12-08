@@ -1,8 +1,9 @@
+import { getPartById } from '@/models/partCatalog';
 import { clamp } from '@/utils/math';
 
 const emptyBench = { device: null, stage: 'idle', selectedPartId: null };
 
-export const createBenchSlice = (set) => ({
+export const createBenchSlice = (set, get) => ({
   bench: { ...emptyBench },
 
   loadDevice: (device, stage = 'intake') =>
@@ -16,23 +17,175 @@ export const createBenchSlice = (set) => ({
   selectPart: (partId) =>
     set((state) => ({ bench: { ...state.bench, selectedPartId: partId } })),
 
-  markScrewRemoved: (screwId) =>
-    set((state) => {
-      const { device } = state.bench;
-      if (!device) return state;
+  /**
+   * Parafusos só existem com a tampa encostada. Removê-los destrava a tampa.
+   */
+  markScrewRemoved: (screwId) => {
+    const { device } = get().bench;
 
-      return {
+    if (!device) return { ok: false, reason: 'no_device' };
+    if (device.sidePanelRemoved) return { ok: false, reason: 'panel_removed' };
+
+    const screw = device.screws.find((item) => item.id === screwId);
+    if (!screw || screw.removed) return { ok: false, reason: 'already_removed' };
+
+    set((state) => ({
+      bench: {
+        ...state.bench,
+        device: {
+          ...state.bench.device,
+          screws: state.bench.device.screws.map((item) =>
+            item.id === screwId ? { ...item, removed: true } : item,
+          ),
+        },
+      },
+    }));
+
+    return { ok: true };
+  },
+
+  /**
+   * Alterna a tampa lateral:
+   * - presa + parafusos pendentes → aviso, não abre;
+   * - presa + todos removidos → abre;
+   * - solta → recoloca e reaperta todos os parafusos.
+   */
+  toggleSidePanel: () => {
+    const { device } = get().bench;
+
+    if (!device) return { ok: false, reason: 'no_device' };
+
+    if (!device.sidePanelRemoved) {
+      const pendingScrews = device.screws.filter((screw) => !screw.removed);
+
+      if (pendingScrews.length > 0) {
+        get().pushToast('warning', 'Remova os parafusos primeiro.');
+        return { ok: false, reason: 'screws_pending' };
+      }
+
+      set((state) => ({
         bench: {
           ...state.bench,
-          device: {
-            ...device,
-            screws: device.screws.map((screw) =>
-              screw.id === screwId ? { ...screw, removed: true } : screw,
-            ),
+          device: { ...state.bench.device, sidePanelRemoved: true },
+        },
+      }));
+      get().pushToast('info', 'Tampa lateral removida.');
+      return { ok: true };
+    }
+
+    set((state) => ({
+      bench: {
+        ...state.bench,
+        device: {
+          ...state.bench.device,
+          sidePanelRemoved: false,
+          screws: state.bench.device.screws.map((screw) => ({
+            ...screw,
+            removed: false,
+          })),
+        },
+      },
+    }));
+    get().pushToast('success', 'Tampa recolocada e parafusos apertados.');
+    return { ok: true };
+  },
+
+  /**
+   * Remove uma peça interna e devolve ao inventário.
+   * Regra: só com a tampa lateral aberta.
+   */
+  removePart: (slot) => {
+    const { device } = get().bench;
+
+    if (!device) return { ok: false, reason: 'no_device' };
+
+    if (!device.sidePanelRemoved) {
+      get().pushToast('warning', 'Abra a tampa lateral primeiro.');
+      return { ok: false, reason: 'panel_closed' };
+    }
+
+    const installedPart = device.slots[slot];
+    if (!installedPart) {
+      get().pushToast('warning', 'Este slot já está vazio.');
+      return { ok: false, reason: 'empty_slot' };
+    }
+
+    const catalogPart = getPartById(installedPart.partId);
+
+    set((state) => ({
+      bench: {
+        ...state.bench,
+        device: {
+          ...state.bench.device,
+          slots: { ...state.bench.device.slots, [slot]: null },
+        },
+      },
+    }));
+
+    get().addItem(installedPart.partId);
+    get().pushToast(
+      'info',
+      `${catalogPart?.name ?? 'Peça'} movida para o inventário.`,
+    );
+
+    return { ok: true };
+  },
+
+  /**
+   * Instala uma peça do inventário em um slot vazio e compatível.
+   * Regra: só com a tampa lateral aberta e com estoque disponível.
+   */
+  installPart: (slot, part) => {
+    const { device } = get().bench;
+
+    if (!device) {
+      get().pushToast('warning', 'Aceite uma ordem para usar a bancada.');
+      return { ok: false, reason: 'no_device' };
+    }
+
+    if (!device.sidePanelRemoved) {
+      get().pushToast('warning', 'Abra a tampa lateral primeiro.');
+      return { ok: false, reason: 'panel_closed' };
+    }
+
+    if (!(slot in device.slots)) {
+      get().pushToast('warning', 'Este gabinete não possui esse slot.');
+      return { ok: false, reason: 'unknown_slot' };
+    }
+
+    if (device.slots[slot]) {
+      get().pushToast('warning', 'Slot ocupado: remova a peça antiga.');
+      return { ok: false, reason: 'slot_occupied' };
+    }
+
+    if (!part?.compatibleSlots?.includes(slot)) {
+      get().pushToast('warning', 'Peça incompatível com este slot.');
+      return { ok: false, reason: 'incompatible_part' };
+    }
+
+    if ((get().inventory.stock[part.id] ?? 0) < 1) {
+      get().pushToast('warning', 'Peça indisponível no inventário.');
+      return { ok: false, reason: 'out_of_stock' };
+    }
+
+    get().consumeStock(part.id);
+
+    set((state) => ({
+      bench: {
+        ...state.bench,
+        device: {
+          ...state.bench.device,
+          slots: {
+            ...state.bench.device.slots,
+            [slot]: { partId: part.id, condition: part.condition ?? 100, isNew: true },
           },
         },
-      };
-    }),
+      },
+    }));
+
+    get().pushToast('success', `${part.name} instalada em ${slot}.`);
+    return { ok: true };
+  },
 
   setDust: (dust) =>
     set((state) => {

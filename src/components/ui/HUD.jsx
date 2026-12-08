@@ -2,6 +2,7 @@ import { useGameStore } from '@/store';
 import { formatCurrency } from '@/utils/format';
 
 import BenchControls from './BenchControls';
+import InventoryPanel from './InventoryPanel';
 import OrderBoard from './OrderBoard';
 
 const TOAST_TONES = {
@@ -69,14 +70,15 @@ export default function HUD() {
 
       <div className="flex min-h-0 flex-1 items-stretch justify-between gap-4">
         <OrderBoard />
-        <div className="flex items-end">
+        <div className="flex min-h-0 flex-col items-end justify-end gap-3">
+          <InventoryPanel />
           <BenchControls />
         </div>
       </div>
 
       <footer className="flex items-end justify-between gap-4">
         <p className="rounded-control border border-line/70 bg-surface/70 px-3 py-1.5 text-[11px] text-ink-muted backdrop-blur-sm">
-          Arraste para orbitar · Scroll para zoom
+          Arraste para orbitar · Scroll para zoom · Clique nas peças da torre
         </p>
 
         <div className="flex flex-col items-end gap-2">

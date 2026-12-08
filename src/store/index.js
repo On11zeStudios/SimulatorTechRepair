@@ -9,7 +9,7 @@ import { createShopSlice } from './slices/shopSlice';
 import { createUiSlice } from './slices/uiSlice';
 
 const STORAGE_KEY = 'str-save';
-const SAVE_VERSION = 2;
+const SAVE_VERSION = 3;
 
 export const useGameStore = create()(
   persist(
@@ -52,15 +52,16 @@ export const useGameStore = create()(
       migrate: (persisted, version) => {
         if (!persisted) return persisted;
 
+        let migrated = persisted;
+
         // v1 usava `queue` / `completed`; v2 usa availableOrders / completedOrders.
         if (version < 2) {
-          const legacy = persisted.orders ?? {};
+          const legacy = migrated.orders ?? {};
 
-          return {
-            ...persisted,
+          migrated = {
+            ...migrated,
             orders: {
-              availableOrders:
-                legacy.availableOrders ?? legacy.queue ?? [],
+              availableOrders: legacy.availableOrders ?? legacy.queue ?? [],
               activeOrder: legacy.activeOrder ?? null,
               completedOrders:
                 legacy.completedOrders ?? legacy.completed ?? [],
@@ -68,7 +69,25 @@ export const useGameStore = create()(
           };
         }
 
-        return persisted;
+        // v3 introduz a tampa lateral removível na bancada.
+        if (version < 3) {
+          const device = migrated.bench?.device;
+
+          migrated = {
+            ...migrated,
+            bench: device
+              ? {
+                  ...migrated.bench,
+                  device: {
+                    ...device,
+                    sidePanelRemoved: device.sidePanelRemoved ?? false,
+                  },
+                }
+              : migrated.bench,
+          };
+        }
+
+        return migrated;
       },
     },
   ),

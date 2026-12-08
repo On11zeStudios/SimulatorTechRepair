@@ -22,6 +22,7 @@ export const createBenchDeviceForOrder = (order) => ({
     storage: { partId: 'hdd-1tb', condition: 45 },
   },
   screws: SCREW_IDS.map((id) => ({ id, removed: false })),
+  sidePanelRemoved: false,
   dust: order.description === 'Limpeza de poeira' ? 90 : 35,
   osInstalled: order.description !== 'Formatação',
   faults: FAULTS_BY_SERVICE[order.description] ?? [],
