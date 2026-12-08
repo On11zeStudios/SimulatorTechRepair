@@ -52,28 +52,28 @@ foram movidos para o backlog pós-MVP. O áudio foi implementado com Web Audio p
 
 ### Persistência
 
-- [ ] Persistir economia (saldo e extrato), inventário, loja (configurações, reputação, nível, som) e histórico de ordens concluídas
-- [ ] Não persistir `benchSlice` nem `uiSlice`
-- [ ] Bancada inicia limpa (`stage: 'idle'`, `device: null`) ao abrir o jogo
-- [ ] Migração de save v4 descartando bancada e ordem ativa
+- [x] Persistir economia (saldo e extrato), inventário, loja (configurações, reputação, nível, som) e histórico de ordens concluídas
+- [x] Não persistir `benchSlice` nem `uiSlice`
+- [x] Bancada inicia limpa (`stage: 'idle'`, `device: null`) ao abrir o jogo
+- [x] Migração de save v4 descartando bancada e ordem ativa
 
 ### Progressão
 
-- [ ] Reputação e Nível da Oficina (1–5) no `shopSlice`
-- [ ] Nível evolui conforme reparos concluídos
-- [ ] Gerador de ordens escala por nível (1 defeito no início, múltiplos defeitos e pagamentos maiores nos níveis altos)
-- [ ] HUD superior com nível e barra/contador para o próximo nível
+- [x] Reputação e Nível da Oficina (1–5) no `shopSlice`
+- [x] Nível evolui conforme reparos concluídos
+- [x] Gerador de ordens escala por nível (1 defeito no início, múltiplos defeitos e pagamentos maiores nos níveis altos)
+- [x] HUD superior com nível e barra/contador para o próximo nível
 
 ### Tela inicial, pausa e reset
 
-- [ ] Overlay de tela inicial ao abrir o jogo
-- [ ] `Esc` abre/fecha a pausa quando nenhum modal está aberto
-- [ ] Continuar mantém o progresso salvo
-- [ ] Nova Oficina com confirmação, resetando slices e `localStorage`
-- [ ] Som Ativado/Mudo sincronizado com `shop.soundEnabled`
+- [x] Overlay de tela inicial ao abrir o jogo
+- [x] `Esc` abre/fecha a pausa quando nenhum modal está aberto
+- [x] Continuar mantém o progresso salvo
+- [x] Nova Oficina com confirmação, resetando slices e `localStorage`
+- [x] Som Ativado/Mudo sincronizado com `shop.soundEnabled`
 
 ### Validação
 
-- [ ] Teste CDP: concluir reparo, subir nível, recarregar e confirmar persistência com bancada limpa
-- [ ] Teste CDP: abrir pausa com `Esc` e executar reset
-- [ ] `pnpm lint` e `pnpm build` sem erros
+- [x] Teste CDP: concluir reparo, subir nível, recarregar e confirmar persistência com bancada limpa
+- [x] Teste CDP: abrir pausa com `Esc` e executar reset
+- [x] `pnpm lint` e `pnpm build` sem erros

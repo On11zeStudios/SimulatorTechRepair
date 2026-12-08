@@ -220,14 +220,18 @@ export const useStore = create<GameState>()(
     }),
     {
       name: 'str-save',
-      version: 1,
+      version: 4,
+      // benchSlice e uiSlice NÃO são persistidos: a bancada sempre inicia limpa.
       partialize: (s) => ({
         shop: s.shop,
-        bench: s.bench,
         inventory: s.inventory,
-        orders: s.orders,
+        orders: {
+          availableOrders: s.orders.availableOrders,
+          activeOrder: null,
+          completedOrders: s.orders.completedOrders,
+        },
         economy: s.economy,
-      }), // uiSlice NÃO é persistido
+      }),
       migrate: (state, version) => migrations(version, state),
     },
   ),
