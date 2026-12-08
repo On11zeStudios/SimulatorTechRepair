@@ -36,6 +36,18 @@ export const createEconomySlice = (set, get) => ({
   /** Atalho de crédito usado pelo core loop de ordens. */
   addCash: (amount) => get().credit(amount, 'Pagamento de serviço'),
 
+  /**
+   * Debita apenas se houver saldo. Retorna `true` quando a compra foi efetuada,
+   * mantendo o caixa nunca negativo em compras do jogador.
+   */
+  spendCash: (amount, reason) => {
+    if (amount <= 0) return false;
+    if (get().economy.cash < amount) return false;
+
+    get().debit(amount, reason);
+    return true;
+  },
+
   debit: (amount, reason) => {
     if (amount <= 0) return;
 
