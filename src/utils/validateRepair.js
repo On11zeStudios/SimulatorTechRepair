@@ -26,10 +26,8 @@ const collectRequiredGroups = (faults) => {
  * Regras (MVP):
  * 1. Tampa lateral recolocada.
  * 2. Todos os parafusos apertados (nenhum removido).
- * 3. Peça nova instalada no slot exigido pelas falhas reveladas.
- *
- * A limpeza de poeira ainda não entra na validação: a ferramenta de
- * escova será implementada depois e só então `dust` poderá reprovar.
+ * 3. Interior limpo quando a ordem envolve poeira (`dust`).
+ * 4. Peça nova instalada no slot exigido pelas falhas reveladas.
  *
  * @returns {{ ok: boolean, issues: { code: string, message: string }[], messages: string[] }}
  */
@@ -59,6 +57,14 @@ export const validateRepair = (device) => {
     issues.push({
       code: 'loose_screws',
       message: `Aperte ${pendingScrews} parafuso(s) pendente(s).`,
+    });
+  }
+
+  // Ordens de limpeza só passam com o interior sem poeira.
+  if ((device.faults ?? []).includes('dust') && device.dust > 0) {
+    issues.push({
+      code: 'dust_remaining',
+      message: 'Limpe a poeira com ar comprimido.',
     });
   }
 
