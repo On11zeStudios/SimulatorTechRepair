@@ -1,5 +1,7 @@
+import { INITIAL_INVENTORY } from '@/models/partCatalog';
+
 export const createInventorySlice = (set) => ({
-  inventory: { stock: {} },
+  inventory: { stock: { ...INITIAL_INVENTORY } },
 
   addStock: (partId, quantity = 1) =>
     set((state) => ({
@@ -10,6 +12,24 @@ export const createInventorySlice = (set) => ({
         },
       },
     })),
+
+  /**
+   * Devolve uma peça ao inventário. Aceita o objeto da peça ou apenas o id,
+   * usado quando uma peça é removida da bancada.
+   */
+  addItem: (part, quantity = 1) => {
+    const partId = typeof part === 'string' ? part : part?.id;
+    if (!partId || quantity <= 0) return;
+
+    set((state) => ({
+      inventory: {
+        stock: {
+          ...state.inventory.stock,
+          [partId]: (state.inventory.stock[partId] ?? 0) + quantity,
+        },
+      },
+    }));
+  },
 
   consumeStock: (partId, quantity = 1) =>
     set((state) => {
@@ -28,5 +48,5 @@ export const createInventorySlice = (set) => ({
       return { inventory: { stock } };
     }),
 
-  resetStock: () => set({ inventory: { stock: {} } }),
+  resetStock: () => set({ inventory: { stock: { ...INITIAL_INVENTORY } } }),
 });
