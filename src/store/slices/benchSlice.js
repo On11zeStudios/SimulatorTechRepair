@@ -21,10 +21,10 @@ export const createBenchSlice = (set, get) => ({
    * Parafusos só existem com a tampa encostada. Removê-los destrava a tampa.
    */
   markScrewRemoved: (screwId) => {
-    const { device, sidePanelRemoved } = get().bench;
+    const { device } = get().bench;
 
     if (!device) return { ok: false, reason: 'no_device' };
-    if (sidePanelRemoved) return { ok: false, reason: 'panel_removed' };
+    if (device.sidePanelRemoved) return { ok: false, reason: 'panel_removed' };
 
     const screw = device.screws.find((item) => item.id === screwId);
     if (!screw || screw.removed) return { ok: false, reason: 'already_removed' };
@@ -51,11 +51,11 @@ export const createBenchSlice = (set, get) => ({
    * - solta → recoloca e reaperta todos os parafusos.
    */
   toggleSidePanel: () => {
-    const { device, sidePanelRemoved } = get().bench;
+    const { device } = get().bench;
 
     if (!device) return { ok: false, reason: 'no_device' };
 
-    if (!sidePanelRemoved) {
+    if (!device.sidePanelRemoved) {
       const pendingScrews = device.screws.filter((screw) => !screw.removed);
 
       if (pendingScrews.length > 0) {
@@ -95,11 +95,11 @@ export const createBenchSlice = (set, get) => ({
    * Regra: só com a tampa lateral aberta.
    */
   removePart: (slot) => {
-    const { device, sidePanelRemoved } = get().bench;
+    const { device } = get().bench;
 
     if (!device) return { ok: false, reason: 'no_device' };
 
-    if (!sidePanelRemoved) {
+    if (!device.sidePanelRemoved) {
       get().pushToast('warning', 'Abra a tampa lateral primeiro.');
       return { ok: false, reason: 'panel_closed' };
     }
@@ -136,11 +136,14 @@ export const createBenchSlice = (set, get) => ({
    * Regra: só com a tampa lateral aberta e com estoque disponível.
    */
   installPart: (slot, part) => {
-    const { device, sidePanelRemoved } = get().bench;
+    const { device } = get().bench;
 
-    if (!device) return { ok: false, reason: 'no_device' };
+    if (!device) {
+      get().pushToast('warning', 'Aceite uma ordem para usar a bancada.');
+      return { ok: false, reason: 'no_device' };
+    }
 
-    if (!sidePanelRemoved) {
+    if (!device.sidePanelRemoved) {
       get().pushToast('warning', 'Abra a tampa lateral primeiro.');
       return { ok: false, reason: 'panel_closed' };
     }
