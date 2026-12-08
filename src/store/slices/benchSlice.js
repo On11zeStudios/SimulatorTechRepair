@@ -187,6 +187,30 @@ export const createBenchSlice = (set, get) => ({
     return { ok: true };
   },
 
+  /** Limpeza interna: exige tampa aberta e sujeira presente. */
+  cleanDevice: () => {
+    const { device } = get().bench;
+
+    if (!device) return { ok: false, reason: 'no_device' };
+
+    if (!device.sidePanelRemoved) {
+      get().pushToast('warning', 'Abra a tampa lateral primeiro.');
+      return { ok: false, reason: 'panel_closed' };
+    }
+
+    if (device.dust <= 0) return { ok: false, reason: 'already_clean' };
+
+    set((state) => ({
+      bench: {
+        ...state.bench,
+        device: { ...state.bench.device, dust: 0 },
+      },
+    }));
+    get().pushToast('success', 'Poeira removida do gabinete.');
+
+    return { ok: true };
+  },
+
   setDust: (dust) =>
     set((state) => {
       if (!state.bench.device) return state;

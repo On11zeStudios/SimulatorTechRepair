@@ -1,5 +1,6 @@
 import { getPartById } from '@/models/partCatalog';
 import { useGameStore } from '@/store';
+import { playInstallSound } from '@/utils/soundEffects';
 
 const findEmptyCompatibleSlot = (device, part) =>
   part.compatibleSlots.find(
@@ -18,7 +19,8 @@ export default function InventoryPanel() {
     const targetSlot =
       findEmptyCompatibleSlot(device, part) ?? part.compatibleSlots[0];
 
-    installPart(targetSlot, part);
+    const result = installPart(targetSlot, part);
+    if (result.ok) playInstallSound();
   };
 
   return (

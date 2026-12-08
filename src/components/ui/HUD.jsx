@@ -1,9 +1,13 @@
+import { useEffect } from 'react';
+
 import { useGameStore } from '@/store';
 import { formatCurrency } from '@/utils/format';
+import { setSoundMuted } from '@/utils/soundEffects';
 
 import BenchControls from './BenchControls';
 import InventoryPanel from './InventoryPanel';
 import OrderBoard from './OrderBoard';
+import PartsStoreModal from './PartsStoreModal';
 
 const TOAST_TONES = {
   info: 'border-info/50',
@@ -12,14 +16,62 @@ const TOAST_TONES = {
   error: 'border-bad/50',
 };
 
+function SoundIcon({ enabled }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-4"
+      aria-hidden="true"
+    >
+      <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+      {enabled ? (
+        <>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+        </>
+      ) : (
+        <>
+          <path d="m16 9 5 6" />
+          <path d="m21 9-5 6" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 export default function HUD() {
+  // 3. Estados
   const cash = useGameStore((state) => state.economy.cash);
   const day = useGameStore((state) => state.shop.day);
+  const soundEnabled = useGameStore((state) => state.shop.soundEnabled);
+  const activePanel = useGameStore((state) => state.ui.activePanel);
   const toasts = useGameStore((state) => state.ui.toasts);
   const addOrder = useGameStore((state) => state.addOrder);
+  const toggleSound = useGameStore((state) => state.toggleSound);
+  const setActivePanel = useGameStore((state) => state.setActivePanel);
   const pushToast = useGameStore((state) => state.pushToast);
   const dismissToast = useGameStore((state) => state.dismissToast);
 
+  // 4. Efeitos
+  useEffect(() => {
+    setSoundMuted(!soundEnabled);
+  }, [soundEnabled]);
+
+  // 5. Handlers
+  const handleToggleStore = () =>
+    setActivePanel(activePanel === 'shop' ? 'none' : 'shop');
+
+  const handleToggleSound = () => {
+    toggleSound();
+    if (!soundEnabled) pushToast('info', 'Som ativado.');
+  };
+
+  // 7. JSX
   return (
     <div className="flex h-full w-full flex-col gap-4 p-4">
       <header className="pointer-events-auto flex items-center justify-between gap-4 rounded-panel border border-line bg-surface/90 px-4 py-2.5 shadow-panel backdrop-blur-sm">
@@ -38,7 +90,7 @@ export default function HUD() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <div className="text-right">
             <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">
               Caixa
@@ -58,10 +110,30 @@ export default function HUD() {
 
           <button
             type="button"
+            onClick={handleToggleStore}
+            aria-pressed={activePanel === 'shop'}
+            className="pointer-events-auto h-9 rounded-control bg-elevated px-3 text-sm font-semibold text-ink-soft ring-1 ring-line transition-colors duration-150 ease-out-ui hover:text-ink hover:ring-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+          >
+            Loja de Peças
+          </button>
+
+          <button
+            type="button"
+            onClick={handleToggleSound}
+            aria-label={soundEnabled ? 'Mutar som' : 'Ativar som'}
+            aria-pressed={!soundEnabled}
+            title={soundEnabled ? 'Mutar som' : 'Ativar som'}
+            className="pointer-events-auto grid size-9 place-items-center rounded-control text-ink-soft ring-1 ring-line transition-colors duration-150 ease-out-ui hover:bg-white/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+          >
+            <SoundIcon enabled={soundEnabled} />
+          </button>
+
+          <button
+            type="button"
             onClick={() =>
               pushToast('info', 'Configurações chegam na próxima fase.')
             }
-            className="pointer-events-auto h-9 rounded-control bg-elevated px-3 text-sm font-semibold text-ink-soft ring-1 ring-line transition-colors duration-150 ease-out-ui hover:text-ink hover:ring-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+            className="pointer-events-auto h-9 rounded-control px-3 text-sm font-semibold text-ink-soft transition-colors duration-150 ease-out-ui hover:bg-white/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
           >
             Menu
           </button>
@@ -94,6 +166,8 @@ export default function HUD() {
           ))}
         </div>
       </footer>
+
+      <PartsStoreModal />
     </div>
   );
 }

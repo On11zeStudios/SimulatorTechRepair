@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react';
 
 import { getPartById } from '@/models/partCatalog';
 import { useGameStore } from '@/store';
+import { playInstallSound, playScrewSound } from '@/utils/soundEffects';
+
+import DustLayer from './DustLayer';
 
 const CASE_WIDTH = 0.24;
 const CASE_HEIGHT = 0.46;
@@ -140,20 +143,21 @@ export default function PcTower({ position = [0, 0, 0] }) {
   const sidePanelRemoved = device?.sidePanelRemoved ?? false;
   const screws = device?.screws ?? [];
   const storagePart = device?.slots?.storage ?? null;
+  const dust = device?.dust ?? 0;
 
   const handleScrewPress = (screwId) => {
-    if (!device) return;
-    markScrewRemoved(screwId);
+    const result = markScrewRemoved(screwId);
+    if (result.ok) playScrewSound();
   };
 
   const handleSidePanelPress = () => {
-    if (!device) return;
-    toggleSidePanel();
+    const result = toggleSidePanel();
+    if (result.ok) playInstallSound();
   };
 
   const handleStoragePress = () => {
-    if (!device) return;
-    removePart('storage');
+    const result = removePart('storage');
+    if (result.ok) playInstallSound();
   };
 
   return (
@@ -189,6 +193,8 @@ export default function PcTower({ position = [0, 0, 0] }) {
         <boxGeometry args={[0.006, 0.3, 0.28]} />
         <meshStandardMaterial color="#14202f" roughness={0.7} metalness={0.2} />
       </mesh>
+
+      <DustLayer dust={dust} />
 
       {/* Tampa lateral: presa ao chassi ou apoiada na bancada */}
       <InteractiveMesh
