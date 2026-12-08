@@ -157,7 +157,11 @@ Demo    M0    M1    ────M2──────  ────M3────
 
 ---
 
-## Fase 4 — Economia, upgrades e polimento (Semanas 7–8)
+## Fase 4 — Economia, upgrades e polimento (Semanas 7–8) ✅
+
+> **Status: concluída com escopo ajustado.** Loja de peças, poeira, SFX procedurais e mute foram
+> entregues. Upgrades de ferramentas/bancada e playtests de balanceamento foram movidos para o
+> backlog pós-MVP. Ver `docs/checklist.md`.
 
 **Objetivo:** dar textura, som e progressão. Congelar features na metade da semana 8.
 
