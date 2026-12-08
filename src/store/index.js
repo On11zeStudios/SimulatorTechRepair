@@ -9,7 +9,7 @@ import { createShopSlice } from './slices/shopSlice';
 import { createUiSlice } from './slices/uiSlice';
 
 const STORAGE_KEY = 'str-save';
-const SAVE_VERSION = 3;
+const SAVE_VERSION = 4;
 
 export const useGameStore = create()(
   persist(
@@ -26,25 +26,38 @@ export const useGameStore = create()(
       version: SAVE_VERSION,
       storage: createJSONStorage(() => localStorage),
 
-      // `ui` é efêmero: nunca vai para o save.
+      /**
+       * `bench` e `ui` são efêmeros: nunca vão para o save.
+       * Uma ordem ativa volta para a fila no snapshot, para o cliente não sumir
+       * quando a página é recarregada no meio do reparo.
+       */
       partialize: (state) => ({
         shop: state.shop,
-        bench: state.bench,
         inventory: state.inventory,
-        orders: state.orders,
         economy: state.economy,
+        orders: {
+          availableOrders: state.orders.activeOrder
+            ? [
+                ...state.orders.availableOrders,
+                { ...state.orders.activeOrder, status: 'available' },
+              ]
+            : state.orders.availableOrders,
+          activeOrder: null,
+          completedOrders: state.orders.completedOrders,
+        },
       }),
 
       // Merge raso por domínio (1 nível) preserva campos novos de saves antigos.
+      // A bancada vem sempre do estado inicial, nunca do save.
       merge: (persisted, current) => {
         const saved = persisted ?? {};
 
         return {
           ...current,
           shop: { ...current.shop, ...saved.shop },
-          bench: { ...current.bench, ...saved.bench },
+          bench: current.bench,
           inventory: { ...current.inventory, ...saved.inventory },
-          orders: { ...current.orders, ...saved.orders },
+          orders: { ...current.orders, ...saved.orders, activeOrder: null },
           economy: { ...current.economy, ...saved.economy },
         };
       },
@@ -85,6 +98,19 @@ export const useGameStore = create()(
                 }
               : migrated.bench,
           };
+        }
+
+        // v4 deixa de persistir a bancada e a ordem ativa.
+        if (version < 4) {
+          const nextState = { ...migrated };
+          delete nextState.bench;
+
+          nextState.orders = {
+            ...(nextState.orders ?? {}),
+            activeOrder: null,
+          };
+
+          migrated = nextState;
         }
 
         return migrated;
