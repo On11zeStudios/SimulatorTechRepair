@@ -26,7 +26,7 @@ export default function OrderBoard() {
           <h2 className="text-sm font-semibold text-ink">Recepção</h2>
           <p className="text-[11px] text-ink-muted">Clientes aguardando</p>
         </div>
-        <span className="rounded-md bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand tabular-nums">
+        <span className="order-queue-badge rounded-md bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand tabular-nums">
           {availableOrders.length}/{maxQueueSize}
         </span>
       </div>

@@ -1,5 +1,5 @@
 import { createBenchDeviceForOrder } from '@/models/benchDevice';
-import { getMaxQueueSize } from '@/models/upgrades';
+import { getMaxQueueSize, hasUpgrade } from '@/models/upgrades';
 import { formatCurrency } from '@/utils/format';
 import { generateMockOrder, generateMockOrders } from '@/utils/mockData';
 
@@ -98,14 +98,26 @@ export const createOrderSlice = (set, get) => ({
       },
     });
 
-    get().addCash(order.payout);
+    // Bônus do soprador industrial em ordens que envolvem limpeza.
+    const cleaningBonus =
+      hasUpgrade(get().shop.upgrades, 'airBlower') &&
+      (order.faults ?? []).includes('dust')
+        ? Math.round(order.payout * 0.15)
+        : 0;
+    const totalPayout = order.payout + cleaningBonus;
+
+    get().credit(order.payout, 'Pagamento de serviço');
+    if (cleaningBonus > 0) {
+      get().credit(cleaningBonus, 'Bônus: soprador de ar');
+    }
+
     get().registerRepairCompleted();
     get().clearBench();
     get().pushToast(
       'success',
-      `Serviço concluído · +${formatCurrency(order.payout)}`,
+      `Serviço concluído · +${formatCurrency(totalPayout)}`,
     );
 
-    return { ok: true, payout: order.payout };
+    return { ok: true, payout: totalPayout };
   },
 });

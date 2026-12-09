@@ -9,6 +9,7 @@ import BenchControls from './BenchControls';
 import InventoryPanel from './InventoryPanel';
 import OrderBoard from './OrderBoard';
 import PartsStoreModal from './PartsStoreModal';
+import UpgradesModal from './UpgradesModal';
 
 const TOAST_TONES = {
   info: 'border-info/50',
@@ -69,8 +70,8 @@ export default function HUD() {
   const levelProgress = getLevelProgress(completedRepairs);
 
   // 5. Handlers
-  const handleToggleStore = () =>
-    setActivePanel(activePanel === 'shop' ? 'none' : 'shop');
+  const handleTogglePanel = (panel) =>
+    setActivePanel(activePanel === panel ? 'none' : panel);
 
   const handleToggleSound = () => {
     toggleSound();
@@ -138,11 +139,20 @@ export default function HUD() {
 
           <button
             type="button"
-            onClick={handleToggleStore}
+            onClick={() => handleTogglePanel('shop')}
             aria-pressed={activePanel === 'shop'}
             className="pointer-events-auto h-9 rounded-control bg-elevated px-3 text-sm font-semibold text-ink-soft ring-1 ring-line transition-colors duration-150 ease-out-ui hover:text-ink hover:ring-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
           >
             Loja de Peças
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleTogglePanel('upgrades')}
+            aria-pressed={activePanel === 'upgrades'}
+            className="pointer-events-auto h-9 rounded-control bg-elevated px-3 text-sm font-semibold text-ink-soft ring-1 ring-line transition-colors duration-150 ease-out-ui hover:text-ink hover:ring-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+          >
+            Upgrades
           </button>
 
           <button
@@ -196,6 +206,7 @@ export default function HUD() {
       </footer>
 
       <PartsStoreModal />
+      <UpgradesModal />
     </div>
   );
 }

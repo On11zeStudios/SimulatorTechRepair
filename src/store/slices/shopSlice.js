@@ -1,9 +1,15 @@
+import { getPartById } from '@/models/partCatalog';
 import {
   getLevelForRepairs,
   MAX_REPUTATION,
   REPUTATION_PER_REPAIR,
 } from '@/models/progression';
-import { getPartById } from '@/models/partCatalog';
+import {
+  getUpgradeById,
+  getUpgradeLevel,
+  getUpgradePrice,
+  hasUpgrade,
+} from '@/models/upgrades';
 import { clamp } from '@/utils/math';
 
 /** Estado inicial da loja — reutilizado pelo reset de "Nova Oficina". */
@@ -12,13 +18,13 @@ export const INITIAL_SHOP_STATE = {
   level: 1,
   reputation: 0,
   day: 1,
-  upgrades: [],
+  upgrades: {},
   soundEnabled: true,
   completedRepairs: 0,
 };
 
 export const createShopSlice = (set, get) => ({
-  shop: { ...INITIAL_SHOP_STATE },
+  shop: { ...INITIAL_SHOP_STATE, upgrades: {} },
 
   setShopName: (name) => set((state) => ({ shop: { ...state.shop, name } })),
 
@@ -38,6 +44,12 @@ export const createShopSlice = (set, get) => ({
   registerRepairCompleted: () =>
     set((state) => {
       const completedRepairs = state.shop.completedRepairs + 1;
+      const reputationBonus = hasUpgrade(
+        state.shop.upgrades,
+        'benchEfficiency',
+      )
+        ? 3
+        : 0;
 
       return {
         shop: {
@@ -45,7 +57,7 @@ export const createShopSlice = (set, get) => ({
           completedRepairs,
           level: getLevelForRepairs(completedRepairs),
           reputation: clamp(
-            state.shop.reputation + REPUTATION_PER_REPAIR,
+            state.shop.reputation + REPUTATION_PER_REPAIR + reputationBonus,
             0,
             MAX_REPUTATION,
           ),
@@ -77,5 +89,42 @@ export const createShopSlice = (set, get) => ({
     get().pushToast('success', `${part.name} adicionada ao inventário.`);
 
     return { ok: true, partId };
+  },
+
+  /** Compra o próximo nível de um upgrade permanente. */
+  buyUpgrade: (upgradeId) => {
+    const upgrade = getUpgradeById(upgradeId);
+    if (!upgrade) return { ok: false, reason: 'unknown_upgrade' };
+
+    const currentLevel = getUpgradeLevel(get().shop.upgrades, upgradeId);
+
+    if (currentLevel >= upgrade.maxLevel) {
+      get().pushToast('info', 'Upgrade já está no nível máximo.');
+      return { ok: false, reason: 'max_level' };
+    }
+
+    const price = getUpgradePrice(upgrade, currentLevel);
+    const paid = get().spendCash(price, `Upgrade: ${upgrade.name}`);
+
+    if (!paid) {
+      get().pushToast('error', 'Saldo insuficiente.');
+      return { ok: false, reason: 'insufficient_funds' };
+    }
+
+    set((state) => ({
+      shop: {
+        ...state.shop,
+        upgrades: {
+          ...state.shop.upgrades,
+          [upgradeId]: currentLevel + 1,
+        },
+      },
+    }));
+    get().pushToast(
+      'success',
+      `${upgrade.name} nível ${currentLevel + 1} desbloqueado.`,
+    );
+
+    return { ok: true, level: currentLevel + 1 };
   },
 });

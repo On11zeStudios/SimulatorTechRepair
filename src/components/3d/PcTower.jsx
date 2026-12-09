@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 import { getPartById } from '@/models/partCatalog';
+import { hasUpgrade } from '@/models/upgrades';
 import { useGameStore } from '@/store';
 import { playInstallSound, playScrewSound } from '@/utils/soundEffects';
 
@@ -136,6 +137,7 @@ function StorageDrive({ installedPart, onPress }) {
  */
 export default function PcTower({ position = [0, 0, 0] }) {
   const device = useGameStore((state) => state.bench.device);
+  const upgrades = useGameStore((state) => state.shop.upgrades);
   const markScrewRemoved = useGameStore((state) => state.markScrewRemoved);
   const toggleSidePanel = useGameStore((state) => state.toggleSidePanel);
   const removePart = useGameStore((state) => state.removePart);
@@ -144,6 +146,8 @@ export default function PcTower({ position = [0, 0, 0] }) {
   const screws = device?.screws ?? [];
   const storagePart = device?.slots?.storage ?? null;
   const dust = device?.dust ?? 0;
+  const faults = device?.faults ?? [];
+  const showFaultHints = hasUpgrade(upgrades, 'benchEfficiency');
 
   const handleScrewPress = (screwId) => {
     const result = markScrewRemoved(screwId);
@@ -195,6 +199,21 @@ export default function PcTower({ position = [0, 0, 0] }) {
       </mesh>
 
       <DustLayer dust={dust} />
+
+      {/* Dicas de diagnóstico (upgrade de precisão) */}
+      {showFaultHints &&
+        (faults.includes('storage_failing') || faults.includes('no_os')) && (
+          <mesh name="storageFaultHint" position={[0.02, 0.17, 0.06]}>
+            <boxGeometry args={[0.075, 0.105, 0.145]} />
+            <meshBasicMaterial color="#38bdf8" wireframe transparent opacity={0.5} />
+          </mesh>
+        )}
+      {showFaultHints && faults.includes('ram_insufficient') && (
+        <mesh name="ramFaultHint" position={[-0.055, 0.26, -0.05]}>
+          <boxGeometry args={[0.02, 0.09, 0.13]} />
+          <meshBasicMaterial color="#38bdf8" wireframe transparent opacity={0.5} />
+        </mesh>
+      )}
 
       {/* Tampa lateral: presa ao chassi ou apoiada na bancada */}
       <InteractiveMesh
