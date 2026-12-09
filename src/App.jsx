@@ -2,23 +2,37 @@ import { useEffect } from 'react';
 
 import { WorkshopScene } from '@/components/3d';
 import { HUD, PauseOverlay } from '@/components/ui';
+import { useCustomerSpawner } from '@/hooks/useCustomerSpawner';
 import { useGameStore } from '@/store';
 
 export default function App() {
+  // 3. Estados / fluxo
+  useCustomerSpawner();
+
   // 4. Efeitos
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key !== 'Escape') return;
+      const { ui, setActivePanel, togglePause, toggleCameraMode } =
+        useGameStore.getState();
 
-      const { ui, setActivePanel, togglePause } = useGameStore.getState();
+      if (event.key === 'Escape') {
+        // Modal aberto tem prioridade: Esc fecha o modal, não pausa.
+        if (ui.activePanel !== 'none') {
+          setActivePanel('none');
+          return;
+        }
 
-      // Modal aberto tem prioridade: Esc fecha o modal, não pausa.
-      if (ui.activePanel !== 'none') {
-        setActivePanel('none');
+        togglePause();
         return;
       }
 
-      togglePause();
+      const isCameraShortcut =
+        event.key === 'c' || event.key === 'C' || event.key === 'Tab';
+
+      if (isCameraShortcut && !ui.paused && ui.activePanel === 'none') {
+        event.preventDefault();
+        toggleCameraMode();
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);

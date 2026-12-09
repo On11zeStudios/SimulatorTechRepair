@@ -1,3 +1,4 @@
+import { getMaxQueueSize } from '@/models/upgrades';
 import { useGameStore } from '@/store';
 import { formatCurrency } from '@/utils/format';
 
@@ -12,9 +13,11 @@ const initialsOf = (name) =>
 export default function OrderBoard() {
   const availableOrders = useGameStore((state) => state.orders.availableOrders);
   const activeOrder = useGameStore((state) => state.orders.activeOrder);
+  const upgrades = useGameStore((state) => state.shop.upgrades);
   const acceptOrder = useGameStore((state) => state.acceptOrder);
 
   const benchBusy = Boolean(activeOrder);
+  const maxQueueSize = getMaxQueueSize(upgrades);
 
   return (
     <aside className="pointer-events-auto flex w-80 shrink-0 flex-col overflow-hidden rounded-panel border border-line bg-surface/90 shadow-panel backdrop-blur-sm">
@@ -24,7 +27,7 @@ export default function OrderBoard() {
           <p className="text-[11px] text-ink-muted">Clientes aguardando</p>
         </div>
         <span className="rounded-md bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand tabular-nums">
-          {availableOrders.length}
+          {availableOrders.length}/{maxQueueSize}
         </span>
       </div>
 
@@ -35,7 +38,7 @@ export default function OrderBoard() {
               Nenhum cliente na fila
             </p>
             <p className="mt-1 text-[11px] text-ink-muted">
-              Use “Gerar Cliente” para criar uma ordem de teste.
+              Novos clientes chegam automaticamente pela porta.
             </p>
           </div>
         )}

@@ -53,8 +53,9 @@ export default function HUD() {
   const reputation = useGameStore((state) => state.shop.reputation);
   const soundEnabled = useGameStore((state) => state.shop.soundEnabled);
   const activePanel = useGameStore((state) => state.ui.activePanel);
+  const cameraMode = useGameStore((state) => state.ui.cameraMode);
   const toasts = useGameStore((state) => state.ui.toasts);
-  const addOrder = useGameStore((state) => state.addOrder);
+  const toggleCameraMode = useGameStore((state) => state.toggleCameraMode);
   const toggleSound = useGameStore((state) => state.toggleSound);
   const setActivePanel = useGameStore((state) => state.setActivePanel);
   const pushToast = useGameStore((state) => state.pushToast);
@@ -129,10 +130,10 @@ export default function HUD() {
 
           <button
             type="button"
-            onClick={() => addOrder()}
-            className="pointer-events-auto h-9 rounded-control bg-brand px-3 text-sm font-semibold text-white transition-colors duration-150 ease-out-ui hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+            onClick={toggleCameraMode}
+            className="pointer-events-auto h-9 rounded-control bg-elevated px-3 text-sm font-semibold text-ink-soft ring-1 ring-line transition-colors duration-150 ease-out-ui hover:text-ink hover:ring-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
           >
-            + Gerar Cliente
+            Visão: {cameraMode === 'bench' ? 'Bancada' : 'Loja'}
           </button>
 
           <button

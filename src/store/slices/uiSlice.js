@@ -6,6 +6,7 @@ const MAX_TOASTS = 3;
 export const INITIAL_UI_STATE = {
   activePanel: 'none',
   paused: true,
+  cameraMode: 'bench',
   dragPayload: null,
   toasts: [],
 };
@@ -18,6 +19,17 @@ export const createUiSlice = (set) => ({
 
   togglePause: () =>
     set((state) => ({ ui: { ...state.ui, paused: !state.ui.paused } })),
+
+  setCameraMode: (mode) =>
+    set((state) => ({ ui: { ...state.ui, cameraMode: mode } })),
+
+  toggleCameraMode: () =>
+    set((state) => ({
+      ui: {
+        ...state.ui,
+        cameraMode: state.ui.cameraMode === 'bench' ? 'shop' : 'bench',
+      },
+    })),
 
   beginDrag: (partId) =>
     set((state) => ({ ui: { ...state.ui, dragPayload: { partId } } })),
