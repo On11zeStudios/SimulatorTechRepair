@@ -12,7 +12,7 @@ import { createShopSlice, INITIAL_SHOP_STATE } from './slices/shopSlice';
 import { createUiSlice, INITIAL_UI_STATE } from './slices/uiSlice';
 
 const STORAGE_KEY = 'str-save';
-const SAVE_VERSION = 4;
+const SAVE_VERSION = 5;
 
 const createInitialGameState = () => ({
   shop: { ...INITIAL_SHOP_STATE },
@@ -109,6 +109,21 @@ export const useGameStore = create()(
                   },
                 }
               : migrated.bench,
+          };
+        }
+
+        // v5 troca a lista de upgrades por um mapa de níveis.
+        if (version < 5) {
+          const legacyUpgrades = migrated.shop?.upgrades;
+
+          migrated = {
+            ...migrated,
+            shop: {
+              ...(migrated.shop ?? {}),
+              upgrades: Array.isArray(legacyUpgrades)
+                ? Object.fromEntries(legacyUpgrades.map((id) => [id, 1]))
+                : (legacyUpgrades ?? {}),
+            },
           };
         }
 

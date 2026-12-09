@@ -1,4 +1,5 @@
 import { getPartById } from '@/models/partCatalog';
+import { hasUpgrade } from '@/models/upgrades';
 import { clamp } from '@/utils/math';
 
 export const INITIAL_BENCH_STATE = {
@@ -33,6 +34,11 @@ export const createBenchSlice = (set, get) => ({
     const screw = device.screws.find((item) => item.id === screwId);
     if (!screw || screw.removed) return { ok: false, reason: 'already_removed' };
 
+    // Com a parafusadeira elétrica, qualquer parafuso remove todos de uma vez.
+    if (hasUpgrade(get().shop.upgrades, 'electricScrewdriver')) {
+      return get().removeAllScrews();
+    }
+
     set((state) => ({
       bench: {
         ...state.bench,
@@ -41,6 +47,32 @@ export const createBenchSlice = (set, get) => ({
           screws: state.bench.device.screws.map((item) =>
             item.id === screwId ? { ...item, removed: true } : item,
           ),
+        },
+      },
+    }));
+
+    return { ok: true };
+  },
+
+  /** Parafusadeira elétrica: remove todos os parafusos de uma vez. */
+  removeAllScrews: () => {
+    const { device } = get().bench;
+
+    if (!device) return { ok: false, reason: 'no_device' };
+    if (device.sidePanelRemoved) return { ok: false, reason: 'panel_removed' };
+
+    const hasPendingScrews = device.screws.some((screw) => !screw.removed);
+    if (!hasPendingScrews) return { ok: false, reason: 'already_removed' };
+
+    set((state) => ({
+      bench: {
+        ...state.bench,
+        device: {
+          ...state.bench.device,
+          screws: state.bench.device.screws.map((screw) => ({
+            ...screw,
+            removed: true,
+          })),
         },
       },
     }));

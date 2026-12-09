@@ -4,3 +4,4 @@ export { default as InventoryPanel } from './InventoryPanel';
 export { default as OrderBoard } from './OrderBoard';
 export { default as PartsStoreModal } from './PartsStoreModal';
 export { default as PauseOverlay } from './PauseOverlay';
+export { default as UpgradesModal } from './UpgradesModal';

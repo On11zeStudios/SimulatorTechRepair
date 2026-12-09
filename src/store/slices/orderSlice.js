@@ -1,4 +1,5 @@
 import { createBenchDeviceForOrder } from '@/models/benchDevice';
+import { getMaxQueueSize, hasUpgrade } from '@/models/upgrades';
 import { formatCurrency } from '@/utils/format';
 import { generateMockOrder, generateMockOrders } from '@/utils/mockData';
 
@@ -11,9 +12,16 @@ export const createInitialOrders = (level = 1) => ({
 export const createOrderSlice = (set, get) => ({
   orders: createInitialOrders(),
 
-  /** Adiciona uma ordem à recepção. Sem argumento, gera uma ordem do nível atual. */
+  /** Adiciona uma ordem à recepção respeitando o limite de vagas. */
   addOrder: (order) => {
-    const nextOrder = order ?? generateMockOrder(get().shop.level);
+    const { shop, orders } = get();
+    const maxQueueSize = getMaxQueueSize(shop.upgrades);
+
+    if (orders.availableOrders.length >= maxQueueSize) {
+      return { ok: false, reason: 'queue_full' };
+    }
+
+    const nextOrder = order ?? generateMockOrder(shop.level);
 
     set((state) => ({
       orders: {
@@ -21,6 +29,8 @@ export const createOrderSlice = (set, get) => ({
         availableOrders: [...state.orders.availableOrders, nextOrder],
       },
     }));
+
+    return { ok: true, orderId: nextOrder.id };
   },
 
   acceptOrder: (orderId) => {
@@ -88,14 +98,26 @@ export const createOrderSlice = (set, get) => ({
       },
     });
 
-    get().addCash(order.payout);
+    // Bônus do soprador industrial em ordens que envolvem limpeza.
+    const cleaningBonus =
+      hasUpgrade(get().shop.upgrades, 'airBlower') &&
+      (order.faults ?? []).includes('dust')
+        ? Math.round(order.payout * 0.15)
+        : 0;
+    const totalPayout = order.payout + cleaningBonus;
+
+    get().credit(order.payout, 'Pagamento de serviço');
+    if (cleaningBonus > 0) {
+      get().credit(cleaningBonus, 'Bônus: soprador de ar');
+    }
+
     get().registerRepairCompleted();
     get().clearBench();
     get().pushToast(
       'success',
-      `Serviço concluído · +${formatCurrency(order.payout)}`,
+      `Serviço concluído · +${formatCurrency(totalPayout)}`,
     );
 
-    return { ok: true, payout: order.payout };
+    return { ok: true, payout: totalPayout };
   },
 });
