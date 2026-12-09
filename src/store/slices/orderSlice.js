@@ -2,21 +2,26 @@ import { createBenchDeviceForOrder } from '@/models/benchDevice';
 import { formatCurrency } from '@/utils/format';
 import { generateMockOrder, generateMockOrders } from '@/utils/mockData';
 
-export const createOrderSlice = (set, get) => ({
-  orders: {
-    availableOrders: generateMockOrders(3),
-    activeOrder: null,
-    completedOrders: [],
-  },
+export const createInitialOrders = (level = 1) => ({
+  availableOrders: generateMockOrders(3, level),
+  activeOrder: null,
+  completedOrders: [],
+});
 
-  /** Adiciona uma ordem à recepção. Sem argumento, gera uma mock order. */
-  addOrder: (order = generateMockOrder()) =>
+export const createOrderSlice = (set, get) => ({
+  orders: createInitialOrders(),
+
+  /** Adiciona uma ordem à recepção. Sem argumento, gera uma ordem do nível atual. */
+  addOrder: (order) => {
+    const nextOrder = order ?? generateMockOrder(get().shop.level);
+
     set((state) => ({
       orders: {
         ...state.orders,
-        availableOrders: [...state.orders.availableOrders, order],
+        availableOrders: [...state.orders.availableOrders, nextOrder],
       },
-    })),
+    }));
+  },
 
   acceptOrder: (orderId) => {
     const { orders, bench } = get();
@@ -57,8 +62,8 @@ export const createOrderSlice = (set, get) => ({
     })),
 
   /**
-   * Caso de uso que cruza slices: fecha a ordem, paga o jogador e libera a bancada.
-   * Na Fase 3 será chamado apenas após a validação real do reparo.
+   * Caso de uso que cruza slices: fecha a ordem, paga o jogador, registra a
+   * progressão da oficina e libera a bancada.
    */
   completeOrder: (orderId) => {
     const { orders, bench } = get();
@@ -84,6 +89,7 @@ export const createOrderSlice = (set, get) => ({
     });
 
     get().addCash(order.payout);
+    get().registerRepairCompleted();
     get().clearBench();
     get().pushToast(
       'success',

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 
+import { getLevelProgress } from '@/models/progression';
 import { useGameStore } from '@/store';
 import { formatCurrency } from '@/utils/format';
 import { setSoundMuted } from '@/utils/soundEffects';
@@ -48,6 +49,8 @@ export default function HUD() {
   // 3. Estados
   const cash = useGameStore((state) => state.economy.cash);
   const day = useGameStore((state) => state.shop.day);
+  const completedRepairs = useGameStore((state) => state.shop.completedRepairs);
+  const reputation = useGameStore((state) => state.shop.reputation);
   const soundEnabled = useGameStore((state) => state.shop.soundEnabled);
   const activePanel = useGameStore((state) => state.ui.activePanel);
   const toasts = useGameStore((state) => state.ui.toasts);
@@ -61,6 +64,8 @@ export default function HUD() {
   useEffect(() => {
     setSoundMuted(!soundEnabled);
   }, [soundEnabled]);
+
+  const levelProgress = getLevelProgress(completedRepairs);
 
   // 5. Handlers
   const handleToggleStore = () =>
@@ -91,6 +96,28 @@ export default function HUD() {
         </div>
 
         <div className="flex items-center gap-3">
+          <div
+            className="shop-level hidden w-32 md:block"
+            title={`Reputação ${reputation}/100`}
+          >
+            <div className="flex items-center justify-between text-[10px]">
+              <span className="font-semibold uppercase tracking-[0.08em] text-ink-muted">
+                Nível {levelProgress.level}
+              </span>
+              <span className="text-ink-muted tabular-nums">
+                {levelProgress.isMaxLevel
+                  ? 'máx.'
+                  : `${levelProgress.repairs}/${levelProgress.nextThreshold}`}
+              </span>
+            </div>
+            <div className="mt-1 h-1 overflow-hidden rounded-full bg-inset">
+              <div
+                className="h-full rounded-full bg-brand transition-[width] duration-300 ease-out-ui"
+                style={{ width: `${levelProgress.ratio * 100}%` }}
+              />
+            </div>
+          </div>
+
           <div className="text-right">
             <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">
               Caixa

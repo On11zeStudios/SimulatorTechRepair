@@ -1,15 +1,24 @@
+import {
+  getLevelForRepairs,
+  MAX_REPUTATION,
+  REPUTATION_PER_REPAIR,
+} from '@/models/progression';
 import { getPartById } from '@/models/partCatalog';
 import { clamp } from '@/utils/math';
 
+/** Estado inicial da loja — reutilizado pelo reset de "Nova Oficina". */
+export const INITIAL_SHOP_STATE = {
+  name: 'Tech Repair',
+  level: 1,
+  reputation: 0,
+  day: 1,
+  upgrades: [],
+  soundEnabled: true,
+  completedRepairs: 0,
+};
+
 export const createShopSlice = (set, get) => ({
-  shop: {
-    name: 'Tech Repair',
-    level: 1,
-    reputation: 10,
-    day: 1,
-    upgrades: [],
-    soundEnabled: true,
-  },
+  shop: { ...INITIAL_SHOP_STATE },
 
   setShopName: (name) => set((state) => ({ shop: { ...state.shop, name } })),
 
@@ -17,9 +26,32 @@ export const createShopSlice = (set, get) => ({
     set((state) => ({
       shop: {
         ...state.shop,
-        reputation: clamp(state.shop.reputation + amount, 0, 100),
+        reputation: clamp(
+          state.shop.reputation + amount,
+          0,
+          MAX_REPUTATION,
+        ),
       },
     })),
+
+  /** Chamada ao concluir um reparo: sobe reputação e recalcula o nível. */
+  registerRepairCompleted: () =>
+    set((state) => {
+      const completedRepairs = state.shop.completedRepairs + 1;
+
+      return {
+        shop: {
+          ...state.shop,
+          completedRepairs,
+          level: getLevelForRepairs(completedRepairs),
+          reputation: clamp(
+            state.shop.reputation + REPUTATION_PER_REPAIR,
+            0,
+            MAX_REPUTATION,
+          ),
+        },
+      };
+    }),
 
   advanceDay: () =>
     set((state) => ({ shop: { ...state.shop, day: state.shop.day + 1 } })),

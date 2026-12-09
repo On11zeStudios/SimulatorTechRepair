@@ -2,13 +2,16 @@ import { createId } from '@/utils/id';
 
 const MAX_TOASTS = 3;
 
+/** `paused: true` exibe a tela inicial ao abrir o jogo. */
+export const INITIAL_UI_STATE = {
+  activePanel: 'none',
+  paused: true,
+  dragPayload: null,
+  toasts: [],
+};
+
 export const createUiSlice = (set) => ({
-  ui: {
-    activePanel: 'none',
-    paused: false,
-    dragPayload: null,
-    toasts: [],
-  },
+  ui: { ...INITIAL_UI_STATE, toasts: [] },
 
   setActivePanel: (panel) =>
     set((state) => ({ ui: { ...state.ui, activePanel: panel } })),

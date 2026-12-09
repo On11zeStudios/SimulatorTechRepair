@@ -1,15 +1,19 @@
 import { getPartById } from '@/models/partCatalog';
 import { clamp } from '@/utils/math';
 
-const emptyBench = { device: null, stage: 'idle', selectedPartId: null };
+export const INITIAL_BENCH_STATE = {
+  device: null,
+  stage: 'idle',
+  selectedPartId: null,
+};
 
 export const createBenchSlice = (set, get) => ({
-  bench: { ...emptyBench },
+  bench: { ...INITIAL_BENCH_STATE },
 
   loadDevice: (device, stage = 'intake') =>
     set({ bench: { device, stage, selectedPartId: null } }),
 
-  clearBench: () => set({ bench: { ...emptyBench } }),
+  clearBench: () => set({ bench: { ...INITIAL_BENCH_STATE } }),
 
   setStage: (stage) =>
     set((state) => ({ bench: { ...state.bench, stage } })),

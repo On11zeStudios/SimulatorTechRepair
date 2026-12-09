@@ -1,5 +1,7 @@
 import { INITIAL_INVENTORY } from '@/models/partCatalog';
 
+export const INITIAL_INVENTORY_STATE = { stock: { ...INITIAL_INVENTORY } };
+
 export const createInventorySlice = (set) => ({
   inventory: { stock: { ...INITIAL_INVENTORY } },
 
