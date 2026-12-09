@@ -77,3 +77,42 @@ foram movidos para o backlog pós-MVP. O áudio foi implementado com Web Audio p
 - [x] Teste CDP: concluir reparo, subir nível, recarregar e confirmar persistência com bancada limpa
 - [x] Teste CDP: abrir pausa com `Esc` e executar reset
 - [x] `pnpm lint` e `pnpm build` sem erros
+
+## Fase 6 — Oficina 3D, clientes automáticos e upgrades permanentes
+
+### Cenário e câmera
+
+- [x] `WorkshopRoom`: piso, paredes, vitrine frontal de vidro, porta, teto e luminárias LED
+- [x] Recepção, estantes de estoque, pôsteres e caixas organizadoras low-poly
+- [x] Bancada e torre preservadas com iluminação de precisão
+- [x] `cameraMode` (`bench` / `shop`) no `uiSlice`
+- [x] `CameraRig` com transição por lerp em `useFrame` (sem re-render)
+- [x] Atalhos `C` / `Tab` e botão “Visão” no HUD
+
+### Clientes automáticos
+
+- [x] Botão manual “+ Gerar Cliente” removido
+- [x] `useCustomerSpawner`: chegada a cada 20–35 s, respeitando pausa e reputação
+- [x] Limite da fila respeitado pelo `addOrder`
+- [x] `CustomerQueue3D` com avatares low-poly coloridos por cliente
+- [x] Animação de entrada pela porta até a posição na fila
+
+### Upgrades permanentes
+
+- [x] Catálogo `models/upgrades.js` com 4 upgrades data-driven
+- [x] `shop.upgrades` como mapa de níveis + `buyUpgrade` com débito e toasts
+- [x] `UpgradesModal` no design system + botão “Upgrades” no HUD
+- [x] Parafusadeira Elétrica: remove/recoloca os 4 parafusos de uma vez
+- [x] Soprador de Ar: limpeza instantânea + 15% de bônus em ordens de limpeza
+- [x] Expansão da Recepção: fila 3 → 5 → 7
+- [x] Ferramentas de Precisão: +3 de reputação por reparo e destaque do slot defeituoso
+- [x] Persistência v5 com migração da lista antiga de upgrades
+
+### Validação
+
+- [x] Teste CDP: cliente nasce sozinho, avatar na recepção e câmera alternando
+- [x] Teste CDP: compra da parafusadeira, débito, persistência e remoção dos 4 parafusos com 1 clique
+- [x] Teste CDP: fila limitada em 3 e expandida para 5 após `queueCapacity`
+- [x] Teste CDP: bônus de 15% do soprador em ordem de limpeza
+- [x] Reload preservando upgrades, caixa e nível, com bancada limpa
+- [x] `pnpm lint` e `pnpm build` sem erros

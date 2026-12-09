@@ -196,6 +196,30 @@ Demo    M0    M1    ────M2──────  ────M3────
 
 ---
 
+## Fase 6 — Oficina 3D, clientes e upgrades ✅
+
+> Executada após o MVP para dar corpo ao ambiente e à progressão. Detalhes em
+> `docs/checklist.md`.
+
+### Entregáveis
+
+- Cenário completo da oficina: piso, paredes, vitrine de vidro, porta, recepção, estantes,
+  luminárias e decoração técnica.
+- Dois modos de câmera (`bench` / `shop`) com transição interpolada em `useFrame`.
+- Chegada automática de clientes (20–35 s) com avatares 3D na recepção.
+- Loja de upgrades permanentes (parafusadeira, soprador, expansão da fila e ferramentas de
+  precisão).
+- Persistência v5 dos upgrades.
+
+### Definição de Pronto
+
+- [x] Alternância de câmera por botão e teclado.
+- [x] Cliente gerado automaticamente sem ação do jogador.
+- [x] Upgrades comprados, aplicados e persistidos após reload.
+- [x] `pnpm lint` e `pnpm build` limpos.
+
+---
+
 ## Backlog pós-MVP (não estimado)
 
 | Item | Valor |
