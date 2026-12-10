@@ -116,3 +116,37 @@ foram movidos para o backlog pós-MVP. O áudio foi implementado com Web Audio p
 - [x] Teste CDP: bônus de 15% do soprador em ordem de limpeza
 - [x] Reload preservando upgrades, caixa e nível, com bancada limpa
 - [x] `pnpm lint` e `pnpm build` sem erros
+
+## Fase 7 — Multi-dispositivo: smartphones na bancada
+
+### Modelos e catálogo
+
+- [x] `models/devices.js` com os tipos `pc` e `smartphone` e helpers de acesso
+- [x] Peças de celular no catálogo: `screen-oled`, `battery-liion`, `charging-port`
+- [x] Campo `category` (PC/Celular) nas peças e estoque inicial de celular
+- [x] Badges de categoria no inventário e na loja de peças
+
+### Bancada 3D
+
+- [x] `SmartphoneDevice` com chassi deitado, tela frontal e 2 parafusos pentalobe
+- [x] Tela como acesso principal: só abre com os parafusos soltos
+- [x] Rachaduras visuais na tela quando a falha é `cracked_screen`
+- [x] Tela removida vai ao inventário ou é descartada quando danificada
+- [x] Bateria e conector USB-C clicáveis apenas com a tela aberta
+- [x] Poeira interna limpável pelo soprador
+- [x] `<PcTower/>` ou `<SmartphoneDevice/>` renderizado conforme `deviceType`
+- [x] `useHoverHighlight` / `InteractiveMesh` extraídos e reutilizados
+
+### Ordens e validação
+
+- [x] Ordens de celular no gerador: tela, bateria, conector e combos por nível
+- [x] Badge PC/Celular no `OrderBoard`
+- [x] `validateRepair` valida tela encaixada, parafusos e peças novas por falha
+- [x] Persistência v6 com migração de `deviceType` nas ordens antigas
+
+### Validação
+
+- [x] Teste CDP: ordem de celular aceita e `SmartphoneDevice` renderizado
+- [x] Teste CDP: soltar parafusos, abrir tela, trocar bateria e tela, fechar e apertar
+- [x] Teste CDP: concluir a ordem, receber pagamento e reputação, sem erros no console
+- [x] `pnpm lint` e `pnpm build` sem erros
