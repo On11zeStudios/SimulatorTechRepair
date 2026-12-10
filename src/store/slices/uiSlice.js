@@ -7,6 +7,7 @@ export const INITIAL_UI_STATE = {
   activePanel: 'none',
   paused: true,
   cameraMode: 'bench',
+  daySummaryOpen: false,
   dragPayload: null,
   toasts: [],
 };
@@ -19,6 +20,12 @@ export const createUiSlice = (set) => ({
 
   togglePause: () =>
     set((state) => ({ ui: { ...state.ui, paused: !state.ui.paused } })),
+
+  openDaySummary: () =>
+    set((state) => ({ ui: { ...state.ui, daySummaryOpen: true } })),
+
+  closeDaySummary: () =>
+    set((state) => ({ ui: { ...state.ui, daySummaryOpen: false } })),
 
   setCameraMode: (mode) =>
     set((state) => ({ ui: { ...state.ui, cameraMode: mode } })),

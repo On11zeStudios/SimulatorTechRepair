@@ -12,14 +12,22 @@ import { createShopSlice, INITIAL_SHOP_STATE } from './slices/shopSlice';
 import { createUiSlice, INITIAL_UI_STATE } from './slices/uiSlice';
 
 const STORAGE_KEY = 'str-save';
-const SAVE_VERSION = 6;
+const SAVE_VERSION = 7;
 
 const createInitialGameState = () => ({
-  shop: { ...INITIAL_SHOP_STATE },
+  shop: {
+    ...INITIAL_SHOP_STATE,
+    upgrades: {},
+    dailyHistory: [],
+  },
   bench: { ...INITIAL_BENCH_STATE },
   inventory: { stock: { ...INITIAL_INVENTORY_STATE.stock } },
   orders: createInitialOrders(),
-  economy: { ...INITIAL_ECONOMY_STATE, ledger: [] },
+  economy: {
+    ...INITIAL_ECONOMY_STATE,
+    ledger: [],
+    dailyTotals: { ...INITIAL_ECONOMY_STATE.dailyTotals },
+  },
   ui: { ...INITIAL_UI_STATE, toasts: [] },
 });
 
@@ -163,6 +171,27 @@ export const useGameStore = create()(
           };
 
           migrated = nextState;
+        }
+
+        // v7 introduz relógio do expediente, histórico diário e acumuladores.
+        if (version < 7) {
+          migrated = {
+            ...migrated,
+            shop: {
+              ...(migrated.shop ?? {}),
+              clockMinutes: migrated.shop?.clockMinutes ?? 0,
+              dailyHistory: migrated.shop?.dailyHistory ?? [],
+            },
+            economy: {
+              ...(migrated.economy ?? {}),
+              dailyTotals: migrated.economy?.dailyTotals ?? {
+                revenue: 0,
+                expenses: 0,
+                rent: 0,
+              },
+              lastRentDay: migrated.economy?.lastRentDay ?? 0,
+            },
+          };
         }
 
         return migrated;

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 
+import { formatClock } from '@/models/dayCycle';
 import { getLevelProgress } from '@/models/progression';
 import { useGameStore } from '@/store';
 import { formatCurrency } from '@/utils/format';
@@ -50,6 +51,9 @@ export default function HUD() {
   // 3. Estados
   const cash = useGameStore((state) => state.economy.cash);
   const day = useGameStore((state) => state.shop.day);
+  const clockMinutes = useGameStore((state) => state.shop.clockMinutes);
+  const activeOrder = useGameStore((state) => state.orders.activeOrder);
+  const closeDay = useGameStore((state) => state.closeDay);
   const completedRepairs = useGameStore((state) => state.shop.completedRepairs);
   const reputation = useGameStore((state) => state.shop.reputation);
   const soundEnabled = useGameStore((state) => state.shop.soundEnabled);
@@ -78,6 +82,18 @@ export default function HUD() {
     if (!soundEnabled) pushToast('info', 'Som ativado.');
   };
 
+  const handleEndShift = () => {
+    if (activeOrder) {
+      pushToast(
+        'warning',
+        'Conclua o reparo ativo antes de encerrar o expediente.',
+      );
+      return;
+    }
+
+    closeDay();
+  };
+
   // 7. JSX
   return (
     <div className="flex h-full w-full flex-col gap-4 p-4">
@@ -91,8 +107,8 @@ export default function HUD() {
               <span className="text-brand">Simulator Tech Repair</span>
               <span className="text-ink-muted"> - Alpha</span>
             </h1>
-            <p className="text-[11px] text-ink-muted">
-              Oficina online · Dia {day}
+            <p className="text-[11px] text-ink-muted tabular-nums">
+              Dia {day} · {formatClock(clockMinutes)} · expediente
             </p>
           </div>
         </div>
@@ -164,6 +180,14 @@ export default function HUD() {
             className="pointer-events-auto grid size-9 place-items-center rounded-control text-ink-soft ring-1 ring-line transition-colors duration-150 ease-out-ui hover:bg-white/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
           >
             <SoundIcon enabled={soundEnabled} />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleEndShift}
+            className="end-shift-btn pointer-events-auto h-9 rounded-control bg-elevated px-3 text-sm font-semibold text-ink-soft ring-1 ring-line transition-colors duration-150 ease-out-ui hover:text-ink hover:ring-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+          >
+            Encerrar Dia
           </button>
 
           <button

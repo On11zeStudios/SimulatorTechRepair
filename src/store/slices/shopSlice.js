@@ -1,3 +1,8 @@
+import {
+  CLOCK_MINUTES_PER_SECOND,
+  SHIFT_DURATION_MINUTES,
+  summarizeDay,
+} from '@/models/dayCycle';
 import { getPartById } from '@/models/partCatalog';
 import {
   getLevelForRepairs,
@@ -18,6 +23,8 @@ export const INITIAL_SHOP_STATE = {
   level: 1,
   reputation: 0,
   day: 1,
+  clockMinutes: 0,
+  dailyHistory: [],
   upgrades: {},
   soundEnabled: true,
   completedRepairs: 0,
@@ -65,8 +72,57 @@ export const createShopSlice = (set, get) => ({
       };
     }),
 
-  advanceDay: () =>
-    set((state) => ({ shop: { ...state.shop, day: state.shop.day + 1 } })),
+  /** Avança o relógio do expediente; ao chegar em 18:00 fecha o dia. */
+  advanceClock: (minutes = CLOCK_MINUTES_PER_SECOND) => {
+    const { shop, ui } = get();
+    if (ui.paused || ui.daySummaryOpen) return;
+
+    const nextMinutes = shop.clockMinutes + minutes;
+
+    if (nextMinutes >= SHIFT_DURATION_MINUTES) {
+      set({ shop: { ...shop, clockMinutes: SHIFT_DURATION_MINUTES } });
+      get().closeDay();
+      return;
+    }
+
+    set({ shop: { ...shop, clockMinutes: nextMinutes } });
+  },
+
+  /** Cobra aluguel (uma vez por dia), registra o balanço e abre o resumo. */
+  closeDay: () => {
+    if (get().ui.daySummaryOpen) return { ok: false, reason: 'already_open' };
+
+    get().chargeDailyRent();
+
+    const { shop, economy } = get();
+    const summary = summarizeDay({
+      day: shop.day,
+      totals: economy.dailyTotals,
+      cash: economy.cash,
+    });
+    const history = shop.dailyHistory ?? [];
+
+    if (!history.some((entry) => entry.day === shop.day)) {
+      set({
+        shop: { ...shop, dailyHistory: [...history, summary].slice(-30) },
+      });
+    }
+
+    get().openDaySummary();
+
+    return { ok: true, summary };
+  },
+
+  /** Fecha o resumo, zera os acumuladores e começa o próximo dia às 08:00. */
+  startNextDay: () => {
+    const { shop } = get();
+
+    get().closeDaySummary();
+    get().resetDailyTotals();
+    set({ shop: { ...shop, day: shop.day + 1, clockMinutes: 0 } });
+
+    return { ok: true, day: shop.day + 1 };
+  },
 
   toggleSound: () =>
     set((state) => ({
