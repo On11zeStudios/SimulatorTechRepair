@@ -1,246 +1,99 @@
-# 🚧 Simulator Tech Repair - Em construção 🚧
+# Simulator Tech Repair
 
-<p align="center">
-  • <a href="#-descrição-do-entregável">Descrição do Entregável</a> •
-  <a href="#-sobre-o-projeto">Sobre</a> •
-  <a href="#-funcionalidades">Funcionalidades</a> •
-  <a href="#-layout">Layout</a> •
-  <a href="#-como-executar-o-projeto">Como executar</a> •
-  <a href="#-tecnologias">Tecnologias</a> •
-  <a href="#-documentação">Documentação</a> •
-  <a href="#-autor">Autor</a> •
-  <!-- 
-  <a href="#-licença">Licença</a> • 
-  -->
-</p>
+Simulador 3D de assistência técnica de computadores e celulares. Você gerencia a oficina,
+conserta equipamentos peça por peça na bancada, atende clientes e reinveste o lucro em
+ferramentas e melhorias.
 
----
+**Jogue online:** [https://simulatortechrepair.vercel.app](https://simulatortechrepair.vercel.app)
 
-## 📄 Descrição do entregável
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-R3F-000000?logo=three.js&logoColor=white)
+![Zustand](https://img.shields.io/badge/Zustand-5-2D3748)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
-O **Simulator Tech Repair** é um jogo web de simulação 3D no qual o jogador administra uma assistência técnica especializada em computadores.
+## Visão geral
 
-O projeto contempla:
+O jogo combina uma cena 3D interativa (React Three Fiber) com um HUD de gestão em DOM/Tailwind.
+O jogador recebe ordens de serviço, abre o gabinete ou o celular, diagnostica falhas, troca peças,
+limpa poeira e devolve o equipamento funcionando. No fim do dia, um balanço financeiro mostra
+receita, despesas, aluguel e lucro.
 
-- **Aplicação Web:** interface principal do jogo.
-- **Ambiente 3D:** cenário interativo desenvolvido com React Three Fiber.
-- **HUD (Heads-Up Display):** interface de gerenciamento e informações do jogador.
-- **Sistema de gerenciamento:** controle de estoque, equipamentos, pedidos e economia.
-- **Persistência de dados:** armazenamento do progresso utilizando localStorage.
+## Principais mecânicas
 
----
+- **Bancada 3D interativa** para PCs e smartphones: parafusos, tampas, placa-mãe, bateria,
+  conector USB-C, tela, poeira e instalação de peças pelo inventário.
+- **Atendimento automático de clientes**: fila na recepção, maleta de transporte, ordem de
+  serviço e pagamento ao concluir o reparo.
+- **Loja de peças e inventário** com peças de PC e de celular.
+- **Upgrades permanentes**: parafusadeira elétrica, soprador de ar, expansão da recepção e
+  ferramentas de precisão.
+- **Ciclo diário** das 08:00 às 18:00 com relógio, encerramento de expediente e balanço
+  financeiro (aluguel e energia incluídos).
+- **Letreiro personalizável** com o nome da oficina editável no HUD e na pausa.
+- **Rádio lo-fi procedural** (Web Audio API) com três faixas e controles no HUD.
+- **Livro-caixa** detalhado com receitas, despesas e resultado.
+- **Progressão por reputação** (níveis 1 a 5) e ordens que escalam com a oficina.
+- **Persistência local** do progresso (Zustand `persist` + `localStorage`, save versionado).
 
-## 💻 Sobre o projeto
+## Stack tecnológica
 
-O **Simulator Tech Repair** é um projeto desenvolvido com o objetivo de explorar conceitos de desenvolvimento de jogos para a Web, combinando tecnologias modernas de desenvolvimento Front-End com renderização e interação tridimensional.
-
-A proposta é proporcionar uma experiência de simulação na qual o jogador assume o gerenciamento de uma assistência técnica de computadores, realizando atividades relacionadas ao funcionamento e à administração do negócio.
-
-O jogo utiliza um ambiente 3D interativo integrado a uma interface de gerenciamento, permitindo que o jogador acompanhe seus recursos, organize suas atividades e evolua dentro da simulação.
-
-O desenvolvimento também tem como objetivo aprofundar conhecimentos em React, gerenciamento de estado, arquitetura de software, modelagem de sistemas e integração de ambientes 3D em aplicações Web.
-
----
-
-## ⚙️ Funcionalidades
-
-As funcionalidades estão sendo desenvolvidas gradualmente, conforme as etapas definidas para o MVP.
-
-- [ ] Ambiente 3D interativo da assistência técnica.
-- [ ] Interface HUD para gerenciamento do estabelecimento.
-- [ ] Sistema de economia e gerenciamento financeiro.
-- [ ] Sistema de inventário e controle de estoque.
-- [ ] Catálogo de equipamentos e componentes.
-- [ ] Sistema de bancada de trabalho.
-- [ ] Sistema de pedidos e serviços.
-- [ ] Sistema de loja e gerenciamento de compras.
-- [ ] Persistência de progresso utilizando localStorage.
-- [ ] Integração entre interface 2D e ambiente 3D.
-
----
-
-## 🎨 Layout
-
-O projeto utiliza uma interface de gerenciamento (HUD) integrada a um ambiente tridimensional.
-
-### Ambiente 3D
-
-<!-- Adicione aqui imagens do ambiente 3D do jogo -->
-
-### Interface do jogo (HUD)
-
-<!-- Adicione aqui imagens da interface de gerenciamento -->
-
-### Gameplay
-
-<!-- Adicione aqui GIFs ou vídeos demonstrando a interação com o jogo -->
-
----
-
-## 🚀 Como executar o projeto
-
-### Pré-requisitos
-
-Antes de começar, você precisará ter instalado em sua máquina:
-
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/)
-- [pnpm](https://pnpm.io/)
-
-Além disso, é recomendado utilizar um editor de código como o [Visual Studio Code](https://code.visualstudio.com/).
-
-### Executando localmente
-
-1. Clone o repositório:
-
-```bash
-git clone https://github.com/Dferreiraz/SimulatorTechRepair.git
-```
-
-2. Acesse a pasta do projeto:
-
-```bash
-cd SimulatorTechRepair
-```
-
-3. Instale as dependências:
-
-```bash
-pnpm install
-```
-
-4. Inicie o servidor de desenvolvimento:
-
-```bash
-pnpm dev
-```
-
-5. Acesse o endereço disponibilizado pelo Vite no terminal, geralmente:
-
-```text
-http://localhost:5173
-```
-
-### Outros scripts disponíveis
-
-```bash
-pnpm build       # Gera o build de produção
-pnpm preview     # Pré-visualiza o build de produção
-pnpm lint        # Executa a análise estática com oxlint
-```
-
----
-
-## 🛠 Tecnologias
-
-As seguintes tecnologias e ferramentas estão sendo utilizadas no desenvolvimento do projeto:
-
-#### **Front-End**
-
-- **[React 19](https://react.dev/)** — construção da interface e componentes.
-- **[Vite 8](https://vite.dev/)** — ambiente de desenvolvimento e build.
-- **[JavaScript](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)** — linguagem principal do projeto.
-- **[Tailwind CSS v4](https://tailwindcss.com/)** — estilização e sistema de design.
-
-#### **Desenvolvimento 3D**
-
-- **[Three.js](https://threejs.org/)** — renderização gráfica 3D.
-- **[React Three Fiber](https://r3f.docs.pmnd.rs/)** — integração do Three.js com React.
-- **[Drei](https://drei.docs.pmnd.rs/)** — ferramentas e componentes auxiliares para cenas 3D.
-
-#### **Gerenciamento de estado**
-
-- **[Zustand](https://zustand.docs.pmnd.rs/)** — gerenciamento de estado global.
-- **localStorage** — persistência dos dados localmente no navegador.
-
-#### **Ferramentas de desenvolvimento**
-
-- **[pnpm](https://pnpm.io/)** — gerenciamento de dependências.
-- **[oxlint](https://oxc.rs/docs/guide/usage/linter.html)** — análise estática do código.
-
----
-
-## 📚 Documentação
-
-O projeto possui documentação técnica organizada na pasta `docs/`, com informações sobre arquitetura, identidade visual, requisitos e planejamento de desenvolvimento.
-
-| Documento | Descrição |
+| Camada | Tecnologia |
 |---|---|
-| [Arquitetura](docs/arquitetura.md) | Camadas, organização de pastas e gerenciamento de estado. |
-| [Branding](docs/branding.md) | Design system e identidade visual do HUD. |
-| [Requisitos](docs/requisitos.md) | Escopo e requisitos do MVP. |
-| [GDD Core](docs/gdd-core.md) | Core loop e mecânicas de interação 3D. |
-| [Roadmap](docs/roadmap.md) | Fases e planejamento do desenvolvimento. |
+| UI | React 19 + Tailwind CSS v4 |
+| Build/dev server | Vite 8 + pnpm |
+| 3D | Three.js + React Three Fiber + Drei |
+| Estado global | Zustand 5 (slices + persist) |
+| Áudio | Web Audio API (SFX e rádio sintetizados, sem arquivos externos) |
+| Linguagem | JavaScript puro (`.js` / `.jsx`) |
 
----
+## Como rodar localmente
 
-## 📁 Estrutura do projeto
+Pré-requisitos: Node.js 20+ e pnpm.
+
+```bash
+pnpm install     # instala as dependências
+pnpm dev         # servidor de desenvolvimento (http://localhost:5173)
+pnpm build       # build de produção em dist/
+pnpm preview     # pré-visualiza o build
+pnpm lint        # oxlint
+```
+
+## Estrutura do projeto
 
 ```text
 src/
 ├── components/
-│   ├── 3d/             # Cena e modelos 3D (React Three Fiber)
-│   └── ui/             # Interface HUD (DOM + Tailwind)
-│
-├── models/             # Catálogo, templates e constantes
-│
-├── store/              # Gerenciamento de estado (Zustand)
-│   ├── shop/           # Loja
-│   ├── bench/          # Bancada de trabalho
-│   ├── inventory/      # Inventário
-│   ├── order/          # Pedidos
-│   ├── economy/         # Economia
-│   └── ui/             # Interface
-│
-└── utils/              # Funções utilitárias
+│   ├── 3d/          # cena, dispositivos, oficina e personagens (R3F)
+│   └── ui/          # HUD, painéis e modais (DOM + Tailwind)
+├── hooks/           # hooks de fluxo (relógio, rádio, spawner de clientes)
+├── models/          # catálogo de peças, dispositivos, progressão e regras
+├── store/           # Zustand: slices e persistência
+├── utils/           # funções puras, texturas procedurais, áudio e validação
+├── App.jsx
+└── main.jsx
 ```
 
----
+## Documentação
 
-## 💪 Como contribuir para o projeto
+| Documento | Conteúdo |
+|---|---|
+| [Arquitetura](docs/arquitetura.md) | Camadas, pastas e gerenciamento de estado |
+| [Branding](docs/branding.md) | Design system do HUD |
+| [Requisitos](docs/requisitos.md) | Escopo do MVP |
+| [GDD Core](docs/gdd-core.md) | Core loop e interação 3D |
+| [Roadmap](docs/roadmap.md) | Fases de desenvolvimento |
+| [Checklist](docs/checklist.md) | Entregas por fase |
+| [Padrões](docs/standards/naming-conventions.md) | Nomenclatura e organização de código |
 
-Contribuições são bem-vindas!
+## Deploy
 
-1. Faça um **fork** do projeto.
-2. Crie uma nova branch para suas alterações:
+O projeto é publicado na Vercel como SPA estática:
 
-```bash
-git checkout -b feature/minha-funcionalidade
-```
+- `vercel.json` faz o rewrite de rotas para `index.html`.
+- Assets em `/assets/*` recebem cache imutável de 1 ano.
+- Headers de segurança básicos (`nosniff` e `strict-origin-when-cross-origin`).
 
-3. Realize as alterações e crie um commit descritivo:
+## Autor
 
-```bash
-git commit -m "feat: adiciona nova funcionalidade"
-```
-
-4. Envie suas alterações:
-
-```bash
-git push origin feature/minha-funcionalidade
-```
-
-5. Abra um **Pull Request** descrevendo as alterações realizadas.
-
----
-
-## 🦸 Autor
-
-**Davi Ferreira**
-
-<a href="https://www.linkedin.com/in/davirobertoferreira/">LinkedIn</a>
-
-[![Gmail Badge](https://img.shields.io/badge/-davi2580vege%40gmail.com-c14438?style=flat-square&logo=Gmail&logoColor=white)](mailto:davi2580vege@gmail.com)
-
----
-<!--
-## 📝 Licença
-
-A licença deste projeto deverá ser especificada no arquivo [LICENSE](./LICENSE).
-
----
-
-Feito por **Davi Ferreira** 👋🏽
-
-[Entre em contato!](https://www.linkedin.com/in/davirobertoferreira/)
--->
+**Davi Ferreira** · [LinkedIn](https://www.linkedin.com/in/davirobertoferreira/)

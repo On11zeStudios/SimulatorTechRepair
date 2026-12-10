@@ -269,3 +269,31 @@ foram movidos para o backlog pós-MVP. O áudio foi implementado com Web Audio p
 - [x] Teste CDP: encerrar o dia com 2 clientes zera a fila e inicia o Dia 2 às 08:00
 - [x] Reload preserva nome, rádio e dia, com bancada limpa
 - [x] `pnpm lint` e `pnpm build` sem erros
+
+## Fase 11 — Identidade visual, bundle e produção
+
+### Identidade e metadados
+
+- [x] Favicon SVG próprio (Navy + microchip + chave de precisão)
+- [x] `index.html` com `lang="pt-BR"`, título descritivo e `theme-color`
+- [x] Descrição, Open Graph (`og:title`, `og:description`, `og:url`, `og:type`)
+- [x] Link do favicon apontando para `/favicon.svg`
+
+### Bundle e produção
+
+- [x] Chunks separados: `vendor-three`, `vendor-r3f`, `vendor-react`
+- [x] `chunkSizeWarningLimit` ajustado após medir os tamanhos
+- [x] `vercel.json` com rewrite SPA, cache imutável de `/assets/*` e headers de segurança
+- [x] Cache de longo prazo entre deploys na Vercel
+
+### Documentação
+
+- [x] `README.md` completo (visão geral, link, mecânicas, stack, execução local)
+- [x] `docs/roadmap.md` e `docs/checklist.md` atualizados
+
+### Validação
+
+- [x] `pnpm lint` e `pnpm build` sem erros
+- [x] Teste CDP: `/favicon.svg` retorna 200 (`image/svg+xml`)
+- [x] Teste CDP: título, idioma, theme-color e Open Graph corretos
+- [x] Teste CDP: jogo inicia sem erros no console com os chunks separados
