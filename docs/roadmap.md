@@ -257,6 +257,25 @@ Demo    M0    M1    ────M2──────  ────M3────
 - [x] Interações de reparo continuam funcionando sem regressões.
 - [x] `pnpm lint` e `pnpm build` limpos.
 
+## Fase 9 — Ciclo de dias e ergonomia do smartphone ✅
+
+> Executada após a Fase 8. Detalhes em `docs/checklist.md`.
+
+### Entregáveis
+
+- Celular com frente/verso alternáveis e acesso interno pela tampa traseira.
+- Tela frontal independente, usada apenas em reparos de tela.
+- Relógio de expediente 08:00–18:00 no HUD, com encerramento manual ou automático.
+- Balanço diário com receita, despesas, aluguel/energia, lucro e saldo.
+- Persistência v7 do dia, relógio, histórico e acumuladores.
+
+### Definição de Pronto
+
+- [x] Troca de bateria/conector possível sem tocar na tela.
+- [x] Fechamento do dia cobra o aluguel uma única vez.
+- [x] Dia 2 reinicia às 08:00 com acumuladores zerados.
+- [x] `pnpm lint` e `pnpm build` limpos.
+
 ---
 
 ## Backlog pós-MVP (não estimado)

@@ -190,3 +190,36 @@ foram movidos para o backlog pós-MVP. O áudio foi implementado com Web Audio p
 - [x] Teste CDP: hover 3D identifica peças no PC e no celular
 - [x] Teste CDP: reparo completo de PC e celular sem regressões
 - [x] `pnpm lint` e `pnpm build` sem erros
+
+## Fase 9 — Ciclo de dias e ergonomia do smartphone
+
+### Acesso traseiro do celular
+
+- [x] `phoneFlipped` transitório no `benchSlice` com `togglePhoneFlip()`
+- [x] Rotação de 180° animada com lerp em `useFrame` (sem re-render por frame)
+- [x] Botão “Virar Celular (Frente / Verso)” no `BenchControls`
+- [x] Tampa traseira removível pelo verso após soltar os 2 parafusos
+- [x] Tampa removida apoiada no tapete, clicável para recolocar
+- [x] Tela frontal independente: só é removida em ordens de troca de tela
+- [x] Acesso por slot: tela pela frente, bateria/conector pela tampa traseira
+- [x] `validateRepair` exige tampa traseira recolocada, tela encaixada e parafusos apertados
+
+### Ciclo de dias
+
+- [x] Relógio de expediente 08:00–18:00 (48 s reais por hora de jogo)
+- [x] Relógio avança apenas com o jogo rodando e o resumo fechado
+- [x] HUD com Dia atual, Relógio e botão “Encerrar Dia”
+- [x] Encerramento manual bloqueado com reparo ativo
+- [x] `DaySummaryModal` automático às 18:00
+- [x] Balanço com receita, gastos, aluguel/energia, lucro líquido e saldo
+- [x] Aluguel de R$ 120,00 cobrado uma única vez por dia, com lançamento no extrato
+- [x] “Iniciar Dia N+1” zera acumuladores e reinicia o relógio às 08:00
+- [x] Persistência v7 do dia, relógio, histórico diário e acumuladores
+
+### Validação
+
+- [x] Teste CDP: troca de bateria 100% pelo verso, sem remover a tela
+- [x] Teste CDP: relógio avança, fecha às 18:00, cobra aluguel e inicia o Dia 2
+- [x] Teste CDP: fechar o dia duas vezes não cobra aluguel duplicado
+- [x] Reload preserva Dia 2, relógio zerado e histórico, com bancada limpa
+- [x] `pnpm lint` e `pnpm build` sem erros
