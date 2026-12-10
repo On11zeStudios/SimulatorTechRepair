@@ -1,3 +1,4 @@
+import { getDeviceLabel, isSmartphone } from '@/models/devices';
 import { getMaxQueueSize } from '@/models/upgrades';
 import { useGameStore } from '@/store';
 import { formatCurrency } from '@/utils/format';
@@ -58,6 +59,15 @@ export default function OrderBoard() {
                   {order.customerName}
                 </p>
                 <p className="text-xs text-ink-soft">{order.description}</p>
+                <span
+                  className={`mt-1 inline-block rounded px-1.5 py-px text-[9px] font-semibold uppercase tracking-wide ${
+                    isSmartphone(order)
+                      ? 'bg-info/10 text-info'
+                      : 'bg-brand-soft text-brand'
+                  }`}
+                >
+                  {getDeviceLabel(order)}
+                </span>
               </div>
 
               <span className="shrink-0 text-sm font-semibold text-ok tabular-nums">

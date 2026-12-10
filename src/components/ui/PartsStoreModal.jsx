@@ -82,8 +82,19 @@ export default function PartsStoreModal() {
                     </p>
                     <p className="text-[11px] text-ink-muted">{part.specs}</p>
                   </div>
-                  <span className="shrink-0 rounded-md bg-inset px-1.5 py-0.5 text-[10px] font-semibold uppercase text-ink-soft">
-                    {part.kind}
+                  <span className="flex shrink-0 flex-col items-end gap-1">
+                    <span className="rounded-md bg-inset px-1.5 py-0.5 text-[10px] font-semibold uppercase text-ink-soft">
+                      {part.kind}
+                    </span>
+                    <span
+                      className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
+                        part.category === 'smartphone'
+                          ? 'bg-info/10 text-info'
+                          : 'bg-brand-soft text-brand'
+                      }`}
+                    >
+                      {part.category === 'smartphone' ? 'Celular' : 'PC'}
+                    </span>
                   </span>
                 </div>
 
