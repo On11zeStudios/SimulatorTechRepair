@@ -37,14 +37,18 @@ const MAX_DUST_OPACITY = 0.75;
  * Manchas e partículas de poeira no interior do gabinete.
  * A opacidade é proporcional ao nível de sujeira (0–100).
  */
-export default function DustLayer({ dust }) {
+export default function DustLayer({
+  dust,
+  patches = DUST_PATCHES,
+  flakes = DUST_FLAKES,
+}) {
   if (dust <= 0) return null;
 
   const opacity = Math.min(dust / 100, 1) * MAX_DUST_OPACITY;
 
   return (
     <group name="dustLayer">
-      {DUST_PATCHES.map((patch, index) => (
+      {patches.map((patch, index) => (
         <mesh
           key={`dust-patch-${index}`}
           position={patch.position}
@@ -61,7 +65,7 @@ export default function DustLayer({ dust }) {
         </mesh>
       ))}
 
-      {DUST_FLAKES.map((position, index) => (
+      {flakes.map((position, index) => (
         <mesh key={`dust-flake-${index}`} position={position}>
           <boxGeometry args={[0.006, 0.006, 0.006]} />
           <meshBasicMaterial

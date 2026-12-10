@@ -1,13 +1,21 @@
 import { OrbitControls } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 
+import { isSmartphone } from '@/models/devices';
+import { useGameStore } from '@/store';
+
 import CameraRig from './CameraRig';
 import CustomerQueue3D from './CustomerQueue3D';
 import PcTower from './PcTower';
+import SmartphoneDevice from './SmartphoneDevice';
 import Workbench from './Workbench';
 import WorkshopRoom from './WorkshopRoom';
 
 export default function WorkshopScene() {
+  const isPhoneJob = useGameStore((state) =>
+    isSmartphone(state.bench.device),
+  );
+
   return (
     <Canvas
       shadows
@@ -38,9 +46,13 @@ export default function WorkshopScene() {
       {/* Cenário completo da oficina */}
       <WorkshopRoom />
 
-      {/* Bancada de precisão */}
+      {/* Bancada de precisão: PC ou celular conforme a ordem ativa */}
       <Workbench />
-      <PcTower position={[-0.45, 0.9, 0.05]} />
+      {isPhoneJob ? (
+        <SmartphoneDevice position={[0.2, 0.9, 0.16]} />
+      ) : (
+        <PcTower position={[-0.45, 0.9, 0.05]} />
+      )}
 
       {/* Clientes aguardando na recepção */}
       <CustomerQueue3D />

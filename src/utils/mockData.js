@@ -15,10 +15,13 @@ const CUSTOMERS = [
 
 /**
  * Serviços disponíveis por nível.
- * `faults` alimenta a bancada e a validação; `minLevel` controla o desbloqueio.
+ * `faults` alimenta a bancada e a validação; `minLevel` controla o desbloqueio;
+ * `deviceType` define se o atendimento é de PC ou celular.
  */
 const SERVICES = [
+  // Computadores
   {
+    deviceType: 'pc',
     description: 'Limpeza de poeira',
     faults: ['dust'],
     minLevel: 1,
@@ -26,6 +29,7 @@ const SERVICES = [
     maxPayout: 140,
   },
   {
+    deviceType: 'pc',
     description: 'Troca de HD',
     faults: ['storage_failing'],
     minLevel: 1,
@@ -33,6 +37,7 @@ const SERVICES = [
     maxPayout: 320,
   },
   {
+    deviceType: 'pc',
     description: 'Instalação de SSD',
     faults: ['storage_failing'],
     minLevel: 1,
@@ -40,6 +45,7 @@ const SERVICES = [
     maxPayout: 380,
   },
   {
+    deviceType: 'pc',
     description: 'Formatação',
     faults: ['no_os'],
     minLevel: 1,
@@ -47,6 +53,7 @@ const SERVICES = [
     maxPayout: 200,
   },
   {
+    deviceType: 'pc',
     description: 'Upgrade de RAM',
     faults: ['ram_insufficient'],
     minLevel: 1,
@@ -54,6 +61,7 @@ const SERVICES = [
     maxPayout: 260,
   },
   {
+    deviceType: 'pc',
     description: 'Limpeza + Upgrade de RAM',
     faults: ['dust', 'ram_insufficient'],
     minLevel: 2,
@@ -61,6 +69,7 @@ const SERVICES = [
     maxPayout: 400,
   },
   {
+    deviceType: 'pc',
     description: 'Troca de SSD + Limpeza',
     faults: ['storage_failing', 'dust'],
     minLevel: 2,
@@ -68,25 +77,53 @@ const SERVICES = [
     maxPayout: 460,
   },
   {
-    description: 'Revisão completa',
+    deviceType: 'pc',
+    description: 'Revisão completa do PC',
     faults: ['storage_failing', 'ram_insufficient', 'dust'],
     minLevel: 3,
     minPayout: 480,
     maxPayout: 680,
   },
+  // Celulares
   {
-    description: 'Formatação + SSD + RAM',
-    faults: ['no_os', 'storage_failing', 'ram_insufficient'],
-    minLevel: 4,
-    minPayout: 560,
-    maxPayout: 760,
+    deviceType: 'smartphone',
+    description: 'Troca de Tela Trincada',
+    faults: ['cracked_screen'],
+    minLevel: 1,
+    minPayout: 200,
+    maxPayout: 320,
   },
   {
-    description: 'Restauração premium',
-    faults: ['storage_failing', 'ram_insufficient', 'dust', 'no_os'],
+    deviceType: 'smartphone',
+    description: 'Substituição de Bateria Viciada',
+    faults: ['worn_battery'],
+    minLevel: 1,
+    minPayout: 120,
+    maxPayout: 200,
+  },
+  {
+    deviceType: 'smartphone',
+    description: 'Reparo de Conector USB-C',
+    faults: ['bad_charging_port'],
+    minLevel: 1,
+    minPayout: 90,
+    maxPayout: 160,
+  },
+  {
+    deviceType: 'smartphone',
+    description: 'Tela + Bateria + Limpeza Interna',
+    faults: ['cracked_screen', 'worn_battery', 'dust'],
+    minLevel: 3,
+    minPayout: 380,
+    maxPayout: 560,
+  },
+  {
+    deviceType: 'smartphone',
+    description: 'Reparo completo do celular',
+    faults: ['cracked_screen', 'worn_battery', 'bad_charging_port', 'dust'],
     minLevel: 5,
-    minPayout: 700,
-    maxPayout: 980,
+    minPayout: 550,
+    maxPayout: 800,
   },
 ];
 
@@ -112,6 +149,7 @@ export const generateMockOrder = (level = 1) => {
   return {
     id: createId(),
     customerName: pick(CUSTOMERS),
+    deviceType: service.deviceType,
     description: service.description,
     faults: [...service.faults],
     payout: Math.round(

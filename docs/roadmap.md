@@ -218,6 +218,25 @@ Demo    M0    M1    ────M2──────  ────M3────
 - [x] Upgrades comprados, aplicados e persistidos após reload.
 - [x] `pnpm lint` e `pnpm build` limpos.
 
+## Fase 7 — Multi-dispositivo: smartphones ✅
+
+> Executada após a Fase 6. Detalhes em `docs/checklist.md`.
+
+### Entregáveis
+
+- Modelo de dispositivos (`pc` / `smartphone`) e catálogo de peças de celular.
+- `SmartphoneDevice` 3D com tela removível, parafusos pentalobe, bateria e conector USB-C.
+- Mecânicas de bancada compartilhadas entre PC e celular (hover, parafusos, acesso, poeira).
+- Ordens de celular no gerador, com combos em níveis altos.
+- Validação específica de celular e persistência v6.
+
+### Definição de Pronto
+
+- [x] Reparo completo de celular jogável (abrir, trocar peças, fechar).
+- [x] Ordens de PC continuam funcionando.
+- [x] Save da Fase 6 migra sem perda.
+- [x] `pnpm lint` e `pnpm build` limpos.
+
 ---
 
 ## Backlog pós-MVP (não estimado)
