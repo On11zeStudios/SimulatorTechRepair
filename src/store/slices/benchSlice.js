@@ -1,6 +1,12 @@
+import { isDeviceOpen, isSmartphone } from '@/models/devices';
 import { getPartById } from '@/models/partCatalog';
 import { hasUpgrade } from '@/models/upgrades';
 import { clamp } from '@/utils/math';
+
+const accessClosedMessage = (device) =>
+  isSmartphone(device)
+    ? 'Abra a tela do aparelho primeiro.'
+    : 'Abra a tampa lateral primeiro.';
 
 export const INITIAL_BENCH_STATE = {
   device: null,
@@ -29,7 +35,7 @@ export const createBenchSlice = (set, get) => ({
     const { device } = get().bench;
 
     if (!device) return { ok: false, reason: 'no_device' };
-    if (device.sidePanelRemoved) return { ok: false, reason: 'panel_removed' };
+    if (isDeviceOpen(device)) return { ok: false, reason: 'panel_removed' };
 
     const screw = device.screws.find((item) => item.id === screwId);
     if (!screw || screw.removed) return { ok: false, reason: 'already_removed' };
@@ -59,7 +65,7 @@ export const createBenchSlice = (set, get) => ({
     const { device } = get().bench;
 
     if (!device) return { ok: false, reason: 'no_device' };
-    if (device.sidePanelRemoved) return { ok: false, reason: 'panel_removed' };
+    if (isDeviceOpen(device)) return { ok: false, reason: 'panel_removed' };
 
     const hasPendingScrews = device.screws.some((screw) => !screw.removed);
     if (!hasPendingScrews) return { ok: false, reason: 'already_removed' };
@@ -90,6 +96,7 @@ export const createBenchSlice = (set, get) => ({
     const { device } = get().bench;
 
     if (!device) return { ok: false, reason: 'no_device' };
+    if (isSmartphone(device)) return { ok: false, reason: 'wrong_device' };
 
     if (!device.sidePanelRemoved) {
       const pendingScrews = device.screws.filter((screw) => !screw.removed);
@@ -127,16 +134,86 @@ export const createBenchSlice = (set, get) => ({
   },
 
   /**
+   * Abre/fecha a tela do celular (acesso principal).
+   * Abrir exige parafusos soltos e move a tela antiga para o inventário
+   * (ou descarta, se danificada). Fechar exige uma tela instalada.
+   */
+  toggleScreen: () => {
+    const { device } = get().bench;
+
+    if (!device) return { ok: false, reason: 'no_device' };
+    if (!isSmartphone(device)) return { ok: false, reason: 'wrong_device' };
+
+    if (!device.screenRemoved) {
+      const pendingScrews = device.screws.filter((screw) => !screw.removed);
+
+      if (pendingScrews.length > 0) {
+        get().pushToast('warning', 'Remova os parafusos primeiro.');
+        return { ok: false, reason: 'screws_pending' };
+      }
+
+      const installedScreen = device.slots.screen;
+      const slots = { ...device.slots };
+      let message = 'Tela removida: interior exposto.';
+
+      if (installedScreen) {
+        const catalogPart = getPartById(installedScreen.partId);
+
+        if (installedScreen.condition >= 60) {
+          get().addItem(installedScreen.partId);
+          message = `${catalogPart?.name ?? 'Tela'} guardada no inventário.`;
+        } else {
+          message = `${catalogPart?.name ?? 'Tela'} danificada foi descartada.`;
+        }
+
+        slots.screen = null;
+      }
+
+      set((state) => ({
+        bench: {
+          ...state.bench,
+          device: { ...state.bench.device, screenRemoved: true, slots },
+        },
+      }));
+      get().pushToast('info', message);
+
+      return { ok: true };
+    }
+
+    if (!device.slots.screen) {
+      get().pushToast('warning', 'Instale uma tela antes de fechar o aparelho.');
+      return { ok: false, reason: 'missing_screen' };
+    }
+
+    set((state) => ({
+      bench: {
+        ...state.bench,
+        device: {
+          ...state.bench.device,
+          screenRemoved: false,
+          screws: state.bench.device.screws.map((screw) => ({
+            ...screw,
+            removed: false,
+          })),
+        },
+      },
+    }));
+    get().pushToast('success', 'Tela encaixada e parafusos apertados.');
+
+    return { ok: true };
+  },
+
+  /**
    * Remove uma peça interna e devolve ao inventário.
-   * Regra: só com a tampa lateral aberta.
+   * Regra: só com o acesso principal aberto (tampa ou tela).
    */
   removePart: (slot) => {
     const { device } = get().bench;
 
     if (!device) return { ok: false, reason: 'no_device' };
 
-    if (!device.sidePanelRemoved) {
-      get().pushToast('warning', 'Abra a tampa lateral primeiro.');
+    if (!isDeviceOpen(device)) {
+      get().pushToast('warning', accessClosedMessage(device));
       return { ok: false, reason: 'panel_closed' };
     }
 
@@ -179,8 +256,8 @@ export const createBenchSlice = (set, get) => ({
       return { ok: false, reason: 'no_device' };
     }
 
-    if (!device.sidePanelRemoved) {
-      get().pushToast('warning', 'Abra a tampa lateral primeiro.');
+    if (!isDeviceOpen(device)) {
+      get().pushToast('warning', accessClosedMessage(device));
       return { ok: false, reason: 'panel_closed' };
     }
 
@@ -229,8 +306,8 @@ export const createBenchSlice = (set, get) => ({
 
     if (!device) return { ok: false, reason: 'no_device' };
 
-    if (!device.sidePanelRemoved) {
-      get().pushToast('warning', 'Abra a tampa lateral primeiro.');
+    if (!isDeviceOpen(device)) {
+      get().pushToast('warning', accessClosedMessage(device));
       return { ok: false, reason: 'panel_closed' };
     }
 

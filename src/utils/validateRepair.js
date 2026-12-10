@@ -1,3 +1,5 @@
+import { isDeviceOpen, isSmartphone } from '@/models/devices';
+
 /**
  * Grupos de peças exigidos por falha revelada no diagnóstico.
  * Cada grupo é satisfeito se QUALQUER um dos slots tiver peça nova.
@@ -6,6 +8,9 @@ const REQUIRED_GROUPS_BY_FAULT = {
   storage_failing: [{ label: 'armazenamento', slots: ['storage'] }],
   no_os: [{ label: 'armazenamento', slots: ['storage'] }],
   ram_insufficient: [{ label: 'memória RAM', slots: ['ram1', 'ram2'] }],
+  cracked_screen: [{ label: 'tela', slots: ['screen'] }],
+  worn_battery: [{ label: 'bateria', slots: ['battery'] }],
+  bad_charging_port: [{ label: 'conector USB-C', slots: ['chargingPort'] }],
 };
 
 const collectRequiredGroups = (faults) => {
@@ -23,8 +28,8 @@ const collectRequiredGroups = (faults) => {
 /**
  * Valida se o reparo da bancada pode ser entregue.
  *
- * Regras (MVP):
- * 1. Tampa lateral recolocada.
+ * Regras:
+ * 1. Acesso principal fechado (tampa lateral no PC, tela no celular).
  * 2. Todos os parafusos apertados (nenhum removido).
  * 3. Interior limpo quando a ordem envolve poeira (`dust`).
  * 4. Peça nova instalada no slot exigido pelas falhas reveladas.
@@ -42,10 +47,20 @@ export const validateRepair = (device) => {
     return { ok: false, issues, messages: issues.map((issue) => issue.message) };
   }
 
-  if (device.sidePanelRemoved) {
+  if (isDeviceOpen(device)) {
     issues.push({
       code: 'panel_open',
-      message: 'Recoloque a tampa lateral.',
+      message: isSmartphone(device)
+        ? 'Encaixe a tela do aparelho.'
+        : 'Recoloque a tampa lateral.',
+    });
+  }
+
+  // Defensivo: um celular fechado precisa ter a tela encaixada no slot.
+  if (isSmartphone(device) && !device.screenRemoved && !device.slots?.screen) {
+    issues.push({
+      code: 'missing_screen',
+      message: 'Instale a tela frontal do aparelho.',
     });
   }
 

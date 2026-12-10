@@ -12,7 +12,7 @@ import { createShopSlice, INITIAL_SHOP_STATE } from './slices/shopSlice';
 import { createUiSlice, INITIAL_UI_STATE } from './slices/uiSlice';
 
 const STORAGE_KEY = 'str-save';
-const SAVE_VERSION = 5;
+const SAVE_VERSION = 6;
 
 const createInitialGameState = () => ({
   shop: { ...INITIAL_SHOP_STATE },
@@ -109,6 +109,31 @@ export const useGameStore = create()(
                   },
                 }
               : migrated.bench,
+          };
+        }
+
+        // v6 introduz celulares: ordens antigas ganham `deviceType`.
+        if (version < 6) {
+          const orders = migrated.orders ?? {};
+          const withDeviceType = (order) =>
+            order ? { ...order, deviceType: order.deviceType ?? 'pc' } : order;
+
+          migrated = {
+            ...migrated,
+            inventory: {
+              ...(migrated.inventory ?? {}),
+              stock: { ...(migrated.inventory?.stock ?? {}) },
+            },
+            orders: {
+              ...orders,
+              availableOrders: (orders.availableOrders ?? []).map(
+                withDeviceType,
+              ),
+              completedOrders: (orders.completedOrders ?? []).map(
+                withDeviceType,
+              ),
+              activeOrder: null,
+            },
           };
         }
 

@@ -1,20 +1,15 @@
-import { useEffect, useRef } from 'react';
-
 import { getPartById } from '@/models/partCatalog';
 import { hasUpgrade } from '@/models/upgrades';
 import { useGameStore } from '@/store';
 import { playInstallSound, playScrewSound } from '@/utils/soundEffects';
 
 import DustLayer from './DustLayer';
+import InteractiveMesh from './InteractiveMesh';
 
 const CASE_WIDTH = 0.24;
 const CASE_HEIGHT = 0.46;
 const CASE_DEPTH = 0.46;
 const PANEL_THICKNESS = 0.006;
-
-const HOVER_EMISSIVE = '#2e7bff';
-const BASE_EMISSIVE = '#000000';
-const HOVER_INTENSITY = 0.5;
 
 // Cantos da tampa: [y, z] em sinal (-1 | 1).
 const SCREW_OFFSETS = [
@@ -34,64 +29,6 @@ const PANEL_ATTACHED_POSITION = [
   0,
 ];
 const PANEL_DETACHED_POSITION = [0.34, PANEL_THICKNESS / 2, 0];
-
-/**
- * Hover de alta frequência sem re-render:
- * o material do mesh é mutado diretamente via ref.
- */
-function useHoverHighlight() {
-  const meshRef = useRef(null);
-  const isHovered = useRef(false);
-
-  const setHighlight = (active) => {
-    const mesh = meshRef.current;
-    if (!mesh || isHovered.current === active) return;
-
-    isHovered.current = active;
-    mesh.material.emissive.set(active ? HOVER_EMISSIVE : BASE_EMISSIVE);
-    mesh.material.emissiveIntensity = active ? HOVER_INTENSITY : 0;
-    document.body.style.cursor = active ? 'pointer' : 'default';
-  };
-
-  useEffect(
-    () => () => {
-      document.body.style.cursor = 'default';
-    },
-    [],
-  );
-
-  return {
-    meshRef,
-    hoverProps: {
-      onPointerOver: (event) => {
-        event.stopPropagation();
-        setHighlight(true);
-      },
-      onPointerOut: (event) => {
-        event.stopPropagation();
-        setHighlight(false);
-      },
-    },
-  };
-}
-
-function InteractiveMesh({ onPress, children, ...meshProps }) {
-  const { meshRef, hoverProps } = useHoverHighlight();
-
-  return (
-    <mesh
-      ref={meshRef}
-      {...meshProps}
-      {...hoverProps}
-      onClick={(event) => {
-        event.stopPropagation();
-        onPress?.();
-      }}
-    >
-      {children}
-    </mesh>
-  );
-}
 
 function Screw({ screw, position, onPress }) {
   if (screw.removed) return null;

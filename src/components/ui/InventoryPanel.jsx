@@ -1,3 +1,4 @@
+import { isDeviceOpen } from '@/models/devices';
 import { getPartById } from '@/models/partCatalog';
 import { useGameStore } from '@/store';
 import { playInstallSound } from '@/utils/soundEffects';
@@ -10,8 +11,9 @@ const findEmptyCompatibleSlot = (device, part) =>
 export default function InventoryPanel() {
   const stock = useGameStore((state) => state.inventory.stock);
   const device = useGameStore((state) => state.bench.device);
-  const sidePanelRemoved = useGameStore((state) => state.bench.sidePanelRemoved);
   const installPart = useGameStore((state) => state.installPart);
+
+  const deviceOpen = isDeviceOpen(device);
 
   const stockEntries = Object.entries(stock).filter(([, quantity]) => quantity > 0);
 
@@ -29,7 +31,7 @@ export default function InventoryPanel() {
         <div>
           <h2 className="text-sm font-semibold text-ink">Inventário</h2>
           <p className="text-[11px] text-ink-muted">
-            {sidePanelRemoved ? 'Gabinete aberto' : 'Clique para instalar'}
+            {deviceOpen ? 'Aparelho aberto' : 'Clique para instalar'}
           </p>
         </div>
         <span className="rounded-md bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand tabular-nums">
@@ -50,7 +52,7 @@ export default function InventoryPanel() {
           if (!part) return null;
 
           const canInstallTarget = findEmptyCompatibleSlot(device, part);
-          const isReady = Boolean(sidePanelRemoved && canInstallTarget);
+          const isReady = Boolean(deviceOpen && canInstallTarget);
 
           return (
             <button
@@ -69,7 +71,16 @@ export default function InventoryPanel() {
                 <span className="block truncate text-sm font-semibold text-ink">
                   {part.name}
                 </span>
-                <span className="block text-[11px] text-ink-muted">
+                <span className="flex items-center gap-1.5 text-[11px] text-ink-muted">
+                  <span
+                    className={`rounded px-1 py-px text-[9px] font-semibold uppercase ${
+                      part.category === 'smartphone'
+                        ? 'bg-info/10 text-info'
+                        : 'bg-inset text-ink-soft'
+                    }`}
+                  >
+                    {part.category === 'smartphone' ? 'Celular' : 'PC'}
+                  </span>
                   {part.compatibleSlots.join(' · ')}
                 </span>
               </span>
@@ -83,7 +94,7 @@ export default function InventoryPanel() {
       </div>
 
       <p className="border-t border-line px-4 py-2 text-[10px] text-ink-muted">
-        Peças removidas do PC voltam para cá automaticamente.
+        Peças removidas do aparelho voltam para cá automaticamente.
       </p>
     </aside>
   );

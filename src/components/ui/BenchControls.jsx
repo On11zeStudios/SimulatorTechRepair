@@ -1,3 +1,4 @@
+import { isDeviceOpen, isSmartphone } from '@/models/devices';
 import { useGameStore } from '@/store';
 import { formatCurrency } from '@/utils/format';
 import { playAirSpraySound, playCashSound } from '@/utils/soundEffects';
@@ -14,9 +15,9 @@ export default function BenchControls() {
 
   // Estado derivado (não armazenado): o checklist reflete o device atual.
   const repairCheck = validateRepair(device);
-  const sidePanelRemoved = device?.sidePanelRemoved ?? false;
+  const deviceOpen = isDeviceOpen(device);
   const dust = device?.dust ?? 0;
-  const canClean = sidePanelRemoved && dust > 0;
+  const canClean = deviceOpen && dust > 0;
 
   if (stage === 'idle' || !device || !activeOrder) return null;
 
@@ -130,7 +131,9 @@ export default function BenchControls() {
       </button>
 
       <p className="mt-2 text-center text-[10px] text-ink-muted">
-        Clique nos parafusos, na tampa e na peça interna da torre.
+        {isSmartphone(device)
+          ? 'Clique nos parafusos, na tela e nos componentes internos.'
+          : 'Clique nos parafusos, na tampa e na peça interna da torre.'}
       </p>
     </aside>
   );
