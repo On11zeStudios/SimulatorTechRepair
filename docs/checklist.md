@@ -223,3 +223,49 @@ foram movidos para o backlog pós-MVP. O áudio foi implementado com Web Audio p
 - [x] Teste CDP: fechar o dia duas vezes não cobra aluguel duplicado
 - [x] Reload preserva Dia 2, relógio zerado e histórico, com bancada limpa
 - [x] `pnpm lint` e `pnpm build` sem erros
+
+## Fase 10 — Repaginação da oficina, personagens e gestão
+
+### Oficina
+
+- [x] Piso porcelanato com textura procedural, paredes acetinadas, rodapés metálicos e faixa arquitetônica
+- [x] Vitrine com esquadrias metálicas pretas, portas duplas de vidro, puxadores inox e adesivos técnicos
+- [x] Letreiro luminoso 3D com o nome da loja via CanvasTexture emissiva
+- [x] Edição do nome da loja no HUD e na pausa, atualizando o letreiro em tempo real
+- [x] Balcão com tampo amadeirado, frente ripada e terminal de atendimento
+- [x] Estantes industriais com caixas proporcionais ao estoque total
+- [x] Monitor de diagnóstico articulado com tela dinâmica (standby/telemetria)
+- [x] Rádio 3D no balcão
+
+### Personagens
+
+- [x] `HumanCharacter3D` com rosto, olhos, sobrancelhas, cabelo, pescoço, tronco, braços articulados, pernas e calçados
+- [x] Materiais de tecido fosco e pele natural
+- [x] `TechnicianAvatar3D` com jaleco Navy, crachá, headset e óculos
+- [x] Técnico na bancada durante reparos e na recepção no modo loja com bancada livre (lerp em useFrame)
+- [x] Clientes remodelados na fila e no fluxo de saída
+
+### Atendimento
+
+- [x] Cliente que chega carrega a maleta de transporte
+- [x] Ao aceitar a ordem, o cliente caminha até o balcão e sai pela porta
+- [x] Maleta no balcão enquanto a ordem está ativa
+- [x] Feedback positivo ao concluir o reparo
+- [x] Fila zerada ao encerrar o expediente (`availableOrders = []`)
+
+### Gestão e áudio
+
+- [x] `LedgerModal` com dia, descrição, categoria, valor colorido e resumo
+- [x] Saldo do caixa clicável e feedback flutuante de +R$ / -R$ por 1,8 s
+- [x] Rádio procedural via Web Audio API com 3 faixas
+- [x] Controles de ligar/desligar e trocar faixa no HUD, respeitando o mute
+- [x] Persistência v8 de `shopName`, `radioEnabled` e `radioTrack`
+
+### Validação
+
+- [x] Teste CDP: nome editado no HUD persistido no save v8
+- [x] Teste CDP: `LedgerModal` abre pelo saldo
+- [x] Teste CDP: rádio liga e troca de faixa sem erros
+- [x] Teste CDP: encerrar o dia com 2 clientes zera a fila e inicia o Dia 2 às 08:00
+- [x] Reload preserva nome, rádio e dia, com bancada limpa
+- [x] `pnpm lint` e `pnpm build` sem erros
