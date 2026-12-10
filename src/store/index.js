@@ -12,7 +12,7 @@ import { createShopSlice, INITIAL_SHOP_STATE } from './slices/shopSlice';
 import { createUiSlice, INITIAL_UI_STATE } from './slices/uiSlice';
 
 const STORAGE_KEY = 'str-save';
-const SAVE_VERSION = 7;
+const SAVE_VERSION = 8;
 
 const createInitialGameState = () => ({
   shop: {
@@ -190,6 +190,22 @@ export const useGameStore = create()(
                 rent: 0,
               },
               lastRentDay: migrated.economy?.lastRentDay ?? 0,
+            },
+          };
+        }
+
+        // v8 consolida a identidade da loja e as preferências do rádio.
+        if (version < 8) {
+          migrated = {
+            ...migrated,
+            shop: {
+              ...(migrated.shop ?? {}),
+              shopName:
+                migrated.shop?.shopName ??
+                migrated.shop?.name ??
+                'Simulator Tech Repair',
+              radioEnabled: migrated.shop?.radioEnabled ?? false,
+              radioTrack: migrated.shop?.radioTrack ?? 'lofi-bench',
             },
           };
         }

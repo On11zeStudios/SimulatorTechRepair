@@ -4,6 +4,7 @@ import {
   summarizeDay,
 } from '@/models/dayCycle';
 import { getPartById } from '@/models/partCatalog';
+import { RADIO_TRACKS } from '@/models/radioTracks';
 import {
   getLevelForRepairs,
   MAX_REPUTATION,
@@ -19,7 +20,7 @@ import { clamp } from '@/utils/math';
 
 /** Estado inicial da loja — reutilizado pelo reset de "Nova Oficina". */
 export const INITIAL_SHOP_STATE = {
-  name: 'Tech Repair',
+  shopName: 'Simulator Tech Repair',
   level: 1,
   reputation: 0,
   day: 1,
@@ -27,13 +28,32 @@ export const INITIAL_SHOP_STATE = {
   dailyHistory: [],
   upgrades: {},
   soundEnabled: true,
+  radioEnabled: false,
+  radioTrack: RADIO_TRACKS[0].id,
   completedRepairs: 0,
 };
 
 export const createShopSlice = (set, get) => ({
   shop: { ...INITIAL_SHOP_STATE, upgrades: {} },
 
-  setShopName: (name) => set((state) => ({ shop: { ...state.shop, name } })),
+  setShopName: (shopName) =>
+    set((state) => ({ shop: { ...state.shop, shopName } })),
+
+  toggleRadio: () =>
+    set((state) => ({
+      shop: { ...state.shop, radioEnabled: !state.shop.radioEnabled },
+    })),
+
+  cycleRadioTrack: () =>
+    set((state) => {
+      const currentIndex = RADIO_TRACKS.findIndex(
+        (track) => track.id === state.shop.radioTrack,
+      );
+      const nextTrack =
+        RADIO_TRACKS[(currentIndex + 1) % RADIO_TRACKS.length];
+
+      return { shop: { ...state.shop, radioTrack: nextTrack.id } };
+    }),
 
   addReputation: (amount) =>
     set((state) => ({
@@ -92,6 +112,8 @@ export const createShopSlice = (set, get) => ({
   closeDay: () => {
     if (get().ui.daySummaryOpen) return { ok: false, reason: 'already_open' };
 
+    // Clientes remanescentes vão embora ao encerrar o expediente.
+    get().clearAvailableOrders();
     get().chargeDailyRent();
 
     const { shop, economy } = get();

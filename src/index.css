@@ -63,3 +63,21 @@
     color: var(--color-ink);
   }
 }
+
+@keyframes cash-float {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+.cash-delta {
+  animation: cash-float 1.8s var(--ease-out-ui) forwards;
+}
