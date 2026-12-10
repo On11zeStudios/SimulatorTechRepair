@@ -1,4 +1,4 @@
-import { isDeviceOpen, isSmartphone } from '@/models/devices';
+import { isSmartphone } from '@/models/devices';
 
 /**
  * Grupos de peças exigidos por falha revelada no diagnóstico.
@@ -47,20 +47,32 @@ export const validateRepair = (device) => {
     return { ok: false, issues, messages: issues.map((issue) => issue.message) };
   }
 
-  if (isDeviceOpen(device)) {
+  if (isSmartphone(device)) {
+    if (device.backCoverRemoved) {
+      issues.push({
+        code: 'back_cover_open',
+        message: 'Recoloque a tampa traseira.',
+      });
+    }
+
+    if (device.screenRemoved) {
+      issues.push({
+        code: 'panel_open',
+        message: 'Encaixe a tela do aparelho.',
+      });
+    }
+
+    // Defensivo: um celular fechado precisa ter a tela encaixada no slot.
+    if (!device.screenRemoved && !device.slots?.screen) {
+      issues.push({
+        code: 'missing_screen',
+        message: 'Instale a tela frontal do aparelho.',
+      });
+    }
+  } else if (device.sidePanelRemoved) {
     issues.push({
       code: 'panel_open',
-      message: isSmartphone(device)
-        ? 'Encaixe a tela do aparelho.'
-        : 'Recoloque a tampa lateral.',
-    });
-  }
-
-  // Defensivo: um celular fechado precisa ter a tela encaixada no slot.
-  if (isSmartphone(device) && !device.screenRemoved && !device.slots?.screen) {
-    issues.push({
-      code: 'missing_screen',
-      message: 'Instale a tela frontal do aparelho.',
+      message: 'Recoloque a tampa lateral.',
     });
   }
 

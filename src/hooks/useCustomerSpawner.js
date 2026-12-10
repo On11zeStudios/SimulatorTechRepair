@@ -13,10 +13,11 @@ const MAX_REPUTATION_SPEEDUP = 0.25;
  */
 export const useCustomerSpawner = () => {
   const paused = useGameStore((state) => state.ui.paused);
+  const daySummaryOpen = useGameStore((state) => state.ui.daySummaryOpen);
   const reputation = useGameStore((state) => state.shop.reputation);
 
   useEffect(() => {
-    if (paused) return undefined;
+    if (paused || daySummaryOpen) return undefined;
 
     let timeoutId;
     let cancelled = false;
@@ -43,5 +44,5 @@ export const useCustomerSpawner = () => {
       cancelled = true;
       clearTimeout(timeoutId);
     };
-  }, [paused, reputation]);
+  }, [paused, daySummaryOpen, reputation]);
 };

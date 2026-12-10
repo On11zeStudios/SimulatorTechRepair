@@ -1,13 +1,15 @@
 import { useEffect } from 'react';
 
 import { WorkshopScene } from '@/components/3d';
-import { HUD, PauseOverlay } from '@/components/ui';
+import { DaySummaryModal, HUD, PauseOverlay } from '@/components/ui';
 import { useCustomerSpawner } from '@/hooks/useCustomerSpawner';
+import { useShopClock } from '@/hooks/useShopClock';
 import { useGameStore } from '@/store';
 
 export default function App() {
   // 3. Estados / fluxo
   useCustomerSpawner();
+  useShopClock();
 
   // 4. Efeitos
   useEffect(() => {
@@ -16,6 +18,9 @@ export default function App() {
         useGameStore.getState();
 
       if (event.key === 'Escape') {
+        // O resumo do dia é obrigatório: Esc não fecha.
+        if (ui.daySummaryOpen) return;
+
         // Modal aberto tem prioridade: Esc fecha o modal, não pausa.
         if (ui.activePanel !== 'none') {
           setActivePanel('none');
@@ -29,7 +34,12 @@ export default function App() {
       const isCameraShortcut =
         event.key === 'c' || event.key === 'C' || event.key === 'Tab';
 
-      if (isCameraShortcut && !ui.paused && ui.activePanel === 'none') {
+      if (
+        isCameraShortcut &&
+        !ui.paused &&
+        !ui.daySummaryOpen &&
+        ui.activePanel === 'none'
+      ) {
         event.preventDefault();
         toggleCameraMode();
       }
@@ -51,6 +61,7 @@ export default function App() {
       <div className="pointer-events-none absolute inset-0 z-10">
         <HUD />
         <PauseOverlay />
+        <DaySummaryModal />
       </div>
     </div>
   );
