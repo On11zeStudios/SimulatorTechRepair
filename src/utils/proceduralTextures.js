@@ -173,3 +173,130 @@ export const createPsuLabelTexture = () => {
 
   return toTexture(canvas);
 };
+
+/** Piso técnico de porcelanato com rejunte sutil. */
+export const createFloorTexture = () => {
+  const { canvas, context } = createCanvas(512, 512);
+  const random = mulberry32(41);
+  const tileSize = 256;
+
+  context.fillStyle = '#141c28';
+  context.fillRect(0, 0, 512, 512);
+
+  for (let row = 0; row < 2; row += 1) {
+    for (let column = 0; column < 2; column += 1) {
+      const x = column * tileSize;
+      const y = row * tileSize;
+      context.fillStyle = '#2b3543';
+      context.fillRect(x + 4, y + 4, tileSize - 8, tileSize - 8);
+
+      for (let index = 0; index < 40; index += 1) {
+        context.fillStyle = `rgba(255,255,255,${random() * 0.035})`;
+        context.fillRect(
+          x + random() * tileSize,
+          y + random() * tileSize,
+          random() * 60,
+          random() * 3,
+        );
+      }
+
+      context.strokeStyle = 'rgba(10,16,26,0.35)';
+      context.lineWidth = 1;
+      for (let vein = 0; vein < 4; vein += 1) {
+        context.beginPath();
+        context.moveTo(x + random() * tileSize, y);
+        context.bezierCurveTo(
+          x + random() * tileSize,
+          y + tileSize * 0.33,
+          x + random() * tileSize,
+          y + tileSize * 0.66,
+          x + random() * tileSize,
+          y + tileSize,
+        );
+        context.stroke();
+      }
+    }
+  }
+
+  return toTexture(canvas);
+};
+
+/** Madeira nobre para o tampo da recepção. */
+export const createWoodTexture = () => {
+  const { canvas, context } = createCanvas(256, 128);
+  const random = mulberry32(9);
+
+  context.fillStyle = '#7a5236';
+  context.fillRect(0, 0, 256, 128);
+
+  for (let line = 0; line < 26; line += 1) {
+    context.strokeStyle = line % 2 === 0 ? 'rgba(50,28,14,0.35)' : 'rgba(255,220,180,0.12)';
+    context.lineWidth = 0.6 + random() * 1.8;
+    context.beginPath();
+    const startY = random() * 128;
+    context.moveTo(0, startY);
+    for (let x = 0; x <= 256; x += 16) {
+      context.lineTo(x, startY + Math.sin(x * 0.05 + line) * 3 + random() * 1.5);
+    }
+    context.stroke();
+  }
+
+  for (let knot = 0; knot < 3; knot += 1) {
+    context.strokeStyle = 'rgba(40,22,10,0.5)';
+    context.lineWidth = 1.5;
+    context.beginPath();
+    context.ellipse(random() * 256, random() * 128, 6 + random() * 6, 3 + random() * 3, 0, 0, Math.PI * 2);
+    context.stroke();
+  }
+
+  return toTexture(canvas);
+};
+
+/** Letreiro luminoso com o nome da loja. */
+export const createSignTexture = (shopName = 'Simulator Tech Repair') => {
+  const { canvas, context } = createCanvas(1024, 192);
+
+  context.fillStyle = '#070d17';
+  context.fillRect(0, 0, 1024, 192);
+  context.strokeStyle = '#2e7bff';
+  context.lineWidth = 8;
+  context.strokeRect(12, 12, 1000, 168);
+
+  let fontSize = 92;
+  const fontFor = (size) => `700 ${size}px Inter, system-ui, sans-serif`;
+  context.font = fontFor(fontSize);
+  while (context.measureText(shopName).width > 880 && fontSize > 28) {
+    fontSize -= 4;
+    context.font = fontFor(fontSize);
+  }
+
+  context.fillStyle = '#e8eef9';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(shopName, 512, 90);
+
+  context.fillStyle = '#2e7bff';
+  context.font = '600 26px Inter, system-ui, sans-serif';
+  context.fillText('ASSISTÊNCIA TÉCNICA · PC & SMARTPHONE', 512, 152);
+
+  return toTexture(canvas);
+};
+
+/** Adesivo técnico discreto para a vitrine. */
+export const createStorefrontDecalTexture = () => {
+  const { canvas, context } = createCanvas(512, 256);
+
+  context.clearRect(0, 0, 512, 256);
+  context.fillStyle = 'rgba(232,238,249,0.85)';
+  context.font = '700 44px Inter, system-ui, sans-serif';
+  context.textAlign = 'center';
+  context.fillText('AUTORIZADA', 256, 92);
+  context.fillStyle = '#2e7bff';
+  context.fillRect(96, 112, 320, 6);
+  context.fillStyle = 'rgba(232,238,249,0.7)';
+  context.font = '500 28px Inter, system-ui, sans-serif';
+  context.fillText('REPARO DE PC', 256, 164);
+  context.fillText('TROCA DE TELA', 256, 202);
+
+  return toTexture(canvas);
+};
