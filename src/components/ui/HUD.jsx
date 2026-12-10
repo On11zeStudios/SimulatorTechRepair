@@ -1,13 +1,15 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { formatClock } from '@/models/dayCycle';
 import { getLevelProgress } from '@/models/progression';
+import { getRadioTrack } from '@/models/radioTracks';
 import { useGameStore } from '@/store';
 import { formatCurrency } from '@/utils/format';
 import { setSoundMuted } from '@/utils/soundEffects';
 
 import BenchControls from './BenchControls';
 import InventoryPanel from './InventoryPanel';
+import LedgerModal from './LedgerModal';
 import OrderBoard from './OrderBoard';
 import PartsStoreModal from './PartsStoreModal';
 import UpgradesModal from './UpgradesModal';
@@ -18,6 +20,9 @@ const TOAST_TONES = {
   warning: 'border-warn/50',
   error: 'border-bad/50',
 };
+
+const CASH_FEEDBACK_MS = 1800;
+const SHOP_NAME_MAX_LENGTH = 40;
 
 function SoundIcon({ enabled }) {
   return (
@@ -47,11 +52,35 @@ function SoundIcon({ enabled }) {
   );
 }
 
+function RadioIcon({ enabled }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-4"
+      aria-hidden="true"
+    >
+      <rect x="3" y="8" width="18" height="12" rx="2" />
+      <path d="M7 8 17 4" />
+      <circle cx="9" cy="14" r="2.5" />
+      <path d="M14 12h4M14 16h4" />
+      {enabled && <path d="M20 5.5c1.2 1 1.2 2.5 0 3.5" />}
+    </svg>
+  );
+}
+
 export default function HUD() {
   // 3. Estados
   const cash = useGameStore((state) => state.economy.cash);
   const day = useGameStore((state) => state.shop.day);
   const clockMinutes = useGameStore((state) => state.shop.clockMinutes);
+  const shopName = useGameStore((state) => state.shop.shopName);
+  const radioEnabled = useGameStore((state) => state.shop.radioEnabled);
+  const radioTrack = useGameStore((state) => state.shop.radioTrack);
   const activeOrder = useGameStore((state) => state.orders.activeOrder);
   const closeDay = useGameStore((state) => state.closeDay);
   const completedRepairs = useGameStore((state) => state.shop.completedRepairs);
@@ -62,16 +91,36 @@ export default function HUD() {
   const toasts = useGameStore((state) => state.ui.toasts);
   const toggleCameraMode = useGameStore((state) => state.toggleCameraMode);
   const toggleSound = useGameStore((state) => state.toggleSound);
+  const toggleRadio = useGameStore((state) => state.toggleRadio);
+  const cycleRadioTrack = useGameStore((state) => state.cycleRadioTrack);
+  const setShopName = useGameStore((state) => state.setShopName);
   const setActivePanel = useGameStore((state) => state.setActivePanel);
   const pushToast = useGameStore((state) => state.pushToast);
   const dismissToast = useGameStore((state) => state.dismissToast);
+
+  const previousCash = useRef(cash);
+  const [cashDelta, setCashDelta] = useState(null);
+  const [isEditingName, setIsEditingName] = useState(false);
+  const [draftName, setDraftName] = useState(shopName);
 
   // 4. Efeitos
   useEffect(() => {
     setSoundMuted(!soundEnabled);
   }, [soundEnabled]);
 
+  useEffect(() => {
+    if (cash === previousCash.current) return undefined;
+
+    const delta = cash - previousCash.current;
+    previousCash.current = cash;
+    setCashDelta({ value: delta, key: Date.now() });
+
+    const timeoutId = setTimeout(() => setCashDelta(null), CASH_FEEDBACK_MS);
+    return () => clearTimeout(timeoutId);
+  }, [cash]);
+
   const levelProgress = getLevelProgress(completedRepairs);
+  const radioTrackName = getRadioTrack(radioTrack).name;
 
   // 5. Handlers
   const handleTogglePanel = (panel) =>
@@ -94,6 +143,32 @@ export default function HUD() {
     closeDay();
   };
 
+  const handleStartNameEdit = () => {
+    setDraftName(shopName);
+    setIsEditingName(true);
+  };
+
+  const handleCommitName = () => {
+    const nextName = draftName.trim();
+
+    if (nextName) {
+      setShopName(nextName.slice(0, SHOP_NAME_MAX_LENGTH));
+    } else {
+      setDraftName(shopName);
+    }
+
+    setIsEditingName(false);
+  };
+
+  const handleNameKeyDown = (event) => {
+    if (event.key === 'Enter') {
+      event.currentTarget.blur();
+    } else if (event.key === 'Escape') {
+      setDraftName(shopName);
+      event.currentTarget.blur();
+    }
+  };
+
   // 7. JSX
   return (
     <div className="flex h-full w-full flex-col gap-4 p-4">
@@ -103,17 +178,37 @@ export default function HUD() {
             TR
           </span>
           <div className="min-w-0">
-            <h1 className="truncate text-sm font-semibold">
-              <span className="text-brand">Simulator Tech Repair</span>
-              <span className="text-ink-muted"> - Alpha</span>
-            </h1>
+            {isEditingName ? (
+              <input
+                autoFocus
+                value={draftName}
+                maxLength={SHOP_NAME_MAX_LENGTH}
+                onChange={(event) => setDraftName(event.target.value)}
+                onBlur={handleCommitName}
+                onKeyDown={handleNameKeyDown}
+                aria-label="Nome da oficina"
+                className="shop-name-input h-7 w-56 rounded-control bg-inset px-2 text-sm font-semibold text-ink ring-1 ring-brand/60 focus:outline-none"
+              />
+            ) : (
+              <h1 className="truncate text-sm font-semibold">
+                <button
+                  type="button"
+                  onClick={handleStartNameEdit}
+                  title="Editar nome da loja"
+                  className="pointer-events-auto text-brand hover:underline"
+                >
+                  {shopName}
+                </button>
+                <span className="text-ink-muted"> - Alpha</span>
+              </h1>
+            )}
             <p className="text-[11px] text-ink-muted tabular-nums">
               Dia {day} · {formatClock(clockMinutes)} · expediente
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <div
             className="shop-level hidden w-32 md:block"
             title={`Reputação ${reputation}/100`}
@@ -136,13 +231,29 @@ export default function HUD() {
             </div>
           </div>
 
-          <div className="text-right">
+          <div className="relative text-right">
             <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">
               Caixa
             </p>
-            <p className="text-lg font-semibold leading-tight text-ink tabular-nums">
+            <button
+              type="button"
+              onClick={() => handleTogglePanel('ledger')}
+              title="Abrir extrato"
+              className="cash-balance-btn pointer-events-auto text-lg font-semibold leading-tight text-ink tabular-nums transition-colors duration-150 ease-out-ui hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+            >
               {formatCurrency(cash)}
-            </p>
+            </button>
+            {cashDelta && (
+              <span
+                key={cashDelta.key}
+                className={`cash-delta pointer-events-none absolute right-0 top-full text-xs font-semibold tabular-nums ${
+                  cashDelta.value >= 0 ? 'text-ok' : 'text-bad'
+                }`}
+              >
+                {cashDelta.value >= 0 ? '+' : '-'}
+                {formatCurrency(Math.abs(cashDelta.value))}
+              </span>
+            )}
           </div>
 
           <button
@@ -171,6 +282,30 @@ export default function HUD() {
             Upgrades
           </button>
 
+          <div className="flex items-center overflow-hidden rounded-control ring-1 ring-line">
+            <button
+              type="button"
+              onClick={toggleRadio}
+              aria-label={radioEnabled ? 'Desligar rádio' : 'Ligar rádio'}
+              aria-pressed={radioEnabled}
+              title={radioEnabled ? 'Desligar rádio' : 'Ligar rádio'}
+              className={`radio-toggle-btn pointer-events-auto grid h-9 w-9 place-items-center transition-colors duration-150 ease-out-ui hover:bg-white/5 ${
+                radioEnabled ? 'text-brand' : 'text-ink-soft'
+              }`}
+            >
+              <RadioIcon enabled={radioEnabled} />
+            </button>
+            <button
+              type="button"
+              onClick={cycleRadioTrack}
+              disabled={!radioEnabled}
+              title="Trocar faixa"
+              className="radio-track-btn h-9 border-l border-line px-2 text-[11px] font-semibold text-ink-soft transition-colors duration-150 ease-out-ui hover:text-ink disabled:cursor-not-allowed disabled:text-ink-muted"
+            >
+              {radioTrackName}
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={handleToggleSound}
@@ -193,7 +328,7 @@ export default function HUD() {
           <button
             type="button"
             onClick={() =>
-              pushToast('info', 'Configurações chegam na próxima fase.')
+              pushToast('info', 'Use Esc para abrir o menu de pausa.')
             }
             className="pointer-events-auto h-9 rounded-control px-3 text-sm font-semibold text-ink-soft transition-colors duration-150 ease-out-ui hover:bg-white/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
           >
@@ -231,6 +366,7 @@ export default function HUD() {
 
       <PartsStoreModal />
       <UpgradesModal />
+      <LedgerModal />
     </div>
   );
 }

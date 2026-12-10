@@ -9,6 +9,7 @@ import CustomerQueue3D from './CustomerQueue3D';
 import PartHoverLabel from './PartHoverLabel';
 import PcTower from './PcTower';
 import SmartphoneDevice from './SmartphoneDevice';
+import TechnicianAvatar3D from './TechnicianAvatar3D';
 import Workbench from './Workbench';
 import WorkshopRoom from './WorkshopRoom';
 
@@ -57,6 +58,9 @@ export default function WorkshopScene() {
 
       {/* Clientes aguardando na recepção */}
       <CustomerQueue3D />
+
+      {/* Avatar do jogador */}
+      <TechnicianAvatar3D />
 
       {/* Tooltip 3D do alvo em hover */}
       <PartHoverLabel />

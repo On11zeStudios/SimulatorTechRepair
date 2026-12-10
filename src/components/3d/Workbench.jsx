@@ -1,5 +1,7 @@
 import { useGameStore } from '@/store';
 
+import BenchMonitor from './BenchMonitor';
+
 const BENCH_TOP = 0.9;
 const SLAB_THICKNESS = 0.08;
 const LEG_HEIGHT = BENCH_TOP - SLAB_THICKNESS;
@@ -74,6 +76,9 @@ export default function Workbench() {
           />
         </mesh>
       ))}
+
+      {/* Monitor de diagnóstico */}
+      <BenchMonitor position={[-0.82, BENCH_TOP, -0.32]} rotation={[0, 0.55, 0]} />
 
       {/* Luminária articulada */}
       <group name="benchLamp">

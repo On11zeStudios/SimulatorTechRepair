@@ -276,6 +276,27 @@ Demo    M0    M1    ────M2──────  ────M3────
 - [x] Dia 2 reinicia às 08:00 com acumuladores zerados.
 - [x] `pnpm lint` e `pnpm build` limpos.
 
+## Fase 10 — Repaginação da oficina, personagens e gestão ✅
+
+> Executada após a Fase 9. Detalhes em `docs/checklist.md`.
+
+### Entregáveis
+
+- Oficina repaginada com texturas procedurais, vitrine detalhada, letreiro luminoso e
+  estantes proporcionais ao estoque.
+- Monitor de diagnóstico dinâmico na bancada.
+- Personagens humanos estilizados, avatar do técnico e coreografia de entrega dos clientes.
+- Livro-caixa, feedback de saldo e rádio Lo-Fi procedural.
+- Persistência v8 da identidade da loja e preferências do rádio.
+
+### Definição de Pronto
+
+- [x] Letreiro atualiza ao editar o nome e persiste após reload.
+- [x] Técnico e clientes renderizados sem erros.
+- [x] Fila zerada ao encerrar o expediente.
+- [x] Rádio e extrato funcionando pelo HUD.
+- [x] `pnpm lint` e `pnpm build` limpos.
+
 ---
 
 ## Backlog pós-MVP (não estimado)

@@ -61,6 +61,12 @@ export const createOrderSlice = (set, get) => ({
     return { ok: true };
   },
 
+  /** Fim do expediente: a recepção esvazia. */
+  clearAvailableOrders: () =>
+    set((state) => ({
+      orders: { ...state.orders, availableOrders: [] },
+    })),
+
   declineOrder: (orderId) =>
     set((state) => ({
       orders: {

@@ -7,6 +7,8 @@ export default function PauseOverlay() {
   // 3. Estados
   const paused = useGameStore((state) => state.ui.paused);
   const soundEnabled = useGameStore((state) => state.shop.soundEnabled);
+  const shopName = useGameStore((state) => state.shop.shopName);
+  const setShopName = useGameStore((state) => state.setShopName);
   const day = useGameStore((state) => state.shop.day);
   const cash = useGameStore((state) => state.economy.cash);
   const level = useGameStore((state) => state.shop.level);
@@ -121,7 +123,7 @@ export default function PauseOverlay() {
               Oficina de assistência técnica
             </p>
             <h2 id="pause-title" className="mt-1 text-xl font-semibold text-ink">
-              <span className="text-brand">Simulator Tech Repair</span>
+              <span className="text-brand">{shopName}</span>
               <span className="text-ink-muted"> · Alpha</span>
             </h2>
           </div>
@@ -130,7 +132,19 @@ export default function PauseOverlay() {
           </span>
         </div>
 
-        <div className="mt-4">{renderSummary()}</div>
+        <label className="mt-4 block">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">
+            Nome da oficina
+          </span>
+          <input
+            value={shopName}
+            maxLength={40}
+            onChange={(event) => setShopName(event.target.value)}
+            className="shop-name-input mt-1 h-9 w-full rounded-control bg-inset px-3 text-sm font-semibold text-ink ring-1 ring-line transition-[box-shadow] duration-150 ease-out-ui focus:outline-none focus:ring-2 focus:ring-brand/60"
+          />
+        </label>
+
+        <div className="mt-3">{renderSummary()}</div>
 
         <div className="mt-4">
           {isConfirmingReset ? renderResetConfirmation() : renderMainActions()}

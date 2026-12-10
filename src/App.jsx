@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 
 import { WorkshopScene } from '@/components/3d';
 import { DaySummaryModal, HUD, PauseOverlay } from '@/components/ui';
+import { useAmbientRadio } from '@/hooks/useAmbientRadio';
 import { useCustomerSpawner } from '@/hooks/useCustomerSpawner';
 import { useShopClock } from '@/hooks/useShopClock';
 import { useGameStore } from '@/store';
@@ -10,6 +11,7 @@ export default function App() {
   // 3. Estados / fluxo
   useCustomerSpawner();
   useShopClock();
+  useAmbientRadio();
 
   // 4. Efeitos
   useEffect(() => {
