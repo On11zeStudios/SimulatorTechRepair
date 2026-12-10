@@ -237,6 +237,26 @@ Demo    M0    M1    ────M2──────  ────M3────
 - [x] Save da Fase 6 migra sem perda.
 - [x] `pnpm lint` e `pnpm build` limpos.
 
+## Fase 8 — Realismo visual de hardware e clareza de interação 3D ✅
+
+> Executada após a Fase 7. Detalhes em `docs/checklist.md`.
+
+### Entregáveis
+
+- Tooltip 3D de identificação no hover, por store externo (sem re-render por frame).
+- Interior detalhado do PC: chassi com vidro temperado, placa-mãe, cooler, GPU, PSU, cabos,
+  RAM, HDD/SSD e baia vazia.
+- Interior detalhado do smartphone: placa lógica com blindagens EMI, bateria rotulada,
+  sub-placa USB-C, bobina e conjunto de tela com rachaduras.
+- Texturas procedurais via CanvasTexture (PCB, etiquetas e bateria).
+- Luminária articulada de bancada com iluminação dedicada no modo `bench`.
+
+### Definição de Pronto
+
+- [x] Cada peça é reconhecível a olho nu e identificada no hover.
+- [x] Interações de reparo continuam funcionando sem regressões.
+- [x] `pnpm lint` e `pnpm build` limpos.
+
 ---
 
 ## Backlog pós-MVP (não estimado)

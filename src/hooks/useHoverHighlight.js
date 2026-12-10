@@ -1,5 +1,9 @@
 import { useEffect, useRef } from 'react';
 
+import { Vector3 } from 'three';
+
+import { clearHoveredPart, setHoveredPart } from '@/hooks/usePartHover';
+
 const HOVER_EMISSIVE = '#2e7bff';
 const BASE_EMISSIVE = '#000000';
 const HOVER_INTENSITY = 0.5;
@@ -7,11 +11,16 @@ const HOVER_INTENSITY = 0.5;
 /**
  * Hover de alta frequência sem re-render:
  * o material do mesh é mutado diretamente via ref.
- * Reutilizado por todos os dispositivos 3D interativos.
+ * Também publica o alvo no store do tooltip 3D apenas na troca de alvo.
  */
-export const useHoverHighlight = () => {
+export const useHoverHighlight = ({
+  label,
+  status,
+  hoverOffset = 0.04,
+} = {}) => {
   const meshRef = useRef(null);
   const isHovered = useRef(false);
+  const worldPosition = useRef(new Vector3());
 
   const setHighlight = (active) => {
     const mesh = meshRef.current;
@@ -36,10 +45,24 @@ export const useHoverHighlight = () => {
       onPointerOver: (event) => {
         event.stopPropagation();
         setHighlight(true);
+
+        const mesh = meshRef.current;
+        if (mesh && label) {
+          mesh.getWorldPosition(worldPosition.current);
+          worldPosition.current.y += hoverOffset;
+          setHoveredPart({
+            id: mesh.uuid,
+            label,
+            status,
+            position: worldPosition.current.toArray(),
+          });
+        }
       },
       onPointerOut: (event) => {
         event.stopPropagation();
         setHighlight(false);
+
+        if (label) clearHoveredPart(meshRef.current?.uuid);
       },
     },
   };

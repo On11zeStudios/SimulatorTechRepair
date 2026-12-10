@@ -150,3 +150,43 @@ foram movidos para o backlog pós-MVP. O áudio foi implementado com Web Audio p
 - [x] Teste CDP: soltar parafusos, abrir tela, trocar bateria e tela, fechar e apertar
 - [x] Teste CDP: concluir a ordem, receber pagamento e reputação, sem erros no console
 - [x] `pnpm lint` e `pnpm build` sem erros
+
+## Fase 8 — Realismo visual de hardware e clareza de interação 3D
+
+### Tooltip 3D
+
+- [x] `usePartHover`: store externo com `useSyncExternalStore` (atualiza só na troca de alvo)
+- [x] `PartHoverLabel` com `<Html>` do Drei, `pointer-events-none` e estética Navy/Bright Blue
+- [x] `useHoverHighlight` e `InteractiveMesh` recebem nome/status da peça
+- [x] Tooltip exibido para parafusos, tampa, tela, armazenamento, RAM, placa-mãe, GPU, PSU e componentes do celular
+
+### Interior do PC
+
+- [x] Chassi com bandeja de placa-mãe, passa-cabos, baia frontal e tampa de vidro temperado
+- [x] Fonte de alimentação com grade de ventilação e etiqueta
+- [x] Cabos curvos (TubeGeometry + CatmullRomCurve3) ligando PSU, placa-mãe, GPU e armazenamento
+- [x] Placa-mãe com PCB texturizado, soquete, cooler com ventoinha, slots de RAM com travas e conectores 24-pin/SATA/VRM
+- [x] Placa de vídeo com backplate, coolers e conector PCIe
+- [x] Armazenamento com HDD 3.5" (carcaça metálica, etiqueta e prato) e SSD 2.5" (chassi fino e conector dourado)
+- [x] Baia vazia com contorno de encaixe
+- [x] Pentes de RAM com chips pretos e contatos dourados
+
+### Interior do Smartphone
+
+- [x] Chassi com bordas arredondadas, ilha de câmeras, botões, grade do alto-falante e USB-C
+- [x] Placa lógica compacta com blindagens EMI e conectores flex
+- [x] Bateria Li-Ion com rótulo procedural e cabo flat
+- [x] Sub-placa de carga com receptáculo USB-C, contatos dourados, bobina e alto-falante
+- [x] Conjunto de tela com moldura, câmera frontal, vidro reflexivo e teia de rachaduras especular
+- [x] Texturas procedurais via CanvasTexture (PCB, etiquetas e bateria)
+
+### Iluminação
+
+- [x] Luminária articulada de bancada com cabeça, lâmpada emissiva e spot dedicado
+- [x] Intensidade reforçada no modo de câmera `bench` e suave no modo `shop`
+
+### Validação
+
+- [x] Teste CDP: hover 3D identifica peças no PC e no celular
+- [x] Teste CDP: reparo completo de PC e celular sem regressões
+- [x] `pnpm lint` e `pnpm build` sem erros

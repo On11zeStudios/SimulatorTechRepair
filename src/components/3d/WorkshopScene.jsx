@@ -6,6 +6,7 @@ import { useGameStore } from '@/store';
 
 import CameraRig from './CameraRig';
 import CustomerQueue3D from './CustomerQueue3D';
+import PartHoverLabel from './PartHoverLabel';
 import PcTower from './PcTower';
 import SmartphoneDevice from './SmartphoneDevice';
 import Workbench from './Workbench';
@@ -56,6 +57,9 @@ export default function WorkshopScene() {
 
       {/* Clientes aguardando na recepção */}
       <CustomerQueue3D />
+
+      {/* Tooltip 3D do alvo em hover */}
+      <PartHoverLabel />
 
       {/* Transição suave entre as visões */}
       <CameraRig />
