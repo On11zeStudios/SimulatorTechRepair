@@ -56,6 +56,7 @@ const createSmartphoneDevice = (order, faults) => ({
   screws: PHONE_SCREW_IDS.map((id) => ({ id, removed: false })),
   sidePanelRemoved: false,
   screenRemoved: false,
+  backCoverRemoved: false,
   dust: faults.includes('dust') ? 80 : 20,
   osInstalled: true,
   faults,

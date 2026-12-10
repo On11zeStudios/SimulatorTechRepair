@@ -9,8 +9,10 @@ export default function BenchControls() {
   const stage = useGameStore((state) => state.bench.stage);
   const device = useGameStore((state) => state.bench.device);
   const activeOrder = useGameStore((state) => state.orders.activeOrder);
+  const phoneFlipped = useGameStore((state) => state.bench.phoneFlipped);
   const completeOrder = useGameStore((state) => state.completeOrder);
   const cleanDevice = useGameStore((state) => state.cleanDevice);
+  const togglePhoneFlip = useGameStore((state) => state.togglePhoneFlip);
   const pushToast = useGameStore((state) => state.pushToast);
 
   // Estado derivado (não armazenado): o checklist reflete o device atual.
@@ -25,6 +27,10 @@ export default function BenchControls() {
   const handleClean = () => {
     const result = cleanDevice();
     if (result.ok) playAirSpraySound();
+  };
+
+  const handleFlipPhone = () => {
+    togglePhoneFlip();
   };
 
   const handleFinishRepair = () => {
@@ -89,6 +95,16 @@ export default function BenchControls() {
         </span>
       </div>
 
+      {isSmartphone(device) && (
+        <button
+          type="button"
+          onClick={handleFlipPhone}
+          className="flip-phone-btn mt-2 h-8 w-full rounded-control bg-elevated text-xs font-semibold text-ink-soft ring-1 ring-line transition-colors duration-150 ease-out-ui hover:text-ink hover:ring-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+        >
+          Virar Celular ({phoneFlipped ? 'Verso → Frente' : 'Frente → Verso'})
+        </button>
+      )}
+
       <div className="mt-2 rounded-control bg-inset p-2.5">
         <div className="flex items-center justify-between text-[11px]">
           <span className="text-ink-muted">Poeira interna</span>
@@ -132,7 +148,7 @@ export default function BenchControls() {
 
       <p className="mt-2 text-center text-[10px] text-ink-muted">
         {isSmartphone(device)
-          ? 'Clique nos parafusos, na tela e nos componentes internos.'
+          ? 'Vire o aparelho para acessar a tampa traseira ou a tela.'
           : 'Clique nos parafusos, na tampa e na peça interna da torre.'}
       </p>
     </aside>
