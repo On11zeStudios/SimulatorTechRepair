@@ -297,6 +297,24 @@ Demo    M0    M1    ────M2──────  ────M3────
 - [x] Rádio e extrato funcionando pelo HUD.
 - [x] `pnpm lint` e `pnpm build` limpos.
 
+## Fase 11 — Identidade visual, bundle e produção ✅
+
+> Executada após a Fase 10. Detalhes em `docs/checklist.md`.
+
+### Entregáveis
+
+- Favicon SVG próprio e metadados de SEO/Open Graph.
+- Divisão de chunks de fornecedores para cache entre deploys.
+- Configuração de produção da Vercel (rewrite SPA, cache e headers).
+- README completo do projeto.
+
+### Definição de Pronto
+
+- [x] `/favicon.svg` servido sem 404.
+- [x] Chunks `vendor-three`, `vendor-r3f` e `vendor-react` separados.
+- [x] `vercel.json` válido com rewrite e headers.
+- [x] `pnpm lint` e `pnpm build` limpos.
+
 ---
 
 ## Backlog pós-MVP (não estimado)
