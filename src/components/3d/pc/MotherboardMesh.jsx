@@ -9,7 +9,9 @@ import { COPPER, DARK_METAL, GOLD_CONTACT, PCB_DARK } from './materials';
 
 const RAM_SLOT_Z = [0.015, 0.05, 0.085, 0.12];
 const RAM_LATCH_COLORS = ['#e8eef9', '#a9b8ce', '#e8eef9', '#a9b8ce'];
-const COOLER_FIN_Z = [-0.075, -0.069, -0.063, -0.057, -0.051, -0.045, -0.039, -0.033, -0.027];
+const COOLER_FIN_Z = [
+  -0.075, -0.069, -0.063, -0.057, -0.051, -0.045, -0.039, -0.033, -0.027,
+];
 const CAPACITOR_Y = [0.11, 0.09, 0.05, -0.08];
 
 export default function MotherboardMesh({ device, position = [0, 0, 0] }) {
@@ -117,10 +119,18 @@ export default function MotherboardMesh({ device, position = [0, 0, 0] }) {
         ))}
 
         {ram1 && (
-          <RamStickMesh position={[0.018, 0.03, RAM_SLOT_Z[0]]} part={ram1} slotIndex={1} />
+          <RamStickMesh
+            position={[0.018, 0.03, RAM_SLOT_Z[0]]}
+            part={ram1}
+            slotIndex={1}
+          />
         )}
         {ram2 && (
-          <RamStickMesh position={[0.018, 0.03, RAM_SLOT_Z[2]]} part={ram2} slotIndex={2} />
+          <RamStickMesh
+            position={[0.018, 0.03, RAM_SLOT_Z[2]]}
+            part={ram2}
+            slotIndex={2}
+          />
         )}
 
         {/* Slot PCIe com trava */}
@@ -161,7 +171,11 @@ export default function MotherboardMesh({ device, position = [0, 0, 0] }) {
           <meshStandardMaterial color="#c7cfda" metalness={0.9} roughness={0.2} />
         </mesh>
         {CAPACITOR_Y.map((capacitorY) => (
-          <mesh key={capacitorY} position={[0.008, capacitorY, -0.11]} rotation={[0, 0, Math.PI / 2]}>
+          <mesh
+            key={capacitorY}
+            position={[0.008, capacitorY, -0.11]}
+            rotation={[0, 0, Math.PI / 2]}
+          >
             <cylinderGeometry args={[0.003, 0.003, 0.012, 8]} />
             <meshStandardMaterial color="#1e2e47" metalness={0.6} roughness={0.4} />
           </mesh>

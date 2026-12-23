@@ -29,11 +29,7 @@ export default function FanMesh({
 
       {angles.map((angle) => (
         <group key={angle} rotation={[0, angle, 0]}>
-          <mesh
-            position={[radius * 0.52, 0.001, 0]}
-            rotation={[0, 0.38, 0]}
-            castShadow
-          >
+          <mesh position={[radius * 0.52, 0.001, 0]} rotation={[0, 0.38, 0]} castShadow>
             <boxGeometry args={[radius * 0.82, 0.002, radius * 0.22]} />
             <meshStandardMaterial color={color} roughness={0.45} metalness={0.15} />
           </mesh>

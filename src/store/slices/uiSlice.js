@@ -18,17 +18,13 @@ export const createUiSlice = (set) => ({
   setActivePanel: (panel) =>
     set((state) => ({ ui: { ...state.ui, activePanel: panel } })),
 
-  togglePause: () =>
-    set((state) => ({ ui: { ...state.ui, paused: !state.ui.paused } })),
+  togglePause: () => set((state) => ({ ui: { ...state.ui, paused: !state.ui.paused } })),
 
-  openDaySummary: () =>
-    set((state) => ({ ui: { ...state.ui, daySummaryOpen: true } })),
+  openDaySummary: () => set((state) => ({ ui: { ...state.ui, daySummaryOpen: true } })),
 
-  closeDaySummary: () =>
-    set((state) => ({ ui: { ...state.ui, daySummaryOpen: false } })),
+  closeDaySummary: () => set((state) => ({ ui: { ...state.ui, daySummaryOpen: false } })),
 
-  setCameraMode: (mode) =>
-    set((state) => ({ ui: { ...state.ui, cameraMode: mode } })),
+  setCameraMode: (mode) => set((state) => ({ ui: { ...state.ui, cameraMode: mode } })),
 
   toggleCameraMode: () =>
     set((state) => ({
@@ -41,17 +37,15 @@ export const createUiSlice = (set) => ({
   beginDrag: (partId) =>
     set((state) => ({ ui: { ...state.ui, dragPayload: { partId } } })),
 
-  endDrag: () =>
-    set((state) => ({ ui: { ...state.ui, dragPayload: null } })),
+  endDrag: () => set((state) => ({ ui: { ...state.ui, dragPayload: null } })),
 
   pushToast: (kind, message) =>
     set((state) => ({
       ui: {
         ...state.ui,
-        toasts: [
-          ...state.ui.toasts,
-          { id: createId(), kind, message },
-        ].slice(-MAX_TOASTS),
+        toasts: [...state.ui.toasts, { id: createId(), kind, message }].slice(
+          -MAX_TOASTS,
+        ),
       },
     })),
 

@@ -24,9 +24,7 @@ export default function PartHoverLabel() {
           {part.label}
         </p>
         {part.status && (
-          <p className="whitespace-nowrap text-[10px] text-ink-muted">
-            {part.status}
-          </p>
+          <p className="whitespace-nowrap text-[10px] text-ink-muted">{part.status}</p>
         )}
       </div>
     </Html>

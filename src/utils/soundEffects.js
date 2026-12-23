@@ -51,10 +51,7 @@ const playTone = ({
   oscillator.frequency.setValueAtTime(frequency, startTime);
 
   if (slideTo) {
-    oscillator.frequency.exponentialRampToValueAtTime(
-      slideTo,
-      startTime + duration,
-    );
+    oscillator.frequency.exponentialRampToValueAtTime(slideTo, startTime + duration);
   }
 
   envelope.gain.setValueAtTime(0.0001, startTime);
@@ -99,7 +96,13 @@ const playNoise = ({ duration, filterFrequency, gain = 0.2 }) => {
 
 /** Clique metálico curto: parafuso sendo removido ou apertado. */
 export const playScrewSound = () => {
-  playTone({ frequency: 2400, slideTo: 1500, duration: 0.06, type: 'square', gain: 0.16 });
+  playTone({
+    frequency: 2400,
+    slideTo: 1500,
+    duration: 0.06,
+    type: 'square',
+    gain: 0.16,
+  });
   playTone({ frequency: 900, duration: 0.05, type: 'triangle', gain: 0.1, delay: 0.02 });
 };
 

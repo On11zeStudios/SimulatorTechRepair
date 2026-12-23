@@ -13,11 +13,7 @@ const HOVER_INTENSITY = 0.5;
  * o material do mesh é mutado diretamente via ref.
  * Também publica o alvo no store do tooltip 3D apenas na troca de alvo.
  */
-export const useHoverHighlight = ({
-  label,
-  status,
-  hoverOffset = 0.04,
-} = {}) => {
+export const useHoverHighlight = ({ label, status, hoverOffset = 0.04 } = {}) => {
   const meshRef = useRef(null);
   const isHovered = useRef(false);
   const worldPosition = useRef(new Vector3());

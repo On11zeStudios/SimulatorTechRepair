@@ -4,7 +4,11 @@ import { COPPER } from '../pc/materials';
 const BOARD_SIZE = [0.07, 0.002, 0.014];
 
 /** Sub-placa inferior com receptáculo USB-C, bobina e alto-falante. */
-export default function ChargingBoardMesh({ position = [0, 0, 0], part = null, onPress }) {
+export default function ChargingBoardMesh({
+  position = [0, 0, 0],
+  part = null,
+  onPress,
+}) {
   return (
     <group position={position} name="phone-charging-board">
       <mesh castShadow>
@@ -28,7 +32,11 @@ export default function ChargingBoardMesh({ position = [0, 0, 0], part = null, o
         <meshStandardMaterial color="#1b1f27" roughness={0.8} />
       </mesh>
       {[-0.006, -0.003, 0.0, 0.003, 0.006].map((holeZ) => (
-        <mesh key={holeZ} position={[-0.026, 0.0045, holeZ]} rotation={[Math.PI / 2, 0, 0]}>
+        <mesh
+          key={holeZ}
+          position={[-0.026, 0.0045, holeZ]}
+          rotation={[Math.PI / 2, 0, 0]}
+        >
           <cylinderGeometry args={[0.0007, 0.0007, 0.001, 6]} />
           <meshStandardMaterial color="#050a12" />
         </mesh>

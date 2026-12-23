@@ -57,10 +57,7 @@ export default function BenchControls() {
     return (
       <ul className="space-y-1">
         {issues.map((issue) => (
-          <li
-            key={issue.code}
-            className="flex items-start gap-1.5 text-[11px] text-warn"
-          >
+          <li key={issue.code} className="flex items-start gap-1.5 text-[11px] text-warn">
             <span className="mt-1.5 size-1 shrink-0 rounded-full bg-warn" />
             {issue.message}
           </li>
@@ -81,12 +78,8 @@ export default function BenchControls() {
         </span>
       </div>
 
-      <p className="mt-2 text-sm font-semibold text-ink">
-        {activeOrder.description}
-      </p>
-      <p className="text-xs text-ink-soft">
-        Cliente: {activeOrder.customerName}
-      </p>
+      <p className="mt-2 text-sm font-semibold text-ink">{activeOrder.description}</p>
+      <p className="text-xs text-ink-soft">Cliente: {activeOrder.customerName}</p>
 
       <div className="mt-3 flex items-center justify-between border-t border-line pt-3 text-xs">
         <span className="text-ink-muted">Pagamento</span>
@@ -109,9 +102,7 @@ export default function BenchControls() {
         <div className="flex items-center justify-between text-[11px]">
           <span className="text-ink-muted">Poeira interna</span>
           <span
-            className={`font-semibold tabular-nums ${
-              dust > 0 ? 'text-warn' : 'text-ok'
-            }`}
+            className={`font-semibold tabular-nums ${dust > 0 ? 'text-warn' : 'text-ok'}`}
           >
             {dust}%
           </span>

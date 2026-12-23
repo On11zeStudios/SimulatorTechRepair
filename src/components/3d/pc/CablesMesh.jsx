@@ -56,11 +56,7 @@ export default function CablesMesh() {
       {cables.map((cable) => (
         <mesh key={cable.id} castShadow>
           <tubeGeometry args={[cable.curve, 28, cable.radius, 6, false]} />
-          <meshStandardMaterial
-            color={cable.color}
-            roughness={0.82}
-            metalness={0.1}
-          />
+          <meshStandardMaterial color={cable.color} roughness={0.82} metalness={0.1} />
         </mesh>
       ))}
 

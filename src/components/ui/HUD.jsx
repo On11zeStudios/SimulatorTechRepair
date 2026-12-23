@@ -133,10 +133,7 @@ export default function HUD() {
 
   const handleEndShift = () => {
     if (activeOrder) {
-      pushToast(
-        'warning',
-        'Conclua o reparo ativo antes de encerrar o expediente.',
-      );
+      pushToast('warning', 'Conclua o reparo ativo antes de encerrar o expediente.');
       return;
     }
 
@@ -327,9 +324,7 @@ export default function HUD() {
 
           <button
             type="button"
-            onClick={() =>
-              pushToast('info', 'Use Esc para abrir o menu de pausa.')
-            }
+            onClick={() => pushToast('info', 'Use Esc para abrir o menu de pausa.')}
             className="pointer-events-auto h-9 rounded-control px-3 text-sm font-semibold text-ink-soft transition-colors duration-150 ease-out-ui hover:bg-white/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
           >
             Menu
@@ -350,7 +345,11 @@ export default function HUD() {
           Arraste para orbitar · Scroll para zoom · Clique nas peças da torre
         </p>
 
-        <div className="flex flex-col items-end gap-2">
+        <div
+          className="flex flex-col items-end gap-2"
+          aria-live="polite"
+          aria-atomic="false"
+        >
           {toasts.map((toast) => (
             <button
               key={toast.id}

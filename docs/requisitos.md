@@ -101,7 +101,7 @@ Cada tarefa concluída gera entrada no log da ordem (`order.log[]`), usado na va
 | RNF-03 | Performance | Bundle inicial ≤ 1,5 MB gzip (excluindo assets 3D); ≤ 60 draw calls na cena da bancada. |
 | RNF-04 | Compatibilidade | Chrome, Edge, Firefox e Safari (últimas 2 versões), WebGL2 obrigatório com fallback de aviso. |
 | RNF-05 | Resolução | Suporte de 1280×720 a 2560×1440; HUD escala 100–125% sem sobreposição. |
-| RNF-06 | Qualidade de código | TypeScript `strict`, ESLint + Prettier, sem `any` em `store/` e `systems/`. |
+| RNF-06 | Qualidade de código | JavaScript puro (ESM), oxlint + Prettier, testes com Vitest; sem `any` conceitual em `store/` e `models/`. |
 | RNF-07 | Testes | Vitest com ≥ 70% de cobertura em slices e `systems/`; testes de regressão do core loop. |
 | RNF-08 | Persistência | Save versionado com migração; save corrompido não pode travar o app (fallback para novo jogo). |
 | RNF-09 | Acessibilidade | Contraste AA, foco visível, navegação por teclado nos painéis, respeito a `prefers-reduced-motion`. |

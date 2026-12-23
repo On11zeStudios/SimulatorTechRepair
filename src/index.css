@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /*
  * Design tokens — src/docs/branding.md
@@ -33,7 +33,7 @@
   --color-info: #38bdf8;
 
   /* Tipografia */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
   /* Forma e elevação */
   --radius-control: 8px;

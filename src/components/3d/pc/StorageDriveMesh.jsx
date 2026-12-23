@@ -12,10 +12,19 @@ const SSD_SIZE = [0.07, 0.008, 0.1];
 function ScrewRow({ size }) {
   const [width, height, depth] = size;
 
-  return [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([xSign, zSign]) => (
+  return [
+    [-1, -1],
+    [1, -1],
+    [-1, 1],
+    [1, 1],
+  ].map(([xSign, zSign]) => (
     <mesh
       key={`${xSign}-${zSign}`}
-      position={[xSign * (width / 2 - 0.008), height / 2 + 0.001, zSign * (depth / 2 - 0.008)]}
+      position={[
+        xSign * (width / 2 - 0.008),
+        height / 2 + 0.001,
+        zSign * (depth / 2 - 0.008),
+      ]}
     >
       <cylinderGeometry args={[0.0025, 0.0025, 0.002, 8]} />
       <meshStandardMaterial color="#c7cfda" metalness={0.9} roughness={0.25} />

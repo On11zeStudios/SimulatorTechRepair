@@ -26,8 +26,7 @@ export const createBenchSlice = (set, get) => ({
 
   clearBench: () => set({ bench: { ...INITIAL_BENCH_STATE } }),
 
-  setStage: (stage) =>
-    set((state) => ({ bench: { ...state.bench, stage } })),
+  setStage: (stage) => set((state) => ({ bench: { ...state.bench, stage } })),
 
   selectPart: (partId) =>
     set((state) => ({ bench: { ...state.bench, selectedPartId: partId } })),
@@ -307,10 +306,7 @@ export const createBenchSlice = (set, get) => ({
     }));
 
     get().addItem(installedPart.partId);
-    get().pushToast(
-      'info',
-      `${catalogPart?.name ?? 'Peça'} movida para o inventário.`,
-    );
+    get().pushToast('info', `${catalogPart?.name ?? 'Peça'} movida para o inventário.`);
 
     return { ok: true };
   },

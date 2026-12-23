@@ -10,8 +10,7 @@ export const UPGRADES = [
     id: 'electricScrewdriver',
     name: 'Parafusadeira Elétrica',
     tag: 'ferramenta',
-    description:
-      'Remove ou recoloca todos os parafusos do gabinete com um único clique.',
+    description: 'Remove ou recoloca todos os parafusos do gabinete com um único clique.',
     price: 320,
     maxLevel: 1,
     effects: { screwdriver: true },
@@ -50,8 +49,7 @@ export const UPGRADES = [
 export const getUpgradeById = (upgradeId) =>
   UPGRADES.find((upgrade) => upgrade.id === upgradeId) ?? null;
 
-export const getUpgradeLevel = (upgrades, upgradeId) =>
-  upgrades?.[upgradeId] ?? 0;
+export const getUpgradeLevel = (upgrades, upgradeId) => upgrades?.[upgradeId] ?? 0;
 
 export const hasUpgrade = (upgrades, upgradeId) =>
   getUpgradeLevel(upgrades, upgradeId) > 0;

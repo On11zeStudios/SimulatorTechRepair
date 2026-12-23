@@ -11,6 +11,8 @@ ferramentas e melhorias.
 ![Three.js](https://img.shields.io/badge/Three.js-R3F-000000?logo=three.js&logoColor=white)
 ![Zustand](https://img.shields.io/badge/Zustand-5-2D3748)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+[![CI](https://github.com/On11zeStudios/SimulatorTechRepair/actions/workflows/ci.yml/badge.svg)](https://github.com/On11zeStudios/SimulatorTechRepair/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2ed47a.svg)](LICENSE)
 
 ## Visão geral
 
@@ -36,6 +38,18 @@ receita, despesas, aluguel e lucro.
 - **Progressão por reputação** (níveis 1 a 5) e ordens que escalam com a oficina.
 - **Persistência local** do progresso (Zustand `persist` + `localStorage`, save versionado).
 
+## Screenshots / Demonstração
+
+| Tela | Arquivo |
+|---|---|
+| Oficina na visão Loja | `docs/screenshots/oficina-loja.png` |
+| Bancada 3D — PC aberto | `docs/screenshots/bancada-pc.png` |
+| Bancada 3D — Smartphone | `docs/screenshots/bancada-smartphone.png` |
+| HUD e gestão | `docs/screenshots/hud.png` |
+
+> As imagens ficam em `docs/screenshots/`. Até serem adicionadas, a tabela serve como guia de captura.
+> A demonstração ao vivo está em [simulatortechrepair.vercel.app](https://simulatortechrepair.vercel.app).
+
 ## Stack tecnológica
 
 | Camada | Tecnologia |
@@ -57,6 +71,9 @@ pnpm dev         # servidor de desenvolvimento (http://localhost:5173)
 pnpm build       # build de produção em dist/
 pnpm preview     # pré-visualiza o build
 pnpm lint        # oxlint
+pnpm test        # testes unitários (Vitest)
+pnpm format      # formata com Prettier
+pnpm format:check # verifica a formatação
 ```
 
 ## Estrutura do projeto
@@ -93,6 +110,12 @@ O projeto é publicado na Vercel como SPA estática:
 - `vercel.json` faz o rewrite de rotas para `index.html`.
 - Assets em `/assets/*` recebem cache imutável de 1 ano.
 - Headers de segurança básicos (`nosniff` e `strict-origin-when-cross-origin`).
+
+## Licença
+
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
+
+Copyright (c) 2026 Davi Ferreira.
 
 ## Autor
 

@@ -81,85 +81,78 @@ ghost da peça; ao soltar, chama `installPart(slot, partId)`.
 
 ```
 simulator-tech-repair/
-├── docs/                      # esta documentação (versão publicada)
+├── docs/                       # arquitetura, branding, requisitos, GDD, roadmap, checklist
+│   ├── decisions/              # ADRs
+│   └── standards/              # nomenclatura e organização de código
 ├── public/
-│   ├── models/                # .glb/.gltf (case, placa-mãe, componentes)
-│   ├── textures/              # atlas de sujeira, decals, normal maps
-│   └── audio/                 # SFX (clique, parafusadeira, boot)
+│   ├── favicon.svg
+│   └── og-cover.png
 ├── src/
-│   ├── main.tsx
-│   ├── App.tsx                # layout raiz: <Canvas /> + <HUD />
-│   ├── scenes/
-│   │   ├── WorkshopScene.tsx  # composição da cena, luzes, câmera
-│   │   └── BenchRig.tsx       # posicionamento da bancada e do dispositivo
+│   ├── main.jsx
+│   ├── App.jsx                 # layout raiz: Canvas + HUD + overlays
+│   ├── index.css               # Tailwind v4 + tokens do design system
 │   ├── components/
 │   │   ├── 3d/
-│   │   │   ├── devices/       # PcCase, DesktopTower, LaptopBody
-│   │   │   ├── parts/         # RamStick, SsdDrive, HddDrive, Gpu, Cooler
-│   │   │   ├── tools/         # Screwdriver, Brush, UsbStick
-│   │   │   ├── interaction/   # HoverOutline, DropZone, DragGhost
-│   │   │   └── environment/   # Lighting, Workbench, RoomProps
+│   │   │   ├── WorkshopScene.jsx
+│   │   │   ├── WorkshopRoom.jsx
+│   │   │   ├── Workbench.jsx
+│   │   │   ├── BenchMonitor.jsx
+│   │   │   ├── CameraRig.jsx
+│   │   │   ├── CustomerQueue3D.jsx
+│   │   │   ├── HumanCharacter3D.jsx
+│   │   │   ├── TechnicianAvatar3D.jsx
+│   │   │   ├── PcTower.jsx
+│   │   │   ├── SmartphoneDevice.jsx
+│   │   │   ├── DustLayer.jsx
+│   │   │   ├── InteractiveMesh.jsx
+│   │   │   ├── PartHoverLabel.jsx
+│   │   │   ├── pc/              # placa-mãe, GPU, PSU, cabos, RAM, storage
+│   │   │   └── smartphone/      # tela, placa lógica, bateria, USB-C
 │   │   └── ui/
-│   │       ├── primitives/    # Button, Card, Badge, Progress, Tooltip
-│   │       ├── hud/           # TopBar, CashDisplay, DayClock
-│   │       ├── panels/        # OrderQueue, Inventory, BenchPanel
-│   │       └── overlays/      # Modal, Toasts, PauseMenu
-│   ├── features/              # composições por domínio (HUD + ações)
-│   │   ├── reception/         # fila, aceitar/recusar ordem
-│   │   ├── bench/             # diagnóstico, tarefas, remontagem
-│   │   ├── inventory/         # compra, estoque, arraste
-│   │   └── finance/           # caixa, fatura, despesas
+│   │       ├── HUD.jsx
+│   │       ├── OrderBoard.jsx
+│   │       ├── InventoryPanel.jsx
+│   │       ├── BenchControls.jsx
+│   │       ├── PartsStoreModal.jsx
+│   │       ├── UpgradesModal.jsx
+│   │       ├── LedgerModal.jsx
+│   │       ├── DaySummaryModal.jsx
+│   │       ├── PauseOverlay.jsx
+│   │       ├── ErrorBoundary.jsx
+│   │       └── SceneFallback.jsx
+│   ├── hooks/                  # useShopClock, useAmbientRadio, useCustomerSpawner,
+│   │                           # useHoverHighlight, usePartHover
+│   ├── models/                 # DADOS e regras puras: peças, dispositivos,
+│   │                           # progressão, upgrades, ciclo diário, presets
 │   ├── store/
-│   │   ├── index.ts           # create() + combinador de slices
-│   │   ├── types.ts           # contratos tipados do estado
-│   │   ├── slices/
-│   │   │   ├── shopSlice.ts
-│   │   │   ├── benchSlice.ts
-│   │   │   ├── inventorySlice.ts
-│   │   │   ├── orderSlice.ts
-│   │   │   ├── economySlice.ts
-│   │   │   └── uiSlice.ts
-│   │   ├── selectors.ts       # selectors derivados e memoizáveis
-│   │   └── persistence.ts     # persist + migrate
-│   ├── systems/
-│   │   ├── repairRules.ts     # validação de reparo concluído
-│   │   ├── orderGenerator.ts  # RNG com seed, geração de ordens
-│   │   ├── economy.ts         # preços, margem, aluguel
-│   │   └── raycast.ts         # helpers de picking e planos
-│   ├── models/                # DADOS, não componentes
-│   │   ├── partCatalog.ts     # peças, preço, compatibilidade, slot
-│   │   ├── serviceTemplates.ts# sintomas, falhas, recompensas
-│   │   ├── devices.ts         # layout de slots por modelo
-│   │   └── balance.ts         # constantes de balanceamento
-│   ├── hooks/
-│   │   ├── usePointerDrag.ts
-│   │   ├── useHoverPart.ts
-│   │   └── useKeyboard.ts
-│   ├── lib/                   # utilitários puros, sem React
-│   │   ├── format.ts          # moeda, tempo, plural
-│   │   ├── ids.ts
-│   │   └── math.ts
-│   ├── types/                 # tipos de domínio compartilhados
-│   └── styles/
-│       ├── index.css          # @import "tailwindcss" + @theme
-│       └── tokens.css         # variáveis CSS semânticas
-├── docs/                      # (arquitetura.md, gdd-core.md, ...)
+│   │   ├── index.js            # create() + persist + reset
+│   │   └── slices/             # shop, bench, inventory, order, economy, ui
+│   └── utils/                  # format, id, math, mockData, soundEffects,
+│                               # ambientRadio, proceduralTextures, validateRepair
+├── tests/                      # testes unitários (Vitest)
+├── .github/workflows/ci.yml
 ├── index.html
-├── vite.config.ts
-├── tsconfig.json
-└── package.json
+├── vite.config.js
+├── vitest.config.js
+├── vercel.json
+├── .prettierrc
+├── .editorconfig
+├── LICENSE
+├── README.md
+├── package.json
+└── pnpm-lock.yaml
 ```
 
-> **Regra de dependência:** `components/*` pode importar `store`, `features`, `models`, `lib`.
-> `store` pode importar `models`, `systems`, `lib`, **nunca** `components` ou `features`.
-> `lib` e `models` não importam nada de React.
+> **Regra de dependência:** `components/*` pode importar `store`, `models`, `hooks` e `utils`.
+> `store` pode importar `models` e `utils`, **nunca** `components`.
+> `models` e `utils` não importam React; `hooks` podem usar React.
 
 ## 4. Estado global com Zustand
 
 ### 4.1 Modelo de domínio
 
-```ts
-// src/store/types.ts (resumo)
+```js
+// src/store/index.js (resumo do estado)
 export type PartSlot = 'cpu' | 'ram1' | 'ram2' | 'storage' | 'gpu' | 'psu' | 'cooler';
 export type RepairStage =
   | 'idle'        // bancada vazia
@@ -200,8 +193,8 @@ ações** que só alteram a própria fatia (exceto ações compostas explícitas
 | `economySlice` | dinheiro | `cash`, `ledger: Transaction[]`, `charge`, `credit` |
 | `uiSlice` | estado efêmero de interface | `activePanel`, `dragPayload`, `toasts`, `paused` |
 
-```ts
-// src/store/index.ts
+```js
+// src/store/index.js
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { createShopSlice } from './slices/shopSlice';
@@ -243,7 +236,7 @@ export const useStore = create<GameState>()(
 Ações que cruzam slices vivem em `systems/` e são expostas pelo slice orquestrador, mantendo a
 transação atômica do ponto de vista do React (uma única atualização):
 
-```ts
+```js
 completeRepair: () => {
   const { bench, orders, economy } = get();
   const order = orders.queue.find((o) => o.id === bench.device?.orderId);
@@ -265,8 +258,8 @@ try/catch espalhado.
 ### 4.4 Selectors e performance
 
 - Sempre seletores **estreitos**: `useStore((s) => s.economy.cash)`.
-- Selectors derivados (ex.: total da fila, valor do estoque) em `selectors.ts`, memoizados por
-  referência quando necessário.
+- Selectors derivados (ex.: total da fila, valor do estoque) calculados no componente ou em
+  helpers puros de `models/`, memoizados por referência quando necessário.
 - Valores que mudam a 60 fps (posição de ghost, hover) **não** entram no store reativo: usar refs
   locais + `useStore.subscribe` para leitura pontual.
 - `shallow` do `zustand/shallow` para arrays/objetos derivados.
@@ -294,15 +287,15 @@ Jogador        HUD (React)              Store (Zustand)            Cena (R3F)
   ≤ 60 draw calls, ≤ 150k tris na cena da bancada.
 - `Suspense` por grupo de modelos, com fallback de placeholder low-poly.
 - `frameloop="always"` no MVP (animações contínuas); avaliar `demand` + `invalidate()` na Fase 4.
-- Materiais compartilhados em `components/3d/materials.ts` para evitar recompilação de shaders.
+- Materiais compartilhados em `components/3d/pc/materials.js` para evitar recompilação de shaders.
 - `<AdaptiveDpr />` e `<PerformanceMonitor />` do Drei para máquinas fracas.
 
 ## 7. Conteúdo data-driven
 
 Novos reparos, peças e dispositivos entram sem tocar em componentes:
 
-```ts
-// src/models/partCatalog.ts
+```js
+// src/models/partCatalog.js
 export const PART_CATALOG = {
   'ssd-500': {
     id: 'ssd-500', name: 'SSD NVMe 500 GB', slot: 'storage',
@@ -312,7 +305,7 @@ export const PART_CATALOG = {
 } satisfies Record<string, PartDefinition>;
 ```
 
-`orderGenerator.ts` consome `serviceTemplates` + `devices` e usa **RNG com seed** (mulberry32),
+`utils/mockData.js` consome os serviços de `models/` e usa **RNG com seed** (mulberry32),
 garantindo filas reproduzíveis em testes e debugging.
 
 ## 8. Persistência
@@ -320,16 +313,16 @@ garantindo filas reproduzíveis em testes e debugging.
 - `zustand/persist` + `version` + `migrate`.
 - Salvar em transições relevantes (`onRehydrateStorage` para recalcular derivados).
 - Nunca persistir referências a objetos Three.js, timers ou funções.
-- `localStorage` no MVP; interface `SaveAdapter` em `systems/persistence.ts` para trocar por
+- `localStorage` no MVP; a persistência é encapsulada em `store/index.js` (`persist` + `migrate`) para trocar por
   IndexedDB/backend sem alterar slices.
 
 ## 9. Convenções
 
-- TypeScript `strict`; sem `any` em `store/` e `systems/`.
+- JavaScript puro (ESM) com JSDoc nos contratos de dados; sem `any` conceitual em `store/` e `models/`.
 - Nomes de arquivos em PascalCase para componentes, camelCase para módulos.
 - Ações do store no imperativo (`acceptOrder`, `removeScrew`), campos no substantivo.
-- Constantes mágicas de gameplay só em `models/balance.ts`.
-- Cada slice tem teste unitário em `*.test.ts` (Vitest) cobrindo caminhos felizes e falhas.
+- Constantes mágicas de gameplay só nos modelos (`partCatalog.js`, `progression.js`, `upgrades.js`, `dayCycle.js`).
+- Regras puras têm teste unitário em `tests/*.test.js` (Vitest) cobrindo caminhos felizes e falhas.
 
 ## 10. Setup
 
@@ -339,8 +332,8 @@ pnpm add three @react-three/fiber @react-three/drei zustand
 pnpm add -D tailwindcss @tailwindcss/vite vitest @types/three
 ```
 
-```ts
-// vite.config.ts
+```js
+// vite.config.js
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';

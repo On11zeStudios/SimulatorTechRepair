@@ -18,7 +18,15 @@ const DEPART_WAIT = 0.7;
 const DEPART_EXIT = 2.0;
 const DEPART_TOTAL = DEPART_WALK + DEPART_WAIT + DEPART_EXIT;
 
-const SHIRT_COLORS = ['#2e7bff', '#2ed47a', '#f5a524', '#ff5a5f', '#a78bfa', '#38bdf8', '#e8eef9'];
+const SHIRT_COLORS = [
+  '#2e7bff',
+  '#2ed47a',
+  '#f5a524',
+  '#ff5a5f',
+  '#a78bfa',
+  '#38bdf8',
+  '#e8eef9',
+];
 const HAIR_COLORS = ['#1b1f27', '#3b2a20', '#6b4a2f', '#8a8f98', '#c9a36a'];
 const SKIN_TONES = ['#f2c6a5', '#d9a066', '#b97a4e', '#8d5524', '#e8b98f'];
 const HAIR_STYLES = ['short', 'long', 'bun'];
@@ -57,10 +65,7 @@ function WaitingCustomer({ order, index }) {
     if (!group) return;
 
     elapsedRef.current += delta;
-    progressRef.current = Math.min(
-      progressRef.current + delta / ENTRY_DURATION,
-      1,
-    );
+    progressRef.current = Math.min(progressRef.current + delta / ENTRY_DURATION, 1);
 
     const eased = easeOutCubic(progressRef.current);
     group.position.x = DOOR_POSITION[0] + (targetX - DOOR_POSITION[0]) * eased;
@@ -124,22 +129,14 @@ function DepartingCustomer({ order, index, onDone }) {
 
   return (
     <group ref={groupRef} position={start}>
-      <HumanCharacter3D
-        scale={AVATAR_SCALE}
-        {...palette}
-        pantsColor="#1e2e47"
-      />
+      <HumanCharacter3D scale={AVATAR_SCALE} {...palette} pantsColor="#1e2e47" />
     </group>
   );
 }
 
 function CounterCase() {
   return (
-    <group
-      position={COUNTER_CASE_POSITION}
-      rotation={[0, 0.25, 0]}
-      name="counterCase"
-    >
+    <group position={COUNTER_CASE_POSITION} rotation={[0, 0.25, 0]} name="counterCase">
       <mesh castShadow>
         <boxGeometry args={[0.32, 0.17, 0.13]} />
         <meshStandardMaterial color="#0e1a2e" roughness={0.55} metalness={0.2} />
@@ -255,10 +252,7 @@ export default function CustomerQueue3D() {
 
       {activeOrder && <CounterCase />}
       {deliveryFeedback > 0 && (
-        <DeliveryFeedback
-          key={deliveryFeedback}
-          onDone={() => setDeliveryFeedback(0)}
-        />
+        <DeliveryFeedback key={deliveryFeedback} onDone={() => setDeliveryFeedback(0)} />
       )}
     </group>
   );

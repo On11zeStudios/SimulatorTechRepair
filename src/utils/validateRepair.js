@@ -76,9 +76,7 @@ export const validateRepair = (device) => {
     });
   }
 
-  const pendingScrews = (device.screws ?? []).filter(
-    (screw) => screw.removed,
-  ).length;
+  const pendingScrews = (device.screws ?? []).filter((screw) => screw.removed).length;
 
   if (pendingScrews > 0) {
     issues.push({
@@ -96,9 +94,7 @@ export const validateRepair = (device) => {
   }
 
   collectRequiredGroups(device.faults ?? []).forEach((group) => {
-    const satisfied = group.slots.some(
-      (slot) => device.slots?.[slot]?.isNew,
-    );
+    const satisfied = group.slots.some((slot) => device.slots?.[slot]?.isNew);
 
     if (!satisfied) {
       issues.push({

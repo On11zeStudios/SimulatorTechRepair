@@ -10,8 +10,7 @@ export const getLevelForRepairs = (repairs) => {
   const safeRepairs = Math.max(repairs ?? 0, 0);
 
   return REPAIR_THRESHOLDS.reduce(
-    (level, threshold, index) =>
-      safeRepairs >= threshold ? index + 1 : level,
+    (level, threshold, index) => (safeRepairs >= threshold ? index + 1 : level),
     1,
   );
 };
