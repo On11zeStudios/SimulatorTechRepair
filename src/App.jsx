@@ -1,7 +1,9 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 
 import { WorkshopScene } from '@/components/3d';
 import { DaySummaryModal, HUD, PauseOverlay } from '@/components/ui';
+import ErrorBoundary from '@/components/ui/ErrorBoundary';
+import SceneFallback from '@/components/ui/SceneFallback';
 import { useAmbientRadio } from '@/hooks/useAmbientRadio';
 import { useCustomerSpawner } from '@/hooks/useCustomerSpawner';
 import { useShopClock } from '@/hooks/useShopClock';
@@ -56,7 +58,11 @@ export default function App() {
     <div className="relative h-screen w-screen overflow-hidden bg-base">
       {/* Camada 3D — fundo */}
       <div className="absolute inset-0">
-        <WorkshopScene />
+        <ErrorBoundary>
+          <Suspense fallback={<SceneFallback />}>
+            <WorkshopScene />
+          </Suspense>
+        </ErrorBoundary>
       </div>
 
       {/* Camada de HUD — frente, sem capturar eventos fora dos controles */}

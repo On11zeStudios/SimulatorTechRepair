@@ -35,9 +35,7 @@ export default function OrderBoard() {
       <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3">
         {availableOrders.length === 0 && (
           <div className="rounded-control border border-dashed border-line px-3 py-6 text-center">
-            <p className="text-xs font-semibold text-ink-soft">
-              Nenhum cliente na fila
-            </p>
+            <p className="text-xs font-semibold text-ink-soft">Nenhum cliente na fila</p>
             <p className="mt-1 text-[11px] text-ink-muted">
               Novos clientes chegam automaticamente pela porta.
             </p>

@@ -18,8 +18,7 @@ export default function InventoryPanel() {
   const stockEntries = Object.entries(stock).filter(([, quantity]) => quantity > 0);
 
   const handleInstall = (part) => {
-    const targetSlot =
-      findEmptyCompatibleSlot(device, part) ?? part.compatibleSlots[0];
+    const targetSlot = findEmptyCompatibleSlot(device, part) ?? part.compatibleSlots[0];
 
     const result = installPart(targetSlot, part);
     if (result.ok) playInstallSound();

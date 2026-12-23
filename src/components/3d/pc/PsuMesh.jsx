@@ -25,7 +25,10 @@ export default function PsuMesh({ position = [0, 0, 0] }) {
         <meshStandardMaterial {...DARK_METAL} color="#141c2a" />
 
         {/* Etiqueta lateral */}
-        <mesh position={[PSU_SIZE[0] / 2 + 0.001, 0, 0.01]} rotation={[0, Math.PI / 2, 0]}>
+        <mesh
+          position={[PSU_SIZE[0] / 2 + 0.001, 0, 0.01]}
+          rotation={[0, Math.PI / 2, 0]}
+        >
           <planeGeometry args={[0.11, 0.055]} />
           <meshStandardMaterial map={labelTexture} roughness={0.7} />
         </mesh>

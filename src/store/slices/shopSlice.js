@@ -36,8 +36,7 @@ export const INITIAL_SHOP_STATE = {
 export const createShopSlice = (set, get) => ({
   shop: { ...INITIAL_SHOP_STATE, upgrades: {} },
 
-  setShopName: (shopName) =>
-    set((state) => ({ shop: { ...state.shop, shopName } })),
+  setShopName: (shopName) => set((state) => ({ shop: { ...state.shop, shopName } })),
 
   toggleRadio: () =>
     set((state) => ({
@@ -49,8 +48,7 @@ export const createShopSlice = (set, get) => ({
       const currentIndex = RADIO_TRACKS.findIndex(
         (track) => track.id === state.shop.radioTrack,
       );
-      const nextTrack =
-        RADIO_TRACKS[(currentIndex + 1) % RADIO_TRACKS.length];
+      const nextTrack = RADIO_TRACKS[(currentIndex + 1) % RADIO_TRACKS.length];
 
       return { shop: { ...state.shop, radioTrack: nextTrack.id } };
     }),
@@ -59,11 +57,7 @@ export const createShopSlice = (set, get) => ({
     set((state) => ({
       shop: {
         ...state.shop,
-        reputation: clamp(
-          state.shop.reputation + amount,
-          0,
-          MAX_REPUTATION,
-        ),
+        reputation: clamp(state.shop.reputation + amount, 0, MAX_REPUTATION),
       },
     })),
 
@@ -71,12 +65,7 @@ export const createShopSlice = (set, get) => ({
   registerRepairCompleted: () =>
     set((state) => {
       const completedRepairs = state.shop.completedRepairs + 1;
-      const reputationBonus = hasUpgrade(
-        state.shop.upgrades,
-        'benchEfficiency',
-      )
-        ? 3
-        : 0;
+      const reputationBonus = hasUpgrade(state.shop.upgrades, 'benchEfficiency') ? 3 : 0;
 
       return {
         shop: {
@@ -198,10 +187,7 @@ export const createShopSlice = (set, get) => ({
         },
       },
     }));
-    get().pushToast(
-      'success',
-      `${upgrade.name} nível ${currentLevel + 1} desbloqueado.`,
-    );
+    get().pushToast('success', `${upgrade.name} nível ${currentLevel + 1} desbloqueado.`);
 
     return { ok: true, level: currentLevel + 1 };
   },

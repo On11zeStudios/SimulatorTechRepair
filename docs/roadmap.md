@@ -28,7 +28,7 @@ Demo    M0    M1    ────M2──────  ────M3────
 
 ### Entregáveis
 
-- Repositório inicializado com `pnpm`, Vite + React + TypeScript (`strict`).
+- Repositório inicializado com `pnpm`, Vite + React em JavaScript puro (`.js` / `.jsx`).
 - Tailwind CSS v4 configurado com os tokens de `branding.md` (`@theme`).
 - ESLint, Prettier, Vitest, alias `@/` e `.editorconfig`.
 - Estrutura de pastas de `arquitetura.md` criada (pastas vazias com `.gitkeep`).
@@ -49,7 +49,7 @@ Demo    M0    M1    ────M2──────  ────M3────
 ### Definição de Pronto
 
 - [ ] `pnpm dev`, `pnpm build` e `pnpm test` passam limpos.
-- [ ] Nenhum warning de TypeScript ou de console no primeiro load.
+- [x] Nenhum warning do oxlint ou de console no primeiro load.
 - [ ] Lighthouse de performance ≥ 90 na página vazia.
 
 ---

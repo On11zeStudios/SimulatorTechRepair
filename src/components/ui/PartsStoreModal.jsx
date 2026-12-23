@@ -3,9 +3,7 @@ import { useGameStore } from '@/store';
 import { formatCurrency } from '@/utils/format';
 import { playInstallSound } from '@/utils/soundEffects';
 
-const STORE_PARTS = Object.values(PART_CATALOG).filter(
-  (part) => part.buyPrice > 0,
-);
+const STORE_PARTS = Object.values(PART_CATALOG).filter((part) => part.buyPrice > 0);
 
 export default function PartsStoreModal() {
   // 3. Estados
@@ -46,9 +44,7 @@ export default function PartsStoreModal() {
             <h2 id="parts-store-title" className="text-base font-semibold text-ink">
               Loja de Peças
             </h2>
-            <p className="text-xs text-ink-muted">
-              Reponha o estoque da bancada
-            </p>
+            <p className="text-xs text-ink-muted">Reponha o estoque da bancada</p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -77,9 +73,7 @@ export default function PartsStoreModal() {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-ink">
-                      {part.name}
-                    </p>
+                    <p className="truncate text-sm font-semibold text-ink">{part.name}</p>
                     <p className="text-[11px] text-ink-muted">{part.specs}</p>
                   </div>
                   <span className="flex shrink-0 flex-col items-end gap-1">

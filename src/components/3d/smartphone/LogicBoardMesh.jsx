@@ -52,7 +52,10 @@ export default function LogicBoardMesh({ position = [0, 0, 0], onPress }) {
         [0.042, 0.009, 0.008],
         [0.0, -0.007, 0.006],
       ].map(([connectorX, connectorZ, size]) => (
-        <mesh key={`${connectorX}-${connectorZ}`} position={[connectorX, 0.0025, connectorZ]}>
+        <mesh
+          key={`${connectorX}-${connectorZ}`}
+          position={[connectorX, 0.0025, connectorZ]}
+        >
           <boxGeometry args={[0.008, 0.0015, size]} />
           <meshStandardMaterial color="#d8b45a" metalness={0.9} roughness={0.3} />
         </mesh>

@@ -27,7 +27,10 @@ export default function UpgradesModal() {
 
   // 6. Helper de renderização
   const renderLevelPips = (upgrade, level) => (
-    <div className="flex items-center gap-1" aria-label={`Nível ${level} de ${upgrade.maxLevel}`}>
+    <div
+      className="flex items-center gap-1"
+      aria-label={`Nível ${level} de ${upgrade.maxLevel}`}
+    >
       {Array.from({ length: upgrade.maxLevel }, (_, index) => (
         <span
           key={index}

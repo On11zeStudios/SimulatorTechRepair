@@ -84,8 +84,7 @@ export default function PauseOverlay() {
   const renderResetConfirmation = () => (
     <div className="space-y-3">
       <p className="rounded-control bg-bad/10 px-3 py-2 text-xs text-bad ring-1 ring-bad/30">
-        Isso apaga caixa, estoque, nível e histórico salvos. A ação não pode ser
-        desfeita.
+        Isso apaga caixa, estoque, nível e histórico salvos. A ação não pode ser desfeita.
       </p>
 
       <div className="grid grid-cols-2 gap-2">

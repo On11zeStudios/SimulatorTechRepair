@@ -51,7 +51,13 @@ const SPEAKER_HOLES = [-0.026, -0.02, -0.014, -0.008, -0.002, 0.004];
 
 function CameraIsland({ outerSign }) {
   return (
-    <group position={[0.022, outerSign * (BACK_COVER_THICKNESS / 2 + 0.0008), -PHONE_DEPTH / 2 + 0.01]}>
+    <group
+      position={[
+        0.022,
+        outerSign * (BACK_COVER_THICKNESS / 2 + 0.0008),
+        -PHONE_DEPTH / 2 + 0.01,
+      ]}
+    >
       <mesh castShadow>
         <boxGeometry args={[0.05, 0.0016, 0.012]} />
         <meshStandardMaterial color="#1b1f27" roughness={0.3} metalness={0.6} />
@@ -63,7 +69,11 @@ function CameraIsland({ outerSign }) {
         </mesh>
       ))}
       {[-0.013, 0.013].map((lensX) => (
-        <mesh key={`ring-${lensX}`} position={[lensX, outerSign * 0.0018, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <mesh
+          key={`ring-${lensX}`}
+          position={[lensX, outerSign * 0.0018, 0]}
+          rotation={[-Math.PI / 2, 0, 0]}
+        >
           <ringGeometry args={[0.004, 0.0052, 16]} />
           <meshStandardMaterial
             color="#2e7bff"
@@ -182,8 +192,7 @@ export default function SmartphoneDevice({ position = [0, 0, 0] }) {
 
     const progress = flipProgress.current;
     group.rotation.x = Math.PI * progress;
-    group.position.y =
-      progress * PHONE_THICKNESS + Math.sin(progress * Math.PI) * 0.02;
+    group.position.y = progress * PHONE_THICKNESS + Math.sin(progress * Math.PI) * 0.02;
   });
 
   // 5. Handlers
@@ -247,7 +256,11 @@ export default function SmartphoneDevice({ position = [0, 0, 0] }) {
           <meshStandardMaterial color="#0e1728" roughness={0.9} />
         </mesh>
         {[-0.014, 0, 0.014].map((offset) => (
-          <mesh key={offset} position={[offset, 0.003, offset * 0.4]} rotation={[0, 0, Math.PI / 2]}>
+          <mesh
+            key={offset}
+            position={[offset, 0.003, offset * 0.4]}
+            rotation={[0, 0, Math.PI / 2]}
+          >
             <cylinderGeometry args={[0.003, 0.003, 0.005, 8]} />
             <meshStandardMaterial color="#8a97ab" metalness={0.85} roughness={0.3} />
           </mesh>
@@ -280,9 +293,7 @@ export default function SmartphoneDevice({ position = [0, 0, 0] }) {
 
         <group ref={flipRef}>
           {/* Tampa traseira presa */}
-          {!backCoverRemoved && (
-            <BackCoverMesh onPress={handleBackCoverPress} />
-          )}
+          {!backCoverRemoved && <BackCoverMesh onPress={handleBackCoverPress} />}
 
           {/* Interior, exposto pela tampa traseira */}
           <DustLayer
@@ -290,10 +301,7 @@ export default function SmartphoneDevice({ position = [0, 0, 0] }) {
             patches={PHONE_DUST_PATCHES}
             flakes={PHONE_DUST_FLAKES}
           />
-          <LogicBoardMesh
-            position={[0, 0.0025, -0.028]}
-            onPress={handleFramePress}
-          />
+          <LogicBoardMesh position={[0, 0.0025, -0.028]} onPress={handleFramePress} />
           <BatteryMesh
             position={[-0.03, 0.0035, 0.008]}
             part={batteryPart}
@@ -344,18 +352,27 @@ export default function SmartphoneDevice({ position = [0, 0, 0] }) {
           ))}
 
           {/* Botões laterais */}
-          <mesh position={[-PHONE_WIDTH / 2 - 0.001, PHONE_THICKNESS / 2, 0.012]} castShadow>
+          <mesh
+            position={[-PHONE_WIDTH / 2 - 0.001, PHONE_THICKNESS / 2, 0.012]}
+            castShadow
+          >
             <boxGeometry args={[0.002, 0.003, 0.016]} />
             <meshStandardMaterial color="#1b2432" metalness={0.8} roughness={0.3} />
           </mesh>
-          <mesh position={[PHONE_WIDTH / 2 + 0.001, PHONE_THICKNESS / 2, -0.008]} castShadow>
+          <mesh
+            position={[PHONE_WIDTH / 2 + 0.001, PHONE_THICKNESS / 2, -0.008]}
+            castShadow
+          >
             <boxGeometry args={[0.002, 0.003, 0.01]} />
             <meshStandardMaterial color="#1b2432" metalness={0.8} roughness={0.3} />
           </mesh>
 
           {/* Grade do alto-falante e porta USB-C na borda inferior */}
           {SPEAKER_HOLES.map((holeX) => (
-            <mesh key={holeX} position={[holeX, PHONE_THICKNESS + 0.0002, PHONE_DEPTH / 2 - 0.003]}>
+            <mesh
+              key={holeX}
+              position={[holeX, PHONE_THICKNESS + 0.0002, PHONE_DEPTH / 2 - 0.003]}
+            >
               <cylinderGeometry args={[0.0009, 0.0009, 0.0008, 6]} />
               <meshStandardMaterial color="#050a12" />
             </mesh>
@@ -380,7 +397,12 @@ export default function SmartphoneDevice({ position = [0, 0, 0] }) {
           {screenRemoved && !screenPart && (
             <mesh position={[0, SCREEN_Y, 0]}>
               <boxGeometry args={[PHONE_WIDTH - 0.014, 0.002, PHONE_DEPTH - 0.014]} />
-              <meshStandardMaterial color="#38bdf8" wireframe transparent opacity={0.35} />
+              <meshStandardMaterial
+                color="#38bdf8"
+                wireframe
+                transparent
+                opacity={0.35}
+              />
             </mesh>
           )}
         </group>

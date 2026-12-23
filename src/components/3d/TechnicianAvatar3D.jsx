@@ -14,9 +14,7 @@ const MOVE_SPEED = 2.4;
 /** Avatar do jogador: trabalha na bancada ou atende na recepção. */
 export default function TechnicianAvatar3D() {
   const cameraMode = useGameStore((state) => state.ui.cameraMode);
-  const hasActiveOrder = useGameStore((state) =>
-    Boolean(state.orders.activeOrder),
-  );
+  const hasActiveOrder = useGameStore((state) => Boolean(state.orders.activeOrder));
 
   const groupRef = useRef(null);
   const targetPosition = useRef(new Vector3(...BENCH_SPOT.position));
@@ -41,11 +39,7 @@ export default function TechnicianAvatar3D() {
   });
 
   return (
-    <group
-      ref={groupRef}
-      position={BENCH_SPOT.position}
-      name="technicianAvatar"
-    >
+    <group ref={groupRef} position={BENCH_SPOT.position} name="technicianAvatar">
       <HumanCharacter3D
         scale={1.55}
         skinTone="#e8b98f"

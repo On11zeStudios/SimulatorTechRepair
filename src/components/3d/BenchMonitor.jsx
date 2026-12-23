@@ -73,14 +73,8 @@ const drawDiagnostic = (context, device, stage) => {
   context.fillText(`ESTÁGIO: ${String(stage).toUpperCase()}`, 18, 124);
   context.fillText(`POEIRA: ${device.dust ?? 0}%`, 18, 144);
 
-  const pendingScrews = (device.screws ?? []).filter(
-    (screw) => !screw.removed,
-  ).length;
-  context.fillText(
-    `PARAFUSOS: ${pendingScrews}/${device.screws?.length ?? 0}`,
-    18,
-    164,
-  );
+  const pendingScrews = (device.screws ?? []).filter((screw) => !screw.removed).length;
+  context.fillText(`PARAFUSOS: ${pendingScrews}/${device.screws?.length ?? 0}`, 18, 164);
 
   const accessLabel = isSmartphone(device)
     ? device.backCoverRemoved
@@ -91,15 +85,14 @@ const drawDiagnostic = (context, device, stage) => {
     : device.sidePanelRemoved
       ? 'TAMPA LATERAL ABERTA'
       : 'GABINETE FECHADO';
-  context.fillStyle = device.backCoverRemoved || device.screenRemoved || device.sidePanelRemoved ? WARN : OK;
+  context.fillStyle =
+    device.backCoverRemoved || device.screenRemoved || device.sidePanelRemoved
+      ? WARN
+      : OK;
   context.fillText(accessLabel, 18, 184);
   context.fillStyle = MUTED;
 
-  context.fillText(
-    `FALHAS: ${(device.faults ?? []).join(', ') || 'nenhuma'}`,
-    18,
-    204,
-  );
+  context.fillText(`FALHAS: ${(device.faults ?? []).join(', ') || 'nenhuma'}`, 18, 204);
 
   // Ondas determinísticas
   context.strokeStyle = BRAND;
@@ -107,10 +100,7 @@ const drawDiagnostic = (context, device, stage) => {
   context.beginPath();
   const seed = (device.dust ?? 0) + (device.screws?.length ?? 0) * 7;
   for (let x = 0; x <= SCREEN_WIDTH - 170; x += 2) {
-    const y =
-      238 +
-      Math.sin((x + seed) * 0.09) * 8 +
-      Math.sin((x + seed) * 0.031) * 5;
+    const y = 238 + Math.sin((x + seed) * 0.09) * 8 + Math.sin((x + seed) * 0.031) * 5;
     if (x === 0) context.moveTo(x + 18, y);
     else context.lineTo(x + 18, y);
   }

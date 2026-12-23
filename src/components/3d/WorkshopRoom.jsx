@@ -179,7 +179,8 @@ function StorageShelf({ position, boxCount, boxOffset }) {
       {Array.from({ length: boxCount }, (_, index) => {
         const boxIndex = boxOffset + index;
         const level = SHELF_LEVELS[boxIndex % SHELF_LEVELS.length];
-        const z = SHELF_BOX_Z[Math.floor(boxIndex / SHELF_LEVELS.length) % SHELF_BOX_Z.length];
+        const z =
+          SHELF_BOX_Z[Math.floor(boxIndex / SHELF_LEVELS.length) % SHELF_BOX_Z.length];
 
         return (
           <group key={boxIndex} position={[0.02, level + 0.14, z]}>
@@ -361,11 +362,25 @@ export default function WorkshopRoom() {
 
       {/* Paredes */}
       {[
-        { position: [0, ROOM_HEIGHT / 2, BACK_Z], size: [ROOM_WIDTH, ROOM_HEIGHT, WALL_THICKNESS] },
-        { position: [-ROOM_WIDTH / 2, ROOM_HEIGHT / 2, 0], size: [WALL_THICKNESS, ROOM_HEIGHT, ROOM_DEPTH] },
-        { position: [ROOM_WIDTH / 2, ROOM_HEIGHT / 2, 0], size: [WALL_THICKNESS, ROOM_HEIGHT, ROOM_DEPTH] },
+        {
+          position: [0, ROOM_HEIGHT / 2, BACK_Z],
+          size: [ROOM_WIDTH, ROOM_HEIGHT, WALL_THICKNESS],
+        },
+        {
+          position: [-ROOM_WIDTH / 2, ROOM_HEIGHT / 2, 0],
+          size: [WALL_THICKNESS, ROOM_HEIGHT, ROOM_DEPTH],
+        },
+        {
+          position: [ROOM_WIDTH / 2, ROOM_HEIGHT / 2, 0],
+          size: [WALL_THICKNESS, ROOM_HEIGHT, ROOM_DEPTH],
+        },
       ].map((wall) => (
-        <mesh key={wall.position.join('-')} position={wall.position} receiveShadow castShadow>
+        <mesh
+          key={wall.position.join('-')}
+          position={wall.position}
+          receiveShadow
+          castShadow
+        >
           <boxGeometry args={wall.size} />
           <meshStandardMaterial color={WALL_COLOR} roughness={0.62} metalness={0.08} />
         </mesh>
@@ -405,8 +420,20 @@ export default function WorkshopRoom() {
       <CeilingLight position={[-2.6, ROOM_HEIGHT - 0.06, 0]} />
       <CeilingLight position={[0, ROOM_HEIGHT - 0.06, 0]} />
       <CeilingLight position={[2.6, ROOM_HEIGHT - 0.06, 0]} />
-      <pointLight position={[0, 3.0, 0]} intensity={16} distance={12} decay={2} color="#dce8ff" />
-      <pointLight position={[-2.2, 2.6, 2.4]} intensity={7} distance={8} decay={2} color="#ffe9c7" />
+      <pointLight
+        position={[0, 3.0, 0]}
+        intensity={16}
+        distance={12}
+        decay={2}
+        color="#dce8ff"
+      />
+      <pointLight
+        position={[-2.2, 2.6, 2.4]}
+        intensity={7}
+        distance={8}
+        decay={2}
+        color="#ffe9c7"
+      />
 
       {/* Recepção */}
       <ReceptionDesk
@@ -416,8 +443,16 @@ export default function WorkshopRoom() {
       />
 
       {/* Estantes industriais com caixas proporcionais ao estoque */}
-      <StorageShelf position={[-4.2, 0, -1.2]} boxCount={Math.ceil(boxCount / 2)} boxOffset={0} />
-      <StorageShelf position={[4.2, 0, -1.2]} boxCount={Math.floor(boxCount / 2)} boxOffset={6} />
+      <StorageShelf
+        position={[-4.2, 0, -1.2]}
+        boxCount={Math.ceil(boxCount / 2)}
+        boxOffset={0}
+      />
+      <StorageShelf
+        position={[4.2, 0, -1.2]}
+        boxCount={Math.floor(boxCount / 2)}
+        boxOffset={6}
+      />
 
       {/* Decoração */}
       <Poster position={[-2.4, 2.15, BACK_Z + 0.07]} color="#2e7bff" />

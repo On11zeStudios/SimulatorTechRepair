@@ -98,7 +98,12 @@ export default function PcTower({ position = [0, 0, 0] }) {
   return (
     <group position={position}>
       {/* Chassi */}
-      <mesh name="caseBodyBack" position={[-CASE_WIDTH / 2 + 0.005, CASE_HEIGHT / 2, 0]} castShadow receiveShadow>
+      <mesh
+        name="caseBodyBack"
+        position={[-CASE_WIDTH / 2 + 0.005, CASE_HEIGHT / 2, 0]}
+        castShadow
+        receiveShadow
+      >
         <boxGeometry args={[0.01, CASE_HEIGHT, CASE_DEPTH]} />
         <meshStandardMaterial color="#1b2432" roughness={0.62} metalness={0.38} />
       </mesh>
@@ -112,16 +117,30 @@ export default function PcTower({ position = [0, 0, 0] }) {
       </mesh>
 
       {/* Frontal com baia de drives */}
-      <mesh name="caseBodyFrontBase" position={[0, 0.03, CASE_DEPTH / 2 - 0.005]} castShadow receiveShadow>
+      <mesh
+        name="caseBodyFrontBase"
+        position={[0, 0.03, CASE_DEPTH / 2 - 0.005]}
+        castShadow
+        receiveShadow
+      >
         <boxGeometry args={[CASE_WIDTH, 0.06, 0.01]} />
         <meshStandardMaterial color="#121a26" roughness={0.55} metalness={0.3} />
       </mesh>
-      <mesh name="caseBodyFrontTop" position={[0, CASE_HEIGHT - 0.025, CASE_DEPTH / 2 - 0.005]} castShadow>
+      <mesh
+        name="caseBodyFrontTop"
+        position={[0, CASE_HEIGHT - 0.025, CASE_DEPTH / 2 - 0.005]}
+        castShadow
+      >
         <boxGeometry args={[CASE_WIDTH, 0.05, 0.01]} />
         <meshStandardMaterial color="#121a26" roughness={0.55} metalness={0.3} />
       </mesh>
       {[0.09, 0.15].map((bayY) => (
-        <mesh key={bayY} name="frontDriveBay" position={[0, bayY, CASE_DEPTH / 2 - 0.02]} castShadow>
+        <mesh
+          key={bayY}
+          name="frontDriveBay"
+          position={[0, bayY, CASE_DEPTH / 2 - 0.02]}
+          castShadow
+        >
           <boxGeometry args={[0.19, 0.05, 0.04]} />
           <meshStandardMaterial {...DARK_METAL} color="#0e1622" />
         </mesh>
@@ -134,7 +153,11 @@ export default function PcTower({ position = [0, 0, 0] }) {
       ))}
 
       {/* Bandeja da placa-mãe com passa-cabos */}
-      <mesh name="motherboardTray" position={[TRAY_X, CASE_HEIGHT / 2 - 0.01, 0]} receiveShadow>
+      <mesh
+        name="motherboardTray"
+        position={[TRAY_X, CASE_HEIGHT / 2 - 0.01, 0]}
+        receiveShadow
+      >
         <boxGeometry args={[0.004, CASE_HEIGHT - 0.08, CASE_DEPTH - 0.08]} />
         <meshStandardMaterial color="#101826" roughness={0.8} metalness={0.2} />
       </mesh>
@@ -185,9 +208,7 @@ export default function PcTower({ position = [0, 0, 0] }) {
 
       {/* Tampa lateral de vidro temperado */}
       <group
-        position={
-          sidePanelRemoved ? PANEL_DETACHED_POSITION : PANEL_ATTACHED_POSITION
-        }
+        position={sidePanelRemoved ? PANEL_DETACHED_POSITION : PANEL_ATTACHED_POSITION}
         rotation={sidePanelRemoved ? [0, 0, Math.PI / 2] : [0, 0, 0]}
       >
         <InteractiveMesh
@@ -221,7 +242,11 @@ export default function PcTower({ position = [0, 0, 0] }) {
           </mesh>
         ))}
         {[1, -1].map((side) => (
-          <mesh key={`v-${side}`} position={[0, 0, side * (CASE_DEPTH - 0.04) / 2]} castShadow>
+          <mesh
+            key={`v-${side}`}
+            position={[0, 0, (side * (CASE_DEPTH - 0.04)) / 2]}
+            castShadow
+          >
             <boxGeometry args={[PANEL_THICKNESS * 1.4, CASE_HEIGHT - 0.04, 0.008]} />
             <meshStandardMaterial {...BRUSHED_METAL} />
           </mesh>
@@ -249,7 +274,9 @@ export default function PcTower({ position = [0, 0, 0] }) {
         })}
 
       {/* LED de power */}
-      <mesh position={[CASE_WIDTH / 2 - 0.045, CASE_HEIGHT - 0.025, CASE_DEPTH / 2 + 0.001]}>
+      <mesh
+        position={[CASE_WIDTH / 2 - 0.045, CASE_HEIGHT - 0.025, CASE_DEPTH / 2 + 0.001]}
+      >
         <boxGeometry args={[0.018, 0.018, 0.004]} />
         <meshStandardMaterial
           color="#2e7bff"
@@ -258,7 +285,9 @@ export default function PcTower({ position = [0, 0, 0] }) {
           toneMapped={false}
         />
       </mesh>
-      <mesh position={[CASE_WIDTH / 2 - 0.075, CASE_HEIGHT - 0.025, CASE_DEPTH / 2 + 0.001]}>
+      <mesh
+        position={[CASE_WIDTH / 2 - 0.075, CASE_HEIGHT - 0.025, CASE_DEPTH / 2 + 0.001]}
+      >
         <cylinderGeometry args={[0.008, 0.008, 0.006, 12]} />
         <meshStandardMaterial {...DARK_METAL} />
       </mesh>

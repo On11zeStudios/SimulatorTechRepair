@@ -46,12 +46,7 @@ export const createPcbTexture = ({
   // Variação sutil de tom no PCB
   for (let index = 0; index < 40; index += 1) {
     context.fillStyle = `rgba(255,255,255,${random() * 0.02})`;
-    context.fillRect(
-      random() * width,
-      random() * height,
-      random() * 40,
-      random() * 2,
-    );
+    context.fillRect(random() * width, random() * height, random() * 40, random() * 2);
   }
 
   // Trilhas em ângulos retos
@@ -76,7 +71,13 @@ export const createPcbTexture = ({
   for (let index = 0; index < 70; index += 1) {
     context.fillStyle = index % 4 === 0 ? '#e8c46a' : '#1b3d31';
     context.beginPath();
-    context.arc(random() * width, random() * height, 1.2 + random() * 1.6, 0, Math.PI * 2);
+    context.arc(
+      random() * width,
+      random() * height,
+      1.2 + random() * 1.6,
+      0,
+      Math.PI * 2,
+    );
     context.fill();
   }
 
@@ -230,7 +231,8 @@ export const createWoodTexture = () => {
   context.fillRect(0, 0, 256, 128);
 
   for (let line = 0; line < 26; line += 1) {
-    context.strokeStyle = line % 2 === 0 ? 'rgba(50,28,14,0.35)' : 'rgba(255,220,180,0.12)';
+    context.strokeStyle =
+      line % 2 === 0 ? 'rgba(50,28,14,0.35)' : 'rgba(255,220,180,0.12)';
     context.lineWidth = 0.6 + random() * 1.8;
     context.beginPath();
     const startY = random() * 128;
@@ -245,7 +247,15 @@ export const createWoodTexture = () => {
     context.strokeStyle = 'rgba(40,22,10,0.5)';
     context.lineWidth = 1.5;
     context.beginPath();
-    context.ellipse(random() * 256, random() * 128, 6 + random() * 6, 3 + random() * 3, 0, 0, Math.PI * 2);
+    context.ellipse(
+      random() * 256,
+      random() * 128,
+      6 + random() * 6,
+      3 + random() * 3,
+      0,
+      0,
+      Math.PI * 2,
+    );
     context.stroke();
   }
 

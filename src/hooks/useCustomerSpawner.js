@@ -22,8 +22,7 @@ export const useCustomerSpawner = () => {
     let timeoutId;
     let cancelled = false;
 
-    const speedFactor =
-      1 - Math.min(reputation, 100) / 100 * MAX_REPUTATION_SPEEDUP;
+    const speedFactor = 1 - (Math.min(reputation, 100) / 100) * MAX_REPUTATION_SPEEDUP;
 
     const scheduleNext = () => {
       const delay =

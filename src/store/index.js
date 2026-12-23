@@ -3,10 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { createBenchSlice, INITIAL_BENCH_STATE } from './slices/benchSlice';
 import { createEconomySlice, INITIAL_ECONOMY_STATE } from './slices/economySlice';
-import {
-  createInventorySlice,
-  INITIAL_INVENTORY_STATE,
-} from './slices/inventorySlice';
+import { createInventorySlice, INITIAL_INVENTORY_STATE } from './slices/inventorySlice';
 import { createInitialOrders, createOrderSlice } from './slices/orderSlice';
 import { createShopSlice, INITIAL_SHOP_STATE } from './slices/shopSlice';
 import { createUiSlice, INITIAL_UI_STATE } from './slices/uiSlice';
@@ -96,8 +93,7 @@ export const useGameStore = create()(
             orders: {
               availableOrders: legacy.availableOrders ?? legacy.queue ?? [],
               activeOrder: legacy.activeOrder ?? null,
-              completedOrders:
-                legacy.completedOrders ?? legacy.completed ?? [],
+              completedOrders: legacy.completedOrders ?? legacy.completed ?? [],
             },
           };
         }
@@ -134,12 +130,8 @@ export const useGameStore = create()(
             },
             orders: {
               ...orders,
-              availableOrders: (orders.availableOrders ?? []).map(
-                withDeviceType,
-              ),
-              completedOrders: (orders.completedOrders ?? []).map(
-                withDeviceType,
-              ),
+              availableOrders: (orders.availableOrders ?? []).map(withDeviceType),
+              completedOrders: (orders.completedOrders ?? []).map(withDeviceType),
               activeOrder: null,
             },
           };
@@ -201,9 +193,7 @@ export const useGameStore = create()(
             shop: {
               ...(migrated.shop ?? {}),
               shopName:
-                migrated.shop?.shopName ??
-                migrated.shop?.name ??
-                'Simulator Tech Repair',
+                migrated.shop?.shopName ?? migrated.shop?.name ?? 'Simulator Tech Repair',
               radioEnabled: migrated.shop?.radioEnabled ?? false,
               radioTrack: migrated.shop?.radioTrack ?? 'lofi-bench',
             },

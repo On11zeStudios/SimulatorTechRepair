@@ -48,9 +48,7 @@ export const createOrderSlice = (set, get) => ({
     set({
       orders: {
         ...orders,
-        availableOrders: orders.availableOrders.filter(
-          (item) => item.id !== orderId,
-        ),
+        availableOrders: orders.availableOrders.filter((item) => item.id !== orderId),
         activeOrder,
       },
     });
@@ -97,10 +95,7 @@ export const createOrderSlice = (set, get) => ({
       orders: {
         ...orders,
         activeOrder: null,
-        completedOrders: [
-          ...orders.completedOrders,
-          { ...order, status: 'completed' },
-        ],
+        completedOrders: [...orders.completedOrders, { ...order, status: 'completed' }],
       },
     });
 
@@ -119,10 +114,7 @@ export const createOrderSlice = (set, get) => ({
 
     get().registerRepairCompleted();
     get().clearBench();
-    get().pushToast(
-      'success',
-      `Serviço concluído · +${formatCurrency(totalPayout)}`,
-    );
+    get().pushToast('success', `Serviço concluído · +${formatCurrency(totalPayout)}`);
 
     return { ok: true, payout: totalPayout };
   },

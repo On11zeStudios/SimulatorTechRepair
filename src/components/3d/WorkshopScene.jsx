@@ -14,9 +14,7 @@ import Workbench from './Workbench';
 import WorkshopRoom from './WorkshopRoom';
 
 export default function WorkshopScene() {
-  const isPhoneJob = useGameStore((state) =>
-    isSmartphone(state.bench.device),
-  );
+  const isPhoneJob = useGameStore((state) => isSmartphone(state.bench.device));
 
   return (
     <Canvas

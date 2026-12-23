@@ -73,7 +73,11 @@ export default function HumanCharacter3D({
 
         {/* Gola */}
         {[-1, 1].map((side) => (
-          <mesh key={`collar-${side}`} position={[side * 0.045, 0.93, 0.075]} rotation={[0.2, 0, side * 0.35]}>
+          <mesh
+            key={`collar-${side}`}
+            position={[side * 0.045, 0.93, 0.075]}
+            rotation={[0.2, 0, side * 0.35]}
+          >
             <boxGeometry args={[0.08, 0.04, 0.02]} />
             <meshStandardMaterial color={accentColor} roughness={FABRIC_ROUGHNESS} />
           </mesh>
@@ -87,7 +91,11 @@ export default function HumanCharacter3D({
               <meshStandardMaterial color={coatColor} roughness={FABRIC_ROUGHNESS} />
             </mesh>
             {[-1, 1].map((side) => (
-              <mesh key={`lapel-${side}`} position={[side * 0.07, 0.82, 0.1]} rotation={[0, 0, side * 0.4]}>
+              <mesh
+                key={`lapel-${side}`}
+                position={[side * 0.07, 0.82, 0.1]}
+                rotation={[0, 0, side * 0.4]}
+              >
                 <boxGeometry args={[0.07, 0.18, 0.015]} />
                 <meshStandardMaterial color="#16233a" roughness={FABRIC_ROUGHNESS} />
               </mesh>
@@ -114,9 +122,16 @@ export default function HumanCharacter3D({
               <sphereGeometry args={[0.05, 10, 8]} />
               <meshStandardMaterial color={shirtColor} roughness={FABRIC_ROUGHNESS} />
             </mesh>
-            <mesh position={[side * 0.01, -0.1, 0]} rotation={[0, 0, side * 0.08]} castShadow>
+            <mesh
+              position={[side * 0.01, -0.1, 0]}
+              rotation={[0, 0, side * 0.08]}
+              castShadow
+            >
               <boxGeometry args={[0.07, 0.2, 0.08]} />
-              <meshStandardMaterial color={coat ? coatColor : shirtColor} roughness={FABRIC_ROUGHNESS} />
+              <meshStandardMaterial
+                color={coat ? coatColor : shirtColor}
+                roughness={FABRIC_ROUGHNESS}
+              />
             </mesh>
             <mesh position={[side * 0.02, -0.21, 0]} castShadow>
               <sphereGeometry args={[0.035, 10, 8]} />
@@ -181,7 +196,11 @@ export default function HumanCharacter3D({
           </group>
         ))}
         {[-1, 1].map((side) => (
-          <mesh key={`brow-${side}`} position={[side * 0.04, 1.13, 0.095]} rotation={[0, 0, side * 0.12]}>
+          <mesh
+            key={`brow-${side}`}
+            position={[side * 0.04, 1.13, 0.095]}
+            rotation={[0, 0, side * 0.12]}
+          >
             <boxGeometry args={[0.034, 0.007, 0.008]} />
             <meshStandardMaterial color={hairColor} roughness={0.8} />
           </mesh>

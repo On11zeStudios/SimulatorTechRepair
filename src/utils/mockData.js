@@ -131,8 +131,7 @@ const PAYOUT_GROWTH_PER_LEVEL = 0.12;
 
 const pick = (items) => items[Math.floor(Math.random() * items.length)];
 
-const randomInt = (min, max) =>
-  Math.floor(Math.random() * (max - min + 1)) + min;
+const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
 /**
  * Gera uma ordem de serviço escalando pelo nível da oficina.
@@ -140,9 +139,7 @@ const randomInt = (min, max) =>
  * status: 'available' | 'active' | 'completed'
  */
 export const generateMockOrder = (level = 1) => {
-  const eligibleServices = SERVICES.filter(
-    (service) => service.minLevel <= level,
-  );
+  const eligibleServices = SERVICES.filter((service) => service.minLevel <= level);
   const service = pick(eligibleServices.length > 0 ? eligibleServices : SERVICES);
   const payoutMultiplier = 1 + (level - 1) * PAYOUT_GROWTH_PER_LEVEL;
 
