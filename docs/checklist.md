@@ -297,3 +297,37 @@ foram movidos para o backlog pós-MVP. O áudio foi implementado com Web Audio p
 - [x] Teste CDP: `/favicon.svg` retorna 200 (`image/svg+xml`)
 - [x] Teste CDP: título, idioma, theme-color e Open Graph corretos
 - [x] Teste CDP: jogo inicia sem erros no console com os chunks separados
+
+## Fase 12 — Intro 3D de abertura e planejamento Android APK
+
+### Intro 3D
+
+- [x] `on11ze-intro-3d.mp4` movido para `public/media/` (1280×720, 10,027 s, 3.591.337 bytes,
+      H.264/AAC)
+- [x] `IntroOverlay` em tela cheia com fundo `#080B12` e vídeo `object-contain`
+- [x] `z-index` acima do HUD e da pausa, mantendo a cena 3D carregando em segundo plano
+- [x] Autoplay com som e fallback automático para muted com botão “Ativar som”
+- [x] Botão “Pular intro” e atalhos `Esc`, `Enter` e `Espaço`
+- [x] Fade-out suave em `onEnded`, pulo e `onError`, liberando o `PauseOverlay`
+- [x] Flag de sessão em `src/utils/introSession.js`: intro só na abertura inicial da página e
+      sem interferência no `resetGame()`
+
+### Planejamento Android APK
+
+- [x] `docs/mobile-apk-plan.md` com abordagem Capacitor e prós/contras vs TWA/PWA
+- [x] Adaptação touch/UI (OrbitControls, alvos maiores, HUD/modais responsivos, landscape e
+      `safe-area-inset`) mapeada
+- [x] Performance 3D Android (DPR `[1, 1.5]`, sombras, texturas procedurais e fallback de GPU)
+- [x] Mídia, áudio e persistência offline (vídeo local no APK, Web Audio procedural,
+      `localStorage`)
+- [x] Roadmap de configuração/build, ícones/splash do branding, APK debug/release assinado e
+      checklist de testes em aparelho físico
+
+### Validação
+
+- [x] `pnpm lint` e `pnpm build` sem erros
+- [x] Teste headless: vídeo da intro carrega sem 404 (GET 200 / ranges 206) e sem erros no
+      console
+- [x] Teste headless: pular/encerrar intro revela o `PauseOverlay` e libera o jogo; reset não
+      reexibe a intro na mesma sessão
+- [x] `docs/mobile-apk-plan.md` criado e revisado
