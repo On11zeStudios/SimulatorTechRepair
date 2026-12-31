@@ -101,6 +101,7 @@ src/
 | [GDD Core](docs/gdd-core.md) | Core loop e interação 3D |
 | [Roadmap](docs/roadmap.md) | Fases de desenvolvimento |
 | [Checklist](docs/checklist.md) | Entregas por fase |
+| [Plano Android APK](docs/mobile-apk-plan.md) | Empacotamento Android com Capacitor |
 | [Padrões](docs/standards/naming-conventions.md) | Nomenclatura e organização de código |
 
 ## Deploy

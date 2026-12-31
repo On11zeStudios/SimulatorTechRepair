@@ -315,6 +315,26 @@ Demo    M0    M1    ────M2──────  ────M3────
 - [x] `vercel.json` válido com rewrite e headers.
 - [x] `pnpm lint` e `pnpm build` limpos.
 
+## Fase 12 — Intro 3D de abertura e planejamento Android APK ✅
+
+> Executada após a Fase 11. Detalhes em `docs/checklist.md` e `docs/mobile-apk-plan.md`.
+
+### Entregáveis
+
+- Vídeo `on11ze-intro-3d.mp4` organizado em `public/media/` (fora do bundle JS principal).
+- `IntroOverlay` em tela cheia com reprodução com som, fallback muted + “Ativar som”, botão
+  “Pular intro” e atalhos `Esc` / `Enter` / `Espaço`.
+- Fade-out suave em `onEnded`, pulo e `onError`, liberando o `PauseOverlay` sem travar o jogador.
+- Intro exibida apenas na abertura inicial da página, sem interferir no `resetGame()`.
+- Plano técnico de empacotamento Android com Capacitor em `docs/mobile-apk-plan.md`.
+
+### Definição de Pronto
+
+- [x] Vídeo local servido corretamente no build de produção, sem erros no console.
+- [x] Fluxo pular/encerrar intro revela o `PauseOverlay` e libera o jogo.
+- [x] `docs/mobile-apk-plan.md` criado e revisado.
+- [x] `pnpm lint` e `pnpm build` limpos.
+
 ---
 
 ## Backlog pós-MVP (não estimado)

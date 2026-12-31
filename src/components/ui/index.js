@@ -2,6 +2,7 @@ export { default as BenchControls } from './BenchControls';
 export { default as DaySummaryModal } from './DaySummaryModal';
 export { default as ErrorBoundary } from './ErrorBoundary';
 export { default as HUD } from './HUD';
+export { default as IntroOverlay } from './IntroOverlay';
 export { default as InventoryPanel } from './InventoryPanel';
 export { default as LedgerModal } from './LedgerModal';
 export { default as OrderBoard } from './OrderBoard';
