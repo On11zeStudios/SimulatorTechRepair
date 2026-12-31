@@ -1,22 +1,26 @@
-import { Suspense, useEffect } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 
 import { WorkshopScene } from '@/components/3d';
-import { DaySummaryModal, HUD, PauseOverlay } from '@/components/ui';
+import { DaySummaryModal, HUD, IntroOverlay, PauseOverlay } from '@/components/ui';
 import ErrorBoundary from '@/components/ui/ErrorBoundary';
 import SceneFallback from '@/components/ui/SceneFallback';
 import { useAmbientRadio } from '@/hooks/useAmbientRadio';
 import { useCustomerSpawner } from '@/hooks/useCustomerSpawner';
 import { useShopClock } from '@/hooks/useShopClock';
 import { useGameStore } from '@/store';
+import { shouldShowIntro } from '@/utils/introSession';
 
 export default function App() {
   // 3. Estados / fluxo
+  const [isIntroOpen, setIsIntroOpen] = useState(() => shouldShowIntro());
   useCustomerSpawner();
   useShopClock();
   useAmbientRadio();
 
   // 4. Efeitos
   useEffect(() => {
+    if (isIntroOpen) return undefined;
+
     const handleKeyDown = (event) => {
       const { ui, setActivePanel, togglePause, toggleCameraMode } =
         useGameStore.getState();
@@ -51,6 +55,11 @@ export default function App() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isIntroOpen]);
+
+  // 5. Handlers
+  const handleIntroFinish = useCallback(() => {
+    setIsIntroOpen(false);
   }, []);
 
   // 7. JSX
@@ -71,6 +80,9 @@ export default function App() {
         <PauseOverlay />
         <DaySummaryModal />
       </div>
+
+      {/* Intro 3D — prioridade visual máxima na abertura da página */}
+      {isIntroOpen && <IntroOverlay onFinish={handleIntroFinish} />}
     </div>
   );
 }
